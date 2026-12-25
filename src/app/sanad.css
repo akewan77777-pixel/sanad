@@ -263,6 +263,8 @@ nextjs-portal { display: none !important; }
   --gap-actions: 17px;
   --dot:       9px;   /* his 13 at 552, on the bell's corner */
   --status-h:  54px;  /* his 76 at 552 = 53.7 */
+  --card-h-subject: 148px;  /* a subject card: object, name, one caption line */
+  --row-h:     84px;  /* a full-width row */
   --fs-figure-sm: 13px;
 
   /* fills — the reference's light comes from one corner per surface */
@@ -348,6 +350,17 @@ nextjs-portal { display: none !important; }
   pointer-events: none;
 }
 
+.sanad-bar-flat {
+  /* the same material as .sanad-bar without the notch: a straight top edge */
+  background: var(--nav-fill);
+  -webkit-backdrop-filter: blur(var(--nav-blur)) saturate(150%);
+          backdrop-filter: blur(var(--nav-blur)) saturate(150%);
+  border: 1px solid var(--nav-border);
+  border-bottom: 0;
+  border-radius: var(--r-bar) var(--r-bar) 0 0;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 14px 24px -18px rgba(255,255,255,.22),
+              0 -10px 26px rgba(0,0,0,.55);
+}
 .sanad-fade {
   /* solid under the bar, a 12 px transition just above its top edge: the list
      card is cut clean, the same way his is, and no text sits half-faded */

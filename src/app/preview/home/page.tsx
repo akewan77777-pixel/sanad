@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
-import {
-  Bell, BookOpen, CircleHelp, House, Plus, RefreshCw, Search, Settings, SlidersHorizontal, WifiOff,
-} from 'lucide-react';
+import { Bell, CircleHelp, RefreshCw, Search, SlidersHorizontal, WifiOff } from 'lucide-react';
 import { Mark } from '@/components/seal';
+import { SanadNav } from '@/components/sanad-nav';
 import { Ref2Shell } from './ref2-shell';
 
 export const metadata: Metadata = { title: 'الرئيسية', robots: { index: false } };
@@ -19,13 +18,6 @@ const lectureLine = (n: number) =>
   : n === 2 ? 'محاضرتين متاحتين'
   : n <= 10 ? `${arDigits(n)} محاضرات متاحة`
   : `${arDigits(n)} محاضرة متاحة`;
-
-const NAV = [
-  { label: 'الرئيسية', Icon: House, active: true },
-  { label: 'المواد', Icon: BookOpen },
-  { label: 'الإشعارات', Icon: Bell },
-  { label: 'الإعدادات', Icon: Settings },
-];
 
 type State = 'empty' | 'loading' | 'error';
 
@@ -290,46 +282,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
     </>
   );
 
-  /* the bar: full width less 4, a bite out of its top edge, and the raised button
-     sitting on that edge — 32 of its 64 above the bar, ringed in the ground colour */
-  const nav = (
-    <nav className="fixed bottom-0 left-1/2 w-full max-w-[430px] -translate-x-1/2">
-      <div className="relative" style={{ height: 'var(--nav-h)' }}>
-        <div className="sanad-bar absolute inset-x-[var(--sp-1)] bottom-0 top-0" aria-hidden />
-        <div className="pointer-events-none absolute inset-x-0 flex justify-center" style={{ bottom: '6px' }} aria-hidden>
-          <span className="sanad-home-bar" />
-        </div>
-        <div className="absolute inset-x-0 bottom-0 grid grid-cols-5 items-start" style={{ height: 'var(--nav-h)', paddingTop: '14px' }}>
-          {NAV.slice(0, 2).map(({ label, Icon, active }) => (
-            <a key={label} href="#" className="flex flex-col items-center" style={{ gap: 'var(--sp-1)' }}>
-              <Icon size={30} strokeWidth={1.5} style={{ color: active ? 'hsl(var(--accent))' : 'hsl(var(--muted-foreground))' }} />
-              <span className="type-nav" style={{ color: active ? 'hsl(var(--accent))' : 'hsl(var(--muted-foreground))' }}>{label}</span>
-            </a>
-          ))}
-          <a href="#" className="flex justify-center" aria-label="الاختبارات">
-            <span
-              className="sanad-fab grid place-items-center rounded-full"
-              style={{ width: 'var(--fab)', height: 'var(--fab)', marginTop: 'calc(var(--fab) / -2 - 10px)' }}
-            >
-              <span
-                className="sanad-fab-inner grid place-items-center rounded-full"
-                style={{ width: 'calc(var(--fab) * 0.68)', height: 'calc(var(--fab) * 0.68)' }}
-              >
-                <Plus size={20} strokeWidth={3} color="hsl(222 88% 52%)" />
-              </span>
-            </span>
-          </a>
-          {NAV.slice(2).map(({ label, Icon, active }) => (
-            <a key={label} href="#" className="flex flex-col items-center" style={{ gap: 'var(--sp-1)' }}>
-              <Icon size={30} strokeWidth={1.5} style={{ color: active ? 'hsl(var(--accent))' : 'hsl(var(--muted-foreground))' }} />
-              <span className="type-nav" style={{ color: active ? 'hsl(var(--accent))' : 'hsl(var(--muted-foreground))' }}>{label}</span>
-            </a>
-          ))}
-        </div>
-      </div>
-    </nav>
-  );
-
   return (
     <div data-palette="blue" className="sanad-page min-h-dvh" style={{ background: 'var(--ground)' }}>
       {error ? (
@@ -340,7 +292,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
           rowTwo={null}
           status={status}
           list={list}
-          nav={nav}
+          nav={<SanadNav active="الرئيسية" />}
           inset={inset}
         />
       ) : (
@@ -351,7 +303,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
           rowTwo={rowTwo}
           status={status}
           list={list}
-          nav={nav}
+          nav={<SanadNav active="الرئيسية" />}
           inset={inset}
         />
       )}
