@@ -26,7 +26,7 @@ export function Ref2Shell({ header, search, rowOne, rowTwo, status, list, nav, i
         <div className="ref-rise ref-rise-4 grid grid-cols-2" style={{ marginTop: 'var(--card-gap)', gap: 'var(--card-gap)' }}>{rowTwo}</div>
       )}
       <div className="ref-rise ref-rise-5" style={{ marginTop: 'var(--section-gap)' }}>{status}</div>
-      <div className="ref-rise ref-rise-6" style={{ marginTop: 'var(--section-gap)' }}>{list}</div>
+      <div className="ref-rise ref-rise-6" style={{ marginTop: 'var(--section-gap-list)' }}>{list}</div>
       {nav}
     </main>
   );
