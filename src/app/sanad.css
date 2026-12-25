@@ -237,7 +237,7 @@ nextjs-portal { display: none !important; }
   --card-pad-top: var(--sp-4);  /* 16, measured 14 */
   --row-gap:     var(--sp-5);   /* 20, measured 19 */
   --section-gap: 14px;          /* 17 from the card bottom to the heading's cap, his number */
-  --section-gap-list: 4px;      /* the status strip to the list heading: 10 css less than above */
+  --section-gap-list: 23px;     /* status card bottom to the list heading, measured on his crop */
 
   /* radius */
   --r-card:  29px;   /* fitted to his corner: 41 at 552 = 29 css */
@@ -262,7 +262,7 @@ nextjs-portal { display: none !important; }
   --fs-nav:    clamp(10px, 2.8vw, 12px);    /* 11 at 390 */
   --gap-actions: 17px;
   --dot:       9px;   /* his 13 at 552, on the bell's corner */
-  --status-h:  48px;  /* the compact strip */
+  --status-h:  54px;  /* his 76 at 552 = 53.7 */
   --fs-figure-sm: 13px;
 
   /* fills — the reference's light comes from one corner per surface */
