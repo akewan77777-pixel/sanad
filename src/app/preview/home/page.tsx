@@ -296,7 +296,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
     <nav className="fixed bottom-0 left-1/2 w-full max-w-[430px] -translate-x-1/2">
       <div className="relative" style={{ height: 'var(--nav-h)' }}>
         <div className="sanad-bar absolute inset-x-[var(--sp-1)] bottom-0 top-0" aria-hidden />
-        <div className="absolute inset-x-0 bottom-0 grid grid-cols-5 items-start" style={{ height: 'var(--nav-h)', paddingTop: 'var(--sp-2)' }}>
+        <div className="absolute inset-x-0 bottom-0 grid grid-cols-5 items-start" style={{ height: 'var(--nav-h)', paddingTop: '14px' }}>
           {NAV.slice(0, 2).map(({ label, Icon, active }) => (
             <a key={label} href="#" className="flex flex-col items-center" style={{ gap: 'var(--sp-1)' }}>
               <Icon size={30} strokeWidth={1.5} style={{ color: active ? 'hsl(var(--accent))' : 'hsl(var(--muted-foreground))' }} />
