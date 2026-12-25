@@ -231,12 +231,12 @@ nextjs-portal { display: none !important; }
   --sp-8: 40px;
 
   /* roles */
-  --page-margin: var(--sp-5);   /* 20, measured 21 */
-  --card-gap:    var(--sp-2);   /*  8, measured  8 */
+  --page-margin: 23px;          /* measured 23.3: the search pill's own margin */
+  --card-gap:    10px;          /* measured 9.2 */
   --card-pad:    var(--sp-3);   /* 12, measured 11 */
   --card-pad-top: var(--sp-4);  /* 16, measured 14 */
   --row-gap:     var(--sp-5);   /* 20, measured 19 */
-  --section-gap: var(--sp-6);   /* 24, measured 24 */
+  --section-gap: 14px;          /* 17 from the card bottom to the heading's cap, his number */
 
   /* radius */
   --r-card:  29px;   /* fitted to his corner: 41 at 552 = 29 css */
@@ -269,9 +269,9 @@ nextjs-portal { display: none !important; }
   --disc-dark: #090909;   --disc-dark-ink: #FFFFFF;
   --search-ink: #C8C8C8;  --search-placeholder: #6E6E6E;
   --top-grey: #B0B0B0;
-  --card-blue: radial-gradient(120% 120% at 100% 100%, rgba(255,255,255,.16), rgba(255,255,255,0) 58%),
-               linear-gradient(135deg, #0952E6 0%, #2E6AEE 55%, #5E8FF9 100%);
-  --card-dark: radial-gradient(130% 130% at 0% 0%, #2A2A2A 0%, #1C1C1C 48%, #141414 100%);
+  --card-blue: radial-gradient(150% 150% at 88% 92%, rgba(255,255,255,.17), rgba(255,255,255,0) 76%),
+               linear-gradient(135deg, #0B4FDD 0%, #2E6AEE 48%, #5E8FF9 100%);
+  --card-dark: radial-gradient(150% 150% at 0% 0%, #2E2E2E 0%, #232323 34%, #1A1A1A 62%, #141414 100%);
   --nav-fill:  linear-gradient(180deg, #141414 0%, #282828 100%);
 }
 
@@ -344,6 +344,11 @@ nextjs-portal { display: none !important; }
   pointer-events: none;
 }
 
+.sanad-fade {
+  /* solid under the bar, a 12 px transition just above its top edge: the list
+     card is cut clean, the same way his is, and no text sits half-faded */
+  background: linear-gradient(to top, var(--ground) 0, var(--ground) calc(100% - 12px), rgba(20,20,20,0) 100%);
+}
 .sanad-bar {
   background: var(--nav-fill);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.09);
