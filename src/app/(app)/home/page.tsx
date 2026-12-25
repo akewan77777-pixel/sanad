@@ -38,7 +38,9 @@ function Object({ value, label, accent }: { value: number; label: string; accent
 
 import Script from 'next/script';
 
-export default async function HomePage() {
+export default async function HomePage({ searchParams }: { searchParams?: Promise<{ probe?: string }> }) {
+  const probeRaw = (await searchParams)?.probe ?? '';
+  const hide = new Set(probeRaw.split(',').filter(Boolean));
   const user = await requireUser();
   const [stats, cont, feed, bell, seen] = await Promise.all([
     studentOverview(user.id),
@@ -100,7 +102,7 @@ export default async function HomePage() {
 
       {/* ---------- hero ---------- */}
       <section className="animate-rise">
-        <div id="kx-particle-word" style={{ width: "100%", height: "clamp(150px, 40vw, 215px)", position: "relative", zIndex: 3 }} />
+        {hide.has('p') ? null : <div id="kx-particle-word" style={{ width: "100%", height: "clamp(150px, 40vw, 215px)", position: "relative", zIndex: 3 }} />}
         <div className="mt-4 flex items-center gap-2">
           <Link
             href="/search"
@@ -126,7 +128,7 @@ export default async function HomePage() {
 
         {/* primary surface: lime panel carries the main action */}
         <div className="sand-sculpt kx-glass kx-glass-strong relative mt-8 overflow-hidden rounded-[30px] p-5">
-          <SandCanvas className="pointer-events-none absolute inset-0 h-full w-full opacity-90 mix-blend-soft-light" />
+          {hide.has('s') ? null : <SandCanvas className="pointer-events-none absolute inset-0 h-full w-full opacity-90 mix-blend-soft-light" />}
           <svg aria-hidden viewBox="0 0 200 200" className="pointer-events-none absolute -left-10 -top-12 h-44 w-44 opacity-[0.10] blur-2xl">
             <defs>
               <linearGradient id="org1" x1="0" y1="0" x2="1" y2="1">

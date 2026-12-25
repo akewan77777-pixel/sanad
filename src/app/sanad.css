@@ -1,0 +1,203 @@
+/* سند — two files, both free (SIL Open Font License 1.1), both subset and self-hosted.
+   Display: Alexandria 900 (Arabic first, full letterforms, marks and presentation forms).
+   Figures: Archivo Black (Latin, heavy humanist grotesque — the weight he asked for). */
+@font-face {
+  font-family: 'SanadDisplay';
+  src: url('/fonts/sanad-display-900-ar.woff2') format('woff2');
+  font-weight: 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'SanadFigures';
+  src: url('/fonts/sanad-figures-900.woff2') format('woff2');
+  font-weight: 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122;
+}
+
+/* سند — the seal identity, as tokens.
+   Four inks and no fifth: paper (sand), ink, the seal's red, and one muted teal.
+   Nothing here is a shadcn default: the radius is zero, borders are hairlines,
+   and every semantic token shadcn's components ask for resolves to one of the four.
+   Pick a variant with one attribute on the app root: <div data-ink="a"> or "c".
+   A and B share this palette; B's overprint red lives in the components, not here. */
+
+/* A / B — paper ground, ink type, seal red, teal */
+[data-ink="a"], [data-ink="b"], :root {
+  --paper: 40 44% 84%;        /* #E8DCC4 the sand */
+  --field: 36 11% 9%;         /* #191714 the ink field */
+  --background: 40 44% 84%;   /* #E8DCC4 */
+  --foreground: 36 11% 9%;   /* #191714 */
+  --card: 41 48% 87%;   /* #EEE4CE */
+  --popover: 41 48% 87%;   /* #EEE4CE */
+  --primary: 9 62% 30%;   /* #7C2B1D */
+  --primary-foreground: 41 48% 89%;   /* #F0E7D4 */
+  --secondary: 175 33% 27%;   /* #2E5B57 */
+  --secondary-foreground: 41 48% 89%;   /* #F0E7D4 */
+  --surface: 41 38% 79%;   /* #DDD0B4 */
+  --surface-foreground: 36 11% 9%;   /* #191714 */
+  --muted-foreground: 38 15% 42%;   /* #7A6E5A */
+  --accent: 175 33% 27%;   /* #2E5B57 */
+  --accent-foreground: 41 48% 89%;   /* #F0E7D4 */
+  --destructive: 5 69% 35%;   /* #96261C */
+  --destructive-foreground: 41 48% 89%;   /* #F0E7D4 */
+  --border: 39 24% 73%;   /* #CBC0AB */
+  --input: 39 24% 73%;   /* #CBC0AB */
+  --ring: 9 62% 30%;   /* #7C2B1D */
+  --radius: 0rem;
+  --radius-sm: 0rem;
+  --radius-md: 0rem;
+  --radius-lg: 0rem;
+  --radius-xl: 0rem;
+}
+
+/* C — the column: near-black field, sand type, same seal red and teal */
+[data-ink="c"] {
+  --paper: 40 44% 84%;        /* #E8DCC4 the sand */
+  --field: 36 11% 9%;         /* #191714 the ink field */
+  --background: 36 11% 9%;   /* #191714 */
+  --foreground: 40 44% 84%;   /* #E8DCC4 */
+  --card: 34 12% 11%;   /* #201D19 */
+  --popover: 34 12% 11%;   /* #201D19 */
+  --primary: 9 62% 30%;   /* #7C2B1D */
+  --primary-foreground: 41 48% 89%;   /* #F0E7D4 */
+  --secondary: 175 33% 27%;   /* #2E5B57 */
+  --secondary-foreground: 41 48% 89%;   /* #F0E7D4 */
+  --surface: 38 12% 13%;   /* #24211C */
+  --surface-foreground: 40 44% 84%;   /* #E8DCC4 */
+  --muted-foreground: 35 10% 56%;   /* #9A9184 */
+  --accent: 175 33% 27%;   /* #2E5B57 */
+  --accent-foreground: 41 48% 89%;   /* #F0E7D4 */
+  --destructive: 5 69% 35%;   /* #96261C */
+  --destructive-foreground: 41 48% 89%;   /* #F0E7D4 */
+  --border: 35 12% 20%;   /* #3A352E */
+  --input: 35 12% 20%;   /* #3A352E */
+  --ring: 9 62% 30%;   /* #7C2B1D */
+  --radius: 0rem;
+  --radius-sm: 0rem;
+  --radius-md: 0rem;
+  --radius-lg: 0rem;
+  --radius-xl: 0rem;
+}
+
+[data-ink] { color-scheme: light; }
+[data-ink="c"] { color-scheme: dark; }
+
+/* the page itself */
+.sanad-page {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+/* type does the work: display face for headings, hairline rules, no cards */
+.sanad-page :is(h1, h2, h3) {
+  font-family: 'SanadDisplay', var(--font-display), system-ui, sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.sanad-rule { height: 1px; background-color: hsl(var(--border)); }
+.sanad-hairline { border: 1px solid hsl(var(--border)); }
+
+/* the one figure style: Latin digits, isolated from the RTL flow */
+.sanad-fig {
+  font-family: 'SanadFigures', ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+  direction: ltr;
+}
+
+/* the dev overlay's badge sits exactly where the nav's last cell is */
+nextjs-portal { display: none !important; }
+
+/* the entrance: CSS, so the page is never blank while JavaScript loads */
+@keyframes sanad-rise {
+  from { opacity: 0; transform: translateY(10px); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+.sanad-rise { animation: sanad-rise 0.62s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.sanad-rise-2 { animation-delay: 0.07s; }
+.sanad-rise-3 { animation-delay: 0.14s; }
+.sanad-rise-4 { animation-delay: 0.2s; }
+.sanad-rise-5 { animation-delay: 0.27s; }
+.sanad-rise-6 { animation-delay: 0.34s; }
+@media (prefers-reduced-motion: reduce) { .sanad-rise { animation: none; } }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Reference language — one warm near-black ground, cards one step off it,
+   large consistent radius, a single accent that carries every action.
+   The palette is the only thing that changes between references:
+   data-palette="gold" (reference one) or "blue" (reference two).
+   ───────────────────────────────────────────────────────────────────────────── */
+
+[data-palette="ink"] {
+  --background: 20 8% 4%;       /* #0B0A09 genuinely black, a breath warm */
+  --foreground: 40 24% 92%;     /* #F2EDE4 cream, not white */
+  --card: 270 5% 8%;            /* #151315 one step off the ground */
+  --popover: 270 5% 8%;
+  --primary: 223 58% 48%;       /* #2E5AC8 deep confident blue, ink on black */
+  --primary-foreground: 220 40% 96%;
+  --secondary: 270 5% 12%;      /* #1D1B1F */
+  --secondary-foreground: 40 24% 92%;
+  --surface: 270 5% 12%;
+  --surface-foreground: 40 24% 92%;
+  --muted-foreground: 270 5% 58%;  /* #928E99 */
+  --accent: 223 58% 48%;
+  --accent-foreground: 220 40% 96%;
+  --border: 270 5% 15%;
+  --input: 270 5% 15%;
+  --ring: 223 58% 48%;
+  --brand: 254 48% 52%;
+  --brand-soft: 254 34% 16%;
+  --radius: 1.375rem;
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.375rem;
+  --radius-xl: 1.75rem;
+  color-scheme: dark;
+}
+
+[data-palette="blue"] {
+  --background: 0 0% 7%;        /* #121212 ground, sampled from the reference */
+  --foreground: 0 0% 100%;
+  --card: 0 0% 13%;             /* #212121 card fill */
+  --popover: 0 0% 13%;
+  --primary: 222 88% 57%;       /* #316CF1 the reference blue, sampled */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 17%;        /* #2B2B2B tiles, chips */
+  --secondary-foreground: 0 0% 100%;
+  --surface: 0 0% 17%;
+  --surface-foreground: 0 0% 100%;
+  --muted-foreground: 240 3% 56%;  /* #8A8A8E */
+  --accent: 222 88% 57%;
+  --accent-foreground: 0 0% 100%;
+  --border: 0 0% 22%;
+  --input: 0 0% 22%;
+  --ring: 222 88% 57%;
+  --brand: 253 86% 62%;
+  --brand-soft: 253 60% 22%;
+  --radius: 1.375rem;
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.375rem;
+  --radius-xl: 1.75rem;
+  color-scheme: dark;
+}
+
+[data-palette] { background-color: hsl(var(--background)); color: hsl(var(--foreground)); }
+
+/* entrance: CSS only, no motion library */
+.ref-rise { animation: ref-rise 520ms cubic-bezier(.22,.8,.24,1) both; }
+.ref-rise-2 { animation-delay: 60ms; }
+.ref-rise-3 { animation-delay: 120ms; }
+.ref-rise-4 { animation-delay: 180ms; }
+.ref-rise-5 { animation-delay: 240ms; }
+.ref-rise-6 { animation-delay: 300ms; }
+@keyframes ref-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ref-rise { animation: none; } }
+
+/* the mark as a stamp: pressed onto the page, not placed in an avatar slot */
+.rec-stamp { display: inline-block; transform: rotate(-7deg); transform-origin: 50% 50%; }
