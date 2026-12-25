@@ -1,0 +1,74 @@
+import { NextResponse } from 'next/server';
+import { exec, one } from '../../../../lib/db';
+import { getSessionUser } from '../../../../lib/session';
+
+/**
+ * Tells the student's mascot whether the answer they just saved was right.
+ * Returns a boolean only — never the correct option.
+ */
+export async function POST(req: Request) {
+  const user = await getSessionUser();
+  if (!user) return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
+
+  const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
+  const attemptId = String(body.attemptId ?? '');
+  const questionId = String(body.questionId ?? '');
+  if (!attemptId || !questionId) return NextResponse.json({ error: 'bad request' }, { status: 400 });
+
+  const attempt = await one<{ id: string; exam_id: string; status: string; expired: boolean }>(
+    `select a.id, a.exam_id, a.status,
+            (e.duration_minutes is not null
+             and a.started_at + (e.duration_minutes * interval '1 minute') + interval '2 minutes' < now()) as expired
+       from commerce.attempts a join commerce.exams e on e.id = a.exam_id
+      where a.id = $1 and a.user_id = $2`,
+    [attemptId, user.id],
+  );
+  if (!attempt || attempt.status !== 'in_progress') return NextResponse.json({ correct: null }, { status: 200 });
+  if (attempt.expired) return NextResponse.json({ error: 'time_up' }, { status: 409 });
+
+  const question = await one<{ kind: string }>(
+    `select kind from commerce.questions where id = $1 and exam_id = $2`,
+    [questionId, attempt.exam_id],
+  );
+  if (!question || question.kind === 'essay') return NextResponse.json({ correct: null });
+
+  // the answer can ride along with the check, so one tap stays one request
+  const carriesOption = typeof body.optionId === 'string' && Boolean(body.optionId);
+  const carriesBool = typeof body.boolAnswer === 'boolean';
+  if (carriesOption || carriesBool) {
+    await exec(
+      `insert into commerce.answers (attempt_id, question_id, option_id, bool_answer, updated_at)
+       values ($1,$2,$3,$4, now())
+       on conflict (attempt_id, question_id) do update set
+         option_id = excluded.option_id, bool_answer = excluded.bool_answer, updated_at = now()`,
+      [attemptId, questionId, question.kind === 'mcq' ? String(body.optionId ?? '') || null : null, question.kind === 'true_false' && carriesBool ? body.boolAnswer : null],
+    );
+  }
+
+  const answer = await one<{ option_id: string | null; bool_answer: boolean | null }>(
+    `select option_id, bool_answer from commerce.answers where attempt_id = $1 and question_id = $2`,
+    [attemptId, questionId],
+  );
+  if (!answer) return NextResponse.json({ correct: null });
+
+  if (question.kind === 'mcq') {
+    if (!answer.option_id) return NextResponse.json({ correct: null });
+    const option = await one<{ is_correct: boolean }>(
+      `select is_correct from commerce.question_options where id = $1 and question_id = $2`,
+      [answer.option_id, questionId],
+    );
+    return NextResponse.json({ correct: option?.is_correct ?? null });
+  }
+
+  if (question.kind === 'true_false') {
+    if (answer.bool_answer === null) return NextResponse.json({ correct: null });
+    const correct = await one<{ label: string }>(
+      `select label from commerce.question_options where question_id = $1 and is_correct = true limit 1`,
+      [questionId],
+    );
+    if (!correct) return NextResponse.json({ correct: null });
+    return NextResponse.json({ correct: (correct.label === 'true') === answer.bool_answer });
+  }
+
+  return NextResponse.json({ correct: null });
+}

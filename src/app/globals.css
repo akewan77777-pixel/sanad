@@ -1,0 +1,2202 @@
+/* KO Khalaya — the app face. Arabic only; Latin and digits fall through to
+   Thmanyah and then the system stack, so nothing renders as tofu. */
+@font-face {
+  font-family: 'Ko Khalaya';
+  src: url('/fonts/KoKhalaya-5-5.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-065F, U+066A-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200D;
+}
+@font-face {
+  font-family: 'Ko Khalaya';
+  src: url('/fonts/KoKhalaya-5-7.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-065F, U+066A-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200D;
+}
+@font-face {
+  font-family: 'Ko Khalaya';
+  src: url('/fonts/KoKhalaya-5-9.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-065F, U+066A-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200D;
+}
+
+@import "./thmanyah.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: 'Thmanyah Display';
+    --font-body: 'Thmanyah Text';
+    --font-editorial: 'Thmanyah Text';
+    /* Ko Khalaya ships a zero-width space glyph, so words run together at its
+       natural advance. This restores a normal word gap without touching the
+       letterforms, and it is inherited by every element. */
+    --kx-word-spacing: normal;
+    color-scheme: dark;
+
+    /* ---- theme tokens (dark is the default) ---- */
+    /* near-black stack */
+    --c-canvas: 8 8 13;           /* #08080D */
+    --c-obsidian: 11 11 20;       /* #0B0B14 Midnight */
+    --c-surface-2: 18 18 29;      /* #12121D elevated */
+    --c-ink: 20 20 32;            /* #141420 cards */
+    --c-raised: 30 30 48;         /* #1E1E30 interactive */
+    /* type */
+    --c-ivory: 247 245 255;       /* #F7F5FF */
+    --c-graphite: 198 193 217;    /* #C6C1D9 */
+    --c-muted: 137 132 159;       /* #89849F */
+    --c-disabled: 101 96 120;     /* #656078 */
+    /* borders + accents */
+    --c-tint: 169 154 245;        /* lavender hairline base */
+    --c-line: 169 154 245;
+    --c-lime: 36 75 255;          /* #244BFF electric blue (primary) */
+    --c-lime-ink: 143 133 255;    /* #8F85FF on dark */
+    --c-plum: 118 86 219;         /* #7656DB royal violet */
+    --c-plum-ink: 169 154 245;    /* #A99AF5 soft lavender */
+    --c-lavender: 169 154 245;    /* #A99AF5 soft lavender */
+    --c-pink: 229 160 198;        /* #E5A0C6 digital pink */
+    --c-coral: 229 160 198;       /* #E5A0C6 digital pink */
+    --c-peach: 214 197 223;       /* #D6C5DF sand highlight */
+    --c-emerald: 61 220 151;      /* #3DDC97 */
+  }
+
+  html.light {
+    color-scheme: light;
+    /* light system: the same family, lifted */
+    --c-canvas: 246 245 250;      /* #F6F5FA */
+    --c-obsidian: 246 245 250;
+    --c-ink: 255 255 255;         /* cards #FFFFFF */
+    --c-surface-2: 250 249 254;   /* #FAF9FE elevated */
+    --c-raised: 244 242 252;
+    --c-line: 226 228 246;        /* rgba(44,72,233,0.12) over white */
+    --c-ivory: 18 18 26;          /* #12121A */
+    --c-graphite: 74 71 96;       /* #4A4760 */
+    --c-muted: 99 94 122;       /* #7B7794 */
+    --c-disabled: 107 102 128;
+    --c-tint: 44 72 233;          /* hairlines derive from the blue */
+    --c-lime: 36 75 255;          /* #244BFF */
+    --c-lime-ink: 36 75 255;
+    --c-plum: 118 86 219;         /* #7656DB royal violet */
+    --c-plum-ink: 109 95 187;
+    --c-lavender: 169 154 245;    /* #A99AF5 soft lavender */
+    --c-pink: 229 160 198;        /* #E5A0C6 digital pink */
+    --c-coral: 190 74 107;
+    --c-peach: 240 160 165;
+    --c-emerald: 22 145 100;
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  input, select, textarea { min-width: 0; max-width: 100%; }
+  body {
+    word-spacing: var(--kx-word-spacing); background-color: rgb(var(--c-canvas)); color: rgb(var(--c-ivory)); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  /* the page itself never scrolls sideways: wide carousels clip inside their own box */
+  html,
+  body {
+    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+  /* theme switch is driven by the View Transitions API (circle blur reveal) */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-old(root) { z-index: 1; }
+  ::view-transition-new(root) { z-index: 2; }
+  html { background-color: rgb(var(--c-canvas)); }
+  ::selection { background: rgba(74,86,222,0.3); color: #08080D; }
+  /* focus is a soft glow, never a hard ring */
+  :focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(124,92,255,0.22); }
+  h1, h2, h3, h4 { font-family: var(--font-display), system-ui, sans-serif; letter-spacing: -0.02em; font-weight: 700; }
+  input, textarea, select, button { font: inherit; }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+}
+
+/* the page headings carry a soft premium light: a halo that falls off, never neon */
+.heading-glow {
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.07),
+    0 2px 10px rgba(214, 203, 255, 0.20),
+    0 8px 34px rgba(120, 104, 235, 0.22),
+    0 18px 60px rgba(96, 98, 206, 0.16);
+}
+html.light .heading-glow {
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.55),
+    0 6px 18px rgba(52, 44, 120, 0.10);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .heading-glow { text-shadow: none; }
+}
+
+/* the calculator: the number is the light source, the keys are quiet */
+.calc-display {
+  text-shadow:
+    0 2px 16px rgba(150, 140, 255, 0.34),
+    0 0 44px rgba(96, 98, 206, 0.26);
+}
+html.light .calc-display {
+  text-shadow: 0 6px 18px rgba(52, 44, 120, 0.12);
+}
+/* the mark floats on its own: no plate, just the light it carries */
+.calc-float {
+  background: none;
+  border: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  cursor: grab;
+}
+.calc-float:active { cursor: grabbing; }
+.calc-mark-lit {
+  display: block;
+  filter:
+    brightness(1.14) saturate(1.06)
+    drop-shadow(0 0 12px rgba(150, 140, 255, 0.55))
+    drop-shadow(0 0 26px rgba(96, 98, 206, 0.40))
+    drop-shadow(0 10px 20px rgba(0, 0, 0, 0.55));
+}
+html.light .calc-mark-lit {
+  filter:
+    brightness(1.02) saturate(1.02)
+    drop-shadow(0 0 10px rgba(96, 98, 206, 0.22))
+    drop-shadow(0 10px 18px rgba(52, 44, 120, 0.28));
+}
+
+@layer components {
+  /* ---------- sand materials (item 20/21: matte, no glassmorphism) ---------- */
+  .glass,
+  .glass-soft,
+  .glass-strong,
+  .sand,
+  .sand-soft,
+  .sand-strong {
+    position: relative;
+    isolation: isolate;
+    /* the grain layer is a blended pseudo-element: on Android a scrolled card could
+       paint a strip of it outside its box, which showed as a smear above the nav */
+    overflow: hidden;
+    contain: paint;
+  }
+  /* grain layer shared by every sand surface */
+  .glass::before,
+  .glass-soft::before,
+  .glass-strong::before,
+  .sand::before,
+  .sand-soft::before,
+  .sand-strong::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image: var(--sand-grain);
+    background-size: 150px 150px;
+    opacity: 0.72;
+    mix-blend-mode: soft-light;
+  }
+  html.light .glass::before,
+  html.light .glass-soft::before,
+  html.light .glass-strong::before,
+  html.light .sand::before,
+  html.light .sand-soft::before,
+  html.light .sand-strong::before { opacity: 0.42; }
+
+  /* regular card: deep charcoal + fine grain + soft directional light */
+  .glass,
+  .sand {
+    background-color: #0E0E18;
+    background-image:
+      radial-gradient(115% 90% at 84% -12%, rgba(36,75,255,0.22) 0%, rgba(36,75,255,0) 56%),
+      radial-gradient(120% 100% at 6% 112%, rgba(229,160,198,0.13) 0%, rgba(229,160,198,0) 58%),
+      linear-gradient(168deg, #1A1A2B 0%, #12121D 52%, #0C0C16 100%);
+    border: 1px solid rgba(169,154,245,0.15);
+    box-shadow:
+      inset 0 1px 0 rgba(214,197,223,0.09),
+      inset 0 -26px 50px -38px rgba(0,0,0,0.95),
+      0 26px 58px -40px rgba(0,0,0,0.95);
+  }
+  /* flat card: same material, no grain overlay. Used where text sits on the
+     surface and the grain was reading as a pattern over it. */
+  .sand-flat {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: #0E0E18;
+    background-image: linear-gradient(168deg, #1A1A2B 0%, #12121D 52%, #0C0C16 100%);
+    border: 1px solid rgba(169,154,245,0.15);
+    box-shadow: inset 0 1px 0 rgba(214,197,223,0.09), 0 20px 44px -36px rgba(0,0,0,0.9);
+  }
+  .sand-flat::before { content: none; }
+  /* الوضع الفاتح: نفس الكارت بيبقى سطحة أبيض، وإلا النص الغامق يختفي عليه */
+  html.light .sand-flat {
+    background-color: #FFFFFF;
+    background-image: linear-gradient(168deg, #FFFFFF 0%, #FBFAFE 52%, #F3F1FB 100%);
+    border: 1px solid rgb(var(--c-line));
+    box-shadow: inset 0 1px 0 #FFFFFF, 0 18px 40px -34px rgba(24, 24, 60, 0.35);
+  }
+  html[data-xmas] .sand-flat {
+    background-color: #1A0E12;
+    background-image: linear-gradient(168deg, #2A1519 0%, #1D1013 52%, #150B0E 100%);
+  }
+  /* lower emphasis surface */
+  .glass-soft,
+  .sand-soft {
+    background-color: #10101B;
+    background-image:
+      radial-gradient(120% 100% at 88% -8%, rgba(118,86,219,0.16) 0%, rgba(118,86,219,0) 58%),
+      linear-gradient(168deg, #151522 0%, #0F0F1A 100%);
+    border: 1px solid rgba(169,154,245,0.12);
+    box-shadow: inset 0 1px 0 rgba(214,197,223,0.07), 0 18px 40px -34px rgba(0,0,0,0.9);
+  }
+  /* raised surface: nav capsule, dialogs, popovers */
+  .glass-strong,
+  .sand-strong {
+    background-color: #13131F;
+    background-image:
+      radial-gradient(110% 90% at 50% -20%, rgba(169,154,245,0.18) 0%, rgba(169,154,245,0) 60%),
+      radial-gradient(120% 100% at 90% 110%, rgba(36,75,255,0.16) 0%, rgba(36,75,255,0) 58%),
+      linear-gradient(165deg, #1B1B2C 0%, #101019 100%);
+    border: 1px solid rgba(169,154,245,0.18);
+    box-shadow:
+      inset 0 1px 0 rgba(214,197,223,0.12),
+      inset 0 -30px 60px -44px rgba(0,0,0,1),
+      0 40px 90px -52px rgba(0,0,0,1);
+  }
+  /* sculpted sand: the signature surface, colour flows inside one material */
+  .sand-sculpt {
+    --c-ivory: 244 241 251;
+    --c-muted: 224 218 244;
+    --c-graphite: 240 236 250;
+    background-color: #0E0E18;
+    background-image:
+      var(--sand-grain),
+      radial-gradient(58% 42% at 24% 2%, rgba(169,154,245,0.26) 0%, rgba(169,154,245,0) 62%),
+      radial-gradient(64% 58% at 98% 104%, rgba(229,160,198,0.26) 0%, rgba(229,160,198,0) 62%),
+      radial-gradient(80% 90% at 62% 34%, rgba(36,75,255,0.34) 0%, rgba(36,75,255,0) 66%),
+      linear-gradient(157deg, #101A52 0%, #1B2C9E 24%, #2F3BC0 44%, #4A37A0 68%, #6B4A85 86%, #8E6A8A 100%);
+    background-blend-mode: soft-light, normal, normal, normal, normal;
+    color: #F4F1FB;
+    border: 1px solid rgba(214,197,223,0.20);
+    box-shadow:
+      inset 0 1px 0 rgba(247,245,255,0.22),
+      inset 0 2px 14px -8px rgba(247,245,255,0.35),
+      inset 0 -60px 90px -60px rgba(6,6,12,1),
+      0 34px 80px -48px rgba(20,28,110,0.9);
+  }
+  html.light .glass,
+  html.light .sand {
+    background-color: #FFFFFF;
+    background-image:
+      radial-gradient(115% 90% at 84% -12%, rgba(36,75,255,0.09) 0%, rgba(36,75,255,0) 56%),
+      radial-gradient(120% 100% at 6% 112%, rgba(229,160,198,0.10) 0%, rgba(229,160,198,0) 58%),
+      linear-gradient(168deg, #FFFFFF 0%, #FAF9FE 60%, #F4F2FC 100%);
+    border-color: rgba(36,75,255,0.12);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 20px 44px -34px rgba(36,45,120,0.28);
+  }
+  html.light .glass-soft,
+  html.light .sand-soft {
+    background-color: #FBFAFF;
+    background-image:
+      radial-gradient(120% 100% at 88% -8%, rgba(118,86,219,0.08) 0%, rgba(118,86,219,0) 58%),
+      linear-gradient(168deg, #FFFFFF 0%, #F7F5FC 100%);
+    border-color: rgba(36,75,255,0.10);
+    box-shadow: 0 14px 34px -30px rgba(36,45,120,0.24);
+  }
+  html.light .glass-strong,
+  html.light .sand-strong {
+    background-color: #FFFFFF;
+    background-image:
+      radial-gradient(110% 90% at 50% -20%, rgba(169,154,245,0.16) 0%, rgba(169,154,245,0) 60%),
+      linear-gradient(165deg, #FFFFFF 0%, #F6F4FD 100%);
+    border-color: rgba(36,75,255,0.14);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 26px 60px -40px rgba(36,45,120,0.3);
+  }
+
+  /* lime / plum / mixed surfaces — the colour is the design */
+  .panel-lime {
+    --c-ivory: 244 241 251;
+    --c-muted: 224 218 244;
+    --c-graphite: 240 236 250;
+    background-image:
+      var(--sand-grain),
+      radial-gradient(58% 44% at 20% 0%, rgba(169,154,245,0.24) 0%, rgba(169,154,245,0) 62%),
+      radial-gradient(60% 56% at 98% 106%, rgba(229,160,198,0.24) 0%, rgba(229,160,198,0) 60%),
+      linear-gradient(156deg, #101A52 0%, #1B2C9E 26%, #2F3BC0 46%, #4A37A0 70%, #6B4A85 88%, #8E6A8A 100%);
+    background-blend-mode: soft-light, normal, normal, normal;
+    color: #F4F1FB;
+    box-shadow:
+      inset 0 1px 0 rgba(247,245,255,0.22),
+      inset 0 -60px 90px -60px rgba(6,6,12,1),
+      0 40px 90px -48px rgba(20,28,110,0.9);
+  }
+  .panel-plum {
+    background-image:
+      var(--sand-grain),
+      radial-gradient(70% 60% at 92% 106%, rgba(229,160,198,0.22) 0%, rgba(229,160,198,0) 62%),
+      radial-gradient(80% 70% at 10% -8%, rgba(36,75,255,0.26) 0%, rgba(36,75,255,0) 60%),
+      linear-gradient(156deg, #1A1A2E 0%, #221F44 40%, #2A2352 70%, #33294F 100%);
+    background-blend-mode: soft-light, normal, normal, normal;
+    color: #F4F1FB;
+    box-shadow: inset 0 1px 0 rgba(247,245,255,0.12), inset 0 -50px 80px -60px rgba(6,6,12,1), 0 34px 80px -50px rgba(0,0,0,0.95);
+  }
+    /* gloss retired: the sand material carries its own directional light */
+      .bevel { transform: perspective(1200px) rotateX(1.2deg); }
+      .hairline-t { border-top: 1px solid rgba(255,255,255,0.09); }
+  .text-soft { color: rgba(230,232,236,0.72); }
+  .band {
+    height: 2px;
+    border-radius: 999px;
+    background: rgba(118, 86, 219, 0.55);
+    box-shadow: none;
+  }
+  .band-thin { height: 4px; border-radius: 999px; background: linear-gradient(90deg, rgba(74,86,222,0.9), rgba(109,95,187,0.9)); }
+  .eyebrow { font-size: 0.6875rem; letter-spacing: 0.22em; text-transform: uppercase; color: #7656DB; }
+  .num { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .glow-lime { box-shadow: 0 0 0 1px rgba(74,86,222,0.45), 0 0 50px -6px rgba(74,86,222,0.55); }
+  .glow-plum { box-shadow: 0 0 0 1px rgba(109,95,187,0.45), 0 0 70px -14px rgba(109,95,187,0.6); }
+  .grad-text {
+    background: linear-gradient(96deg, #2C48E9 0%, #F7F5FF 42%, #917BD6 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 10s linear infinite alternate;
+  }
+
+  /* ---------- background: light fields, no grid ---------- */
+  .amb { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; background: #08080D; }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.16); border-radius: 999px; border: 3px solid transparent; background-clip: content-box; }
+
+/* LEDGR mark: slow breathing, disabled for reduced motion */
+@keyframes markBreathe {
+  0%, 100% { transform: scale(1) }
+  50% { transform: scale(1.05) }
+}
+.mark-breathe {
+  animation: markBreathe 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  transform-origin: 50% 55%;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mark-breathe { animation: none }
+}
+
+/* hairline progress bar shown between a tap and the next page */
+@keyframes navProgress {
+  0% { width: 0; opacity: 0.9 }
+  60% { width: 72%; opacity: 1 }
+  100% { width: 92%; opacity: 0.85 }
+}
+.nav-progress {
+  background: linear-gradient(90deg, rgba(124,92,255,0) 0%, #7c5cff 30%, #a78bfa 70%, rgba(167,139,250,0) 100%);
+  box-shadow: none;
+  opacity: 0.85;
+  animation: navProgress 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-progress { animation: none; width: 100%; opacity: 0.8 }
+}
+
+/* assistant mark: a soft luminous halo that breathes; the mark itself never moves */
+@keyframes kewexGlowPulse {
+  0%, 100% { opacity: 0.5; transform: scale(0.94) }
+  50% { opacity: 1; transform: scale(1) }
+}
+.assistant-glow {
+  animation: kewexGlowPulse 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: opacity, transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .assistant-glow { animation: none; opacity: 0.8 }
+}
+
+@keyframes markPop {
+  0% { transform: scale(0.86) rotate(-4deg) }
+  55% { transform: scale(1.06) rotate(2deg) }
+  100% { transform: scale(1) rotate(0deg) }
+}
+.mark-pop { animation: markPop 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .mark-pop { animation: none }
+}
+
+/* ---------- ambient aurora lighting ---------- */
+/* grain used inside surfaces (very light, printed not noisy) */
+:root {
+  --grain-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.16'/%3E%3C/svg%3E");
+  /* micro sand grain: finer frequency, 5 octaves, monochrome alpha */
+  --sand-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.85' intercept='0'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23s)'/%3E%3C/svg%3E");
+}
+
+/* ---------- primary action + chips ---------- */
+.btn-primary {
+  background-image:
+    var(--sand-grain),
+    radial-gradient(90% 120% at 20% 0%, rgba(214,197,223,0.28) 0%, rgba(214,197,223,0) 60%),
+      linear-gradient(125deg, #244BFF 0%, #315CFF 30%, #7656DB 68%, #A99AF5 100%);
+  background-blend-mode: soft-light, normal;
+  color: #F7F5FF;
+  box-shadow: 0 18px 40px -24px rgba(36,75,255,0.95), inset 0 1px 0 rgba(247,245,255,0.22);
+}
+.btn-primary:hover { filter: brightness(1.08); }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 999px;
+  border: 1px solid rgba(145,123,214,0.18);
+  background: rgba(20,20,32,0.92);
+  padding: 0.375rem 0.75rem;
+  font-size: 11.5px;
+  color: rgb(var(--c-graphite));
+}
+html.light .chip { background: rgba(255,255,255,0.85); border-color: rgba(44,72,233,0.14); }
+
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.62'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  opacity: 0.26;
+  mix-blend-mode: soft-light;
+}
+html.light .grain-overlay { opacity: 0.14; }
+
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: #08080D;
+  transform: translate3d(calc(var(--ax, 0) * 16px), calc(var(--ay, 0) * 11px), 0);
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aurora > div {
+  position: absolute;
+  inset: -18%;
+  will-change: transform, opacity;
+}
+
+.aurora__lime {
+  background:
+    radial-gradient(54% 46% at 20% 25%, rgba(44, 72, 233, 0.34) 0%, rgba(44, 72, 233, 0.09) 40%, rgba(44, 72, 233, 0) 72%),
+    radial-gradient(34% 28% at 4% 34%, rgba(74, 86, 222, 0.10) 0%, rgba(74, 86, 222, 0) 64%);
+  animation: auroraLime 52s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+}
+
+.aurora__violet {
+  background:
+    radial-gradient(58% 48% at 55% 10%, rgba(145, 123, 214, 0.24) 0%, rgba(145, 123, 214, 0.06) 44%, rgba(145, 123, 214, 0) 74%),
+    radial-gradient(38% 32% at 88% 30%, rgba(107, 130, 255, 0.09) 0%, rgba(107, 130, 255, 0) 66%);
+  animation: auroraViolet 68s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+}
+
+.aurora__plum {
+  background:
+    radial-gradient(64% 50% at 80% 70%, rgba(193, 119, 163, 0.24) 0%, rgba(193, 119, 163, 0.06) 44%, rgba(193, 119, 163, 0) 76%),
+    radial-gradient(40% 30% at 62% 96%, rgba(240, 160, 165, 0.08) 0%, rgba(240, 160, 165, 0) 68%);
+  animation: auroraPlum 76s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+}
+
+.aurora__veil {
+  background:
+    radial-gradient(120% 78% at 50% -10%, rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, 0.42) 100%),
+    linear-gradient(to bottom, rgba(8,8,13, 0.55) 0%, rgba(8,8,13, 0) 22%, rgba(8,8,13, 0) 76%, rgba(8,8,13, 0.6) 100%);
+}
+
+@keyframes auroraLime {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.92 }
+  50% { transform: translate3d(1.6%, 2.2%, 0) scale(1.05); opacity: 1 }
+  100% { transform: translate3d(-1.2%, 1.1%, 0) scale(1.02); opacity: 0.88 }
+}
+
+@keyframes auroraViolet {
+  0% { transform: translate3d(0, 0, 0) scale(1.02); opacity: 0.9 }
+  50% { transform: translate3d(-2%, -1.6%, 0) scale(1.07); opacity: 1 }
+  100% { transform: translate3d(1.4%, 1.8%, 0) scale(1); opacity: 0.86 }
+}
+
+@keyframes auroraPlum {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85 }
+  50% { transform: translate3d(2.2%, -1.2%, 0) scale(1.06); opacity: 1 }
+  100% { transform: translate3d(-1.6%, 0.8%, 0) scale(1.01); opacity: 0.9 }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora { transform: none; transition: none }
+  .aurora__lime,
+  .aurora__violet,
+  .aurora__plum { animation: none }
+}
+
+/* ================= ivory theme (light) ================= */
+html.light .glass {
+  background: rgb(var(--c-ink));
+  border: 1px solid rgb(var(--c-line));
+  box-shadow: 0 1px 2px rgba(18,18,26,0.04), 0 14px 30px -22px rgba(18,18,26,0.16);
+}
+html.light .glass-soft {
+  background: rgb(var(--c-surface-2));
+  border: 1px solid rgb(var(--c-line));
+  box-shadow: none;
+}
+html.light .glass-strong {
+  background: rgb(var(--c-ink));
+  border: 1px solid rgb(var(--c-line));
+  box-shadow: 0 1px 2px rgba(18,18,26,0.05), 0 22px 44px -28px rgba(18,18,26,0.22);
+}
+html.light .gloss::after { background: none; }
+html.light .hairline-t { border-top-color: rgb(var(--c-line)); }
+html.light .text-soft { color: #4A4760; }
+html.light .bevel { transform: none; }
+html.light .grad-text {
+  background-image: none;
+  animation: none;
+  color: rgb(var(--c-ivory));
+  -webkit-text-fill-color: rgb(var(--c-ivory));
+}
+html.light .glow-lime { box-shadow: 0 1px 2px rgba(18,18,26,0.05), 0 12px 26px -20px rgba(18,18,26,0.18); }
+html.light .glow-plum { box-shadow: 0 1px 2px rgba(18,18,26,0.05), 0 12px 26px -20px rgba(18,18,26,0.18); }
+html.light .eyebrow { color: #3341AC; }
+html.light .band { box-shadow: none; }
+html.light .num { letter-spacing: 0; }
+
+/* coloured surfaces keep their own ink */
+html.light .panel-lime { --c-ivory: 244 241 251; --c-muted: 224 218 244; --c-graphite: 240 236 250; }
+html.light .sand-sculpt { --c-ivory: 244 241 251; --c-muted: 224 218 244; --c-graphite: 240 236 250; }
+
+  /* the one default sand material for the subject cards: matte sand, fine
+     grain, the app's violet/copper light inside it. no colour coding. */
+  .sand-card {
+    background-color: #14121A;
+    background-image:
+      var(--sand-grain),
+      radial-gradient(120% 100% at 88% -10%, rgba(169,154,245,0.14) 0%, rgba(169,154,245,0) 60%),
+      radial-gradient(120% 100% at 8% 112%, rgba(214,150,110,0.10) 0%, rgba(214,150,110,0) 58%),
+      linear-gradient(168deg, #1B1A28 0%, #121118 100%);
+    background-blend-mode: soft-light, normal, normal, normal;
+    color: #F4F1FB;
+    border: 1px solid rgba(169,154,245,0.14);
+    box-shadow: inset 0 1px 0 rgba(214,197,223,0.08), 0 26px 46px -34px rgba(0,0,0,0.95);
+  }
+  html.light .sand-card {
+    background-color: #F8F0E1;
+    background-image:
+      var(--sand-grain),
+      radial-gradient(120% 100% at 88% -10%, rgba(169,154,245,0.10) 0%, rgba(169,154,245,0) 60%),
+      radial-gradient(120% 100% at 8% 112%, rgba(190,120,90,0.08) 0%, rgba(190,120,90,0) 58%),
+      linear-gradient(150deg, #F9F2E4 0%, #EEDFC6 100%);
+    background-blend-mode: soft-light, normal, normal, normal;
+    color: #2A2118;
+    border-color: rgba(120,100,70,0.12);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 24px 42px -32px rgba(90,70,40,0.55);
+  }
+
+  /* the small header capsules: quieter than the سند name capsule */
+  .header-dot {
+    background-color: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.10);
+    box-shadow: 0 10px 20px -16px rgba(0,0,0,0.85);
+  }
+  html.light .header-dot {
+    background-color: rgba(18,18,26,0.05);
+    border-color: rgba(18,18,26,0.07);
+    box-shadow: 0 10px 20px -18px rgba(40,40,70,0.35);
+  }
+
+  /* the icons take one colour from the navigation capsule — the same colour in
+     light and in dark, flat, no bevel */
+  .nav-solid {
+    background-color: #2F3BC0;
+    background-image: linear-gradient(160deg, #3A47D2 0%, #2F3BC0 52%, #2A2FA6 100%);
+    color: #FFFFFF;
+    border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 12px 22px -18px rgba(24,30,110,0.9);
+  }
+html.light .panel-plum { --c-ivory: 254 255 252; --c-muted: 226 219 242; --c-graphite: 240 236 250; }
+html.light .bg-lime { --c-ivory: 10 10 10; --c-muted: 52 50 34; }
+html.light .bg-plum { --c-ivory: 254 255 252; --c-muted: 226 219 242; }
+
+/* academic cards: one system in light, accent lives in the icon chip */
+html.light .subject-card {
+  background: rgb(var(--c-ink)) !important;
+  border: 1px solid rgb(var(--c-line)) !important;
+  box-shadow: 0 1px 2px rgba(18,18,26,0.04), 0 14px 30px -22px rgba(18,18,26,0.16) !important;
+}
+html.light .subject-card:hover {
+  box-shadow: 0 2px 4px rgba(18,18,26,0.05), 0 20px 40px -26px rgba(18,18,26,0.22) !important;
+}
+/* card ink follows the surface it is actually painted on: the light theme
+   flattens every card to one material, so the text there is always dark */
+.subject-card {
+  --card-ink: rgb(var(--c-ivory));
+  --card-sub: rgba(var(--c-ivory), 0.62);
+  --card-arrow-bg: rgba(var(--c-ivory), 0.10);
+  --card-arrow-fg: rgb(var(--c-ivory));
+}
+.subject-card[data-variant='lime'] {
+  --card-ink: #08080D;
+  --card-sub: rgba(8, 8, 13, 0.65);
+  --card-arrow-bg: rgba(8, 8, 13, 0.10);
+  --card-arrow-fg: #08080D;
+}
+.subject-card[data-variant='plum'] {
+  --card-ink: #F7F5FF;
+  --card-sub: rgba(247, 245, 255, 0.65);
+  --card-arrow-bg: rgba(255, 255, 255, 0.14);
+  --card-arrow-fg: #F7F5FF;
+}
+html.light .subject-card,
+html.light .subject-card[data-variant='lime'],
+html.light .subject-card[data-variant='plum'] {
+  --card-ink: #12121A;
+  --card-sub: rgba(18, 18, 26, 0.6);
+  --card-arrow-bg: rgba(18, 18, 26, 0.06);
+  --card-arrow-fg: #12121A;
+}
+
+/* one icon-chip rule for every subject card; the coloured card is the only exception */
+.subject-chip {
+  background: rgba(169,154,245,0.13);
+  color: #A99AF5;
+  box-shadow: inset 0 0 0 1px rgba(169,154,245,0.26);
+}
+.subject-card[data-variant='lime'] .subject-chip {
+  background: rgba(255,255,255,0.22);
+  color: #08080D;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5);
+}
+html.light .subject-card .subject-chip,
+html.light .subject-card[data-variant='lime'] .subject-chip {
+  background: rgba(44,72,233,0.09);
+  color: #2C48E9;
+  box-shadow: inset 0 0 0 1px rgba(44,72,233,0.14);
+}
+
+html.light .nav-item-active {
+  background: rgba(44,72,233,0.20);
+  color: #12121A;
+  box-shadow: inset 0 0 0 1px rgba(51,65,172,0.25);
+}
+html.light .nav-item-active svg { color: #2C48E9; }
+html.light .panel-lime {
+  background-image:
+    var(--sand-grain),
+    radial-gradient(58% 44% at 20% 0%, rgba(214,197,223,0.24) 0%, rgba(214,197,223,0) 62%),
+    linear-gradient(156deg, #1B2C9E 0%, #2F3BC0 42%, #4A37A0 74%, #7A5680 100%);
+  background-blend-mode: soft-light, normal, normal;
+  box-shadow: 0 1px 2px rgba(18,18,26,0.05), 0 18px 36px -26px rgba(20,28,110,0.5);
+}
+
+/* atmosphere: almost none, no pink or green washes */
+html.light .aurora { background: rgb(var(--c-canvas)); }
+html.light .aurora__lime,
+html.light .aurora__violet,
+html.light .aurora__plum { opacity: 0.28; animation: none; }
+html.light .aurora__lime { background: radial-gradient(58% 46% at 12% 0%, rgba(44,72,233,0.16) 0%, rgba(44,72,233,0) 72%); }
+html.light .aurora__violet { background: radial-gradient(60% 48% at 82% 42%, rgba(169,142,220,0.55) 0%, rgba(169,142,220,0) 74%); }
+html.light .aurora__plum { background: radial-gradient(70% 50% at 40% 108%, rgba(169,142,220,0.45) 0%, rgba(169,142,220,0) 76%); }
+html.light .aurora__veil { background: none; }
+html.light ::-webkit-scrollbar-thumb { background: rgba(18,18,26,0.18); }
+html.light ::selection { background: rgba(44,72,233,0.45); color: #12121A; }
+
+/* ---- eyes: one natural blink every 3s, plus one on app open ---- */
+@keyframes ledgr-blink {
+  0%, 94.5%, 100% { transform: scaleY(1); }
+  96.5% { transform: scaleY(0.08); }
+}
+.blink-once {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kewex-blink-once 520ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+@keyframes kewex-blink-once {
+  0% { transform: scaleY(1); }
+  35% { transform: scaleY(0.06); }
+  65% { transform: scaleY(0.06); }
+  100% { transform: scaleY(1); }
+}
+
+.blink-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ledgr-blink 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: -2.87s;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .blink-eye { animation: none; }
+}
+
+/* ---- cinematic switch ---- */
+
+
+/* ---------- in-app splash (item 23): one blink, then out ---------- */
+.ledgr-splash {
+  animation: splash-out 320ms ease 520ms forwards;
+  will-change: opacity;
+}
+.ledgr-splash-mark {
+  animation: splash-blink 150ms ease 150ms 1;
+}
+html.splash-done .ledgr-splash { display: none; }
+@keyframes splash-out {
+  to { opacity: 0; visibility: hidden; }
+}
+@keyframes splash-blink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.22; transform: scale(0.97); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ledgr-splash { animation: splash-out 1ms linear 0ms forwards; }
+  .ledgr-splash-mark { animation: none; }
+}
+
+/* ---------- organic sand shapes (always-on background layer) ---------- */
+.aurora__blobs {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  opacity: 0.5;
+}
+.aurora__blob { filter: blur(88px); }
+.aurora__blob--a { opacity: 0.62; }
+.aurora__blob--b { opacity: 0.5; }
+.aurora__blob--c { opacity: 0.4; }
+.aurora__grain {
+  position: absolute;
+  inset: 0;
+  background-image: var(--sand-grain);
+  background-size: 150px 150px;
+  opacity: 0.5;
+  mix-blend-mode: soft-light;
+}
+html.light .aurora__blobs { opacity: 0.42; }
+html.light .aurora__grain { opacity: 0.3; }
+@media (max-width: 640px) {
+  .aurora__blobs { opacity: 0.34; }
+  .aurora__blob { filter: blur(58px); }
+  .aurora__blob--c { display: none; }
+  .aurora__grain { opacity: 0.36; }
+}
+
+/* ---------- Sand Dissolve: fine-grain page reveal (no big particles) ---------- */
+.sand-dissolve {
+  position: relative;
+}
+/* The reveal is a plain fade+lift. No grain layer: painted over a dark page it
+   reads as a grey noisy rectangle instead of a transition. */
+.sand-dissolve::after { content: none; }
+@keyframes sandDissolve {
+  0% { opacity: 0.55; transform: translateY(6px); }
+  100% { opacity: 0; transform: none; }
+}
+/* ---------- Liquid Morph for the active navigation capsule ---------- */
+.nav-morph {
+  transition: border-radius 420ms cubic-bezier(0.16, 1, 0.3, 1), padding 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 320ms ease, color 320ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sand-dissolve::after { animation: none; opacity: 0; }
+  .nav-morph { transition: none; }
+}
+
+/* ---------- no visible scroll tracks anywhere in the app ---------- */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* safety: a reveal animation must never leave content invisible.
+   The resting state is visible; the animation only decorates the entrance. */
+.animate-rise,
+[data-reveal] { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  [data-reveal] { animation: none !important; }
+}
+
+
+/* ---------- deep ocean login: background ---------- */
+.lg-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% -10%, #08070D 0%, #0E0B1F 42%, #191340 76%, #221A52 100%);
+}
+.lg-light {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  will-change: transform, opacity;
+}
+.lg-light--top {
+  width: 120vw; height: 60vh;
+  top: -22vh; left: 50%; transform: translateX(-50%);
+  background: radial-gradient(circle at 50% 50%, rgba(140,192,255,0.34) 0%, rgba(58,86,255,0) 70%);
+  animation: lgBreathe 16s ease-in-out infinite;
+}
+.lg-light--mid {
+  width: 90vw; height: 50vh;
+  bottom: -18vh; left: 50%; transform: translateX(-50%);
+  background: radial-gradient(circle at 50% 50%, rgba(122,120,255,0.42) 0%, rgba(58,86,255,0) 72%);
+  animation: lgBreathe 22s ease-in-out infinite reverse;
+}
+.lg-blob {
+  position: absolute;
+  border-radius: 46% 54% 58% 42% / 52% 44% 56% 48%;
+  filter: blur(48px);
+  opacity: 0.9;
+  will-change: transform;
+}
+.lg-blob--a {
+  width: 78vw; height: 40vh; top: 6%; left: -18%;
+  background: linear-gradient(135deg, rgba(58,86,255,0.55), rgba(140,192,255,0.14));
+  animation: lgDrift1 18s ease-in-out infinite;
+}
+.lg-blob--b {
+  width: 92vw; height: 34vh; top: 34%; right: -26%;
+  background: linear-gradient(210deg, rgba(30,23,71,0.85), rgba(186,169,255,0.18));
+  animation: lgDrift2 24s ease-in-out infinite;
+}
+.lg-blob--c {
+  width: 84vw; height: 30vh; bottom: 4%; left: -14%;
+  background: linear-gradient(30deg, rgba(122,120,255,0.34), rgba(8,7,15,0.22));
+  animation: lgDrift3 21s ease-in-out infinite;
+}
+.lg-blob--d {
+  width: 60vw; height: 26vh; bottom: 22%; right: -10%;
+  background: linear-gradient(300deg, rgba(140,192,255,0.22), rgba(58,86,255,0.06));
+  animation: lgDrift1 27s ease-in-out infinite reverse;
+}
+.lg-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(90% 60% at 50% 100%, rgba(8,7,13,0) 40%, rgba(8,7,13,0.55) 100%),
+    linear-gradient(180deg, rgba(8,7,13,0.35) 0%, rgba(8,7,13,0) 30%, rgba(8,7,13,0.45) 100%);
+}
+@keyframes lgBreathe {
+  0%, 100% { opacity: 0.75; transform: translateX(-50%) scale(1); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.08); }
+}
+@keyframes lgDrift1 {
+  0%, 100% { transform: translate3d(0,0,0) rotate(0deg) scale(1); }
+  50% { transform: translate3d(6vw,-4vh,0) rotate(8deg) scale(1.06); }
+}
+@keyframes lgDrift2 {
+  0%, 100% { transform: translate3d(0,0,0) rotate(0deg) scale(1); }
+  50% { transform: translate3d(-7vw,5vh,0) rotate(-10deg) scale(1.08); }
+}
+@keyframes lgDrift3 {
+  0%, 100% { transform: translate3d(0,0,0) rotate(0deg) scale(1); }
+  50% { transform: translate3d(5vw,-6vh,0) rotate(6deg) scale(1.05); }
+}
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- glass card ---------- */
+.lg-card {
+  background: linear-gradient(158deg, rgba(255,255,255,0.13) 0%, rgba(20,16,42,0.62) 46%, rgba(10,8,20,0.8) 100%);
+  border: 1px solid rgba(255,255,255,0.20);
+  box-shadow:
+    0 30px 90px -40px rgba(8,7,13,0.95),
+    0 0 64px -28px rgba(122,120,255,0.55),
+    inset 0 1px 0 rgba(255,255,255,0.28),
+    inset 0 -1px 0 rgba(255,255,255,0.06);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  animation: lgFloat 11s ease-in-out infinite;
+}
+.lg-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(70% 45% at 50% -8%, rgba(255,255,255,0.18), rgba(255,255,255,0) 70%);
+  pointer-events: none;
+}
+@keyframes lgFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.lg-input {
+  background: rgba(20,16,42,0.55);
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.10);
+  transition: border-color .3s ease, box-shadow .3s ease, background .3s ease;
+}
+.lg-input:focus {
+  border-color: rgba(122,120,255,0.7);
+  box-shadow: 0 0 0 1px rgba(122,120,255,0.38), 0 0 26px -10px rgba(122,120,255,0.75), inset 0 1px 0 rgba(255,255,255,0.16);
+  background: rgba(58,86,255,0.16);
+}
+.lg-btn {
+  background: linear-gradient(135deg, rgba(122,120,255,0.95) 0%, rgba(58,86,255,0.96) 55%, rgba(42,63,209,0.98) 100%);
+  border: 1px solid rgba(255,255,255,0.28);
+  box-shadow: 0 16px 40px -18px rgba(58,86,255,0.9), inset 0 1px 0 rgba(255,255,255,0.4);
+  transition: transform .18s ease, box-shadow .3s ease, filter .3s ease;
+}
+.lg-btn:hover { filter: brightness(1.08); box-shadow: 0 20px 46px -18px rgba(58,86,255,0.95), inset 0 1px 0 rgba(255,255,255,0.45); }
+.lg-btn:active { transform: scale(0.985); }
+
+/* light theme: same system on a bright sky base */
+html.light .lg-bg {
+  background: radial-gradient(120% 90% at 50% -10%, #FBFAFF 0%, #F1ECFF 45%, #E3DBFF 78%, #D6CBFF 100%);
+}
+html.light .lg-light--top { background: radial-gradient(circle at 50% 50%, rgba(140,192,255,0.30) 0%, rgba(58,86,255,0) 70%); }
+html.light .lg-light--mid { background: radial-gradient(circle at 50% 50%, rgba(122,120,255,0.26) 0%, rgba(58,86,255,0) 72%); }
+html.light .lg-blob--a { background: linear-gradient(135deg, rgba(186,169,255,0.6), rgba(255,255,255,0.25)); }
+html.light .lg-blob--b { background: linear-gradient(210deg, rgba(214,203,255,0.75), rgba(140,192,255,0.14)); }
+html.light .lg-blob--c { background: linear-gradient(30deg, rgba(140,192,255,0.45), rgba(255,255,255,0.28)); }
+html.light .lg-blob--d { background: linear-gradient(300deg, rgba(255,255,255,0.55), rgba(122,120,255,0.12)); }
+html.light .lg-veil {
+  background:
+    radial-gradient(90% 60% at 50% 100%, rgba(255,255,255,0) 40%, rgba(183,220,247,0.55) 100%),
+    linear-gradient(180deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 30%, rgba(183,220,247,0.35) 100%);
+}
+html.light .lg-card {
+  background: linear-gradient(158deg, rgba(255,255,255,0.88) 0%, rgba(248,245,255,0.8) 46%, rgba(240,236,255,0.84) 100%);
+  border-color: rgba(122,120,255,0.22);
+  box-shadow: 0 26px 70px -34px rgba(58,86,255,0.35), 0 0 50px -28px rgba(186,169,255,0.55), inset 0 1px 0 rgba(255,255,255,0.9);
+}
+html.light .lg-input { background: rgba(255,255,255,0.75); border-color: rgba(122,120,255,0.22); }
+html.light .lg-btn {
+  background: linear-gradient(135deg, #7A78FF 0%, #3A56FF 55%, #2A3FD1 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-card, .lg-blob, .lg-light { animation: none !important; }
+}
+
+/* ---------- login typography that follows the theme ---------- */
+.lg-card { color: #EAF6FF; }
+html.light .lg-card { color: #0B2A44; }
+.lg-muted { color: rgba(234,246,255,0.62); }
+html.light .lg-muted { color: rgba(11,42,68,0.62); }
+.lg-faint { color: rgba(234,246,255,0.62); }
+html.light .lg-faint { color: rgba(11,42,68,0.66); }
+.lg-line { border-color: rgba(255,255,255,0.14); }
+html.light .lg-line { border-color: rgba(122,120,255,0.18); }
+.lg-chip {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.14);
+}
+html.light .lg-chip {
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(122,120,255,0.2);
+}
+.lg-chip[aria-pressed='true'] {
+  border-color: rgba(140,192,255,0.8);
+  background: rgba(122,120,255,0.16);
+  box-shadow: 0 0 26px -12px rgba(122,120,255,0.9);
+}
+html.light .lg-chip[aria-pressed='true'] {
+  border-color: rgba(58,86,255,0.55);
+  background: rgba(122,120,255,0.18);
+}
+.ice-field input { color: inherit; }
+html.light .ice-field { background: rgba(255,255,255,0.72) !important; border-color: rgba(122,120,255,0.22); }
+
+/* status / error surfaces that follow the theme */
+.lg-error {
+  border: 1px solid rgba(255,118,94,0.38);
+  background: rgba(255,118,94,0.12);
+  color: #FFC2B8;
+}
+html.light .lg-error {
+  border-color: rgba(214,63,44,0.35);
+  background: rgba(255,118,94,0.14);
+  color: #9B2C1C;
+}
+
+/* ---------- sand material: warm background glows + card surfaces ---------- */
+.sand-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(58% 44% at 2% 88%, rgba(124, 92, 255, 0.2) 0%, rgba(124, 92, 255, 0) 68%),
+    radial-gradient(52% 40% at 98% 74%, rgba(201, 134, 90, 0.24) 0%, rgba(201, 134, 90, 0) 70%),
+    radial-gradient(62% 40% at 10% 4%, rgba(233, 220, 197, 0.16) 0%, rgba(233, 220, 197, 0) 60%),
+    radial-gradient(58% 44% at 90% 16%, rgba(214, 197, 170, 0.13) 0%, rgba(214, 197, 170, 0) 62%),
+    radial-gradient(76% 48% at 50% 102%, rgba(198, 180, 155, 0.12) 0%, rgba(198, 180, 155, 0) 66%);
+}
+html.light .sand-glow {
+  background:
+    radial-gradient(62% 40% at 10% 4%, rgba(214, 190, 155, 0.28) 0%, rgba(214, 190, 155, 0) 62%),
+    radial-gradient(58% 44% at 90% 16%, rgba(198, 174, 140, 0.22) 0%, rgba(198, 174, 140, 0) 64%),
+    radial-gradient(76% 48% at 50% 102%, rgba(186, 164, 132, 0.2) 0%, rgba(186, 164, 132, 0) 68%);
+}
+
+/* subject cards: the same material as the floating navigation bar */
+.glass-card {
+  background:
+    radial-gradient(120% 120% at 88% 0%, rgba(124, 92, 255, 0.22) 0%, rgba(124, 92, 255, 0) 58%),
+    radial-gradient(95% 95% at 4% 100%, rgba(44, 72, 233, 0.18) 0%, rgba(44, 72, 233, 0) 60%),
+    linear-gradient(150deg, rgba(26, 26, 38, 0.94) 0%, rgba(15, 15, 24, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 30px 60px -40px rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(14px) saturate(120%);
+}
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 34px 70px -42px rgba(0, 0, 0, 0.95),
+    0 0 40px -18px rgba(124, 92, 255, 0.45);
+}
+html.light .glass-card {
+  background:
+    radial-gradient(120% 120% at 88% 0%, rgba(124, 92, 255, 0.16) 0%, rgba(124, 92, 255, 0) 60%),
+    radial-gradient(95% 95% at 4% 100%, rgba(44, 72, 233, 0.1) 0%, rgba(44, 72, 233, 0) 62%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.92) 0%, rgba(247, 245, 255, 0.86) 100%);
+  border-color: rgba(18, 18, 26, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 24px 50px -40px rgba(18, 18, 26, 0.35);
+}
+html.light .glass-card:hover {
+  border-color: rgba(44, 72, 233, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 26px 56px -40px rgba(18, 18, 26, 0.4);
+}
+
+/* sand subject cards: one material for every card, the accent stays inside */
+.subject-card[data-variant='sand'],
+html.light .subject-card[data-variant='sand'] {
+  --card-ink: #F4F1FB;
+  --card-sub: rgba(244, 241, 251, 0.62);
+  --card-arrow-bg: rgba(255, 255, 255, 0.1);
+  --card-arrow-fg: #F4F1FB;
+}
+html.light .subject-card[data-variant='sand'] {
+  --card-ink: #12121A;
+  --card-sub: rgba(18, 18, 26, 0.6);
+  --card-arrow-bg: rgba(18, 18, 26, 0.06);
+  --card-arrow-fg: #12121A;
+}
+/* the light theme flattens every subject card to white; glass cards keep their material */
+html.light .subject-card.glass-card,
+html.light .subject-card[data-variant='sand'] {
+  background-image:
+    radial-gradient(120% 120% at 88% 0%, rgba(124, 92, 255, 0.16) 0%, rgba(124, 92, 255, 0) 60%),
+    radial-gradient(95% 95% at 4% 100%, rgba(44, 72, 233, 0.1) 0%, rgba(44, 72, 233, 0) 62%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.92) 0%, rgba(247, 245, 255, 0.86) 100%) !important;
+  border: 1px solid rgba(18, 18, 26, 0.08) !important;
+}
+.subject-card[data-variant='sand'] .subject-chip {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.subject-card[data-variant='sand'] .subject-chip svg {
+  color: #A9B8FF;
+}
+html.light .subject-card[data-variant='sand'] .subject-chip {
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+html.light .subject-card[data-variant='sand'] .subject-chip svg {
+  color: #2C48E9;
+}
+
+
+/* ---------- zero visible edges: separation by light, shadow and gradient only ---------- */
+.glass,
+.glass-soft,
+.glass-strong,
+.glass-card,
+.sand,
+.sand-soft,
+.sand-strong {
+  border-color: transparent !important;
+}
+header {
+  border-bottom-color: transparent !important;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- exam cards (student subject page) ----------
+   The surface and the primary action borrow the nav capsule's own language
+   (sand-sculpt gradient, soft glow) so the card reads as part of سند. */
+.exam-card { border: 1px solid rgb(var(--c-line)); }
+.exam-cta-progress,
+.exam-cta-done {
+  position: relative;
+  background-color: rgba(14, 14, 24, 0.55);
+  background-image: linear-gradient(157deg, rgba(27, 44, 158, 0.55) 0%, rgba(74, 55, 160, 0.5) 60%, rgba(142, 106, 138, 0.45) 100%);
+  border: 1px solid rgba(214, 197, 223, 0.22);
+  box-shadow: 0 12px 30px -22px rgba(47, 59, 192, 0.9);
+}
+.exam-cta-progress,
+.exam-cta-done { box-shadow: 0 12px 30px -22px rgba(47, 59, 192, 0.9); }
+html.light .exam-cta-progress,
+html.light .exam-cta-done {
+  background-image: linear-gradient(157deg, #1B2C9E 0%, #4A37A0 60%, #6B4A85 100%);
+  color: #F4F1FB;
+}
+
+@layer components {
+  /* exam cards: soft pastel on light, dark glass with a tint glow on dark */
+  .exam-card {
+    background:
+      radial-gradient(120% 90% at 20% 0%, rgba(var(--tint-rgb), 0.20) 0%, rgba(var(--tint-rgb), 0) 62%),
+      linear-gradient(160deg, #F1F5FF 0%, #FBF1F4 100%);
+  }
+  html:not(.light) .exam-card {
+    background:
+      radial-gradient(120% 90% at 20% 0%, rgba(var(--tint-rgb), 0.34) 0%, rgba(var(--tint-rgb), 0) 64%),
+      linear-gradient(160deg, rgba(30, 32, 58, 0.92) 0%, rgba(15, 16, 26, 0.95) 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 30px 60px -34px rgba(0, 0, 0, 0.9);
+  }
+  .exam-kind { background: rgba(255, 255, 255, 0.72); color: #3B3A55; }
+  html:not(.light) .exam-kind { background: rgba(255, 255, 255, 0.09); color: rgba(247, 245, 255, 0.78); }
+  .exam-title { color: #12121A; }
+  html:not(.light) .exam-title { color: #F7F5FF; }
+  .exam-meta { color: #4A4760; }
+  html:not(.light) .exam-meta { color: rgba(198, 193, 217, 0.72); }
+  .exam-cta { background: #12121A; color: #ffffff; }
+  html:not(.light) .exam-cta { background: #F7F5FF; color: #12121A; }
+}
+
+@layer components {
+  /* dense subject rows: tight stack, tinted glass per subject */
+  .subject-dense {
+    background:
+      radial-gradient(120% 140% at 88% 0%, rgba(var(--tint-rgb), 0.34) 0%, rgba(var(--tint-rgb), 0) 62%),
+      linear-gradient(160deg, #FFFFFF 0%, #F5F4FB 100%);
+    box-shadow: 0 14px 34px -26px rgba(18, 18, 26, 0.35);
+  }
+  html:not(.light) .subject-dense {
+    background:
+      radial-gradient(120% 140% at 88% 0%, rgba(var(--tint-rgb), 0.36) 0%, rgba(var(--tint-rgb), 0) 64%),
+      linear-gradient(160deg, rgba(30, 32, 58, 0.92) 0%, rgba(14, 15, 24, 0.95) 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 18px 40px -30px rgba(0, 0, 0, 0.9);
+  }
+  .subject-dense .sd-title { color: #12121A; }
+  html:not(.light) .subject-dense .sd-title { color: #F7F5FF; }
+  .subject-dense .sd-tile { background: rgba(18, 18, 26, 0.06); color: #4A4760; }
+  html:not(.light) .subject-dense .sd-tile { background: rgba(255, 255, 255, 0.08); color: rgba(247, 245, 255, 0.78); }
+  .subject-dense .sd-icon { background: rgba(18, 18, 26, 0.05); color: #3B3A55; }
+  html:not(.light) .subject-dense .sd-icon { background: rgba(255, 255, 255, 0.09); color: #CFC9F5; }
+}
+
+/* ---------- page background: the default sand surface ----------
+   one matte sand field with fine grain and a soft white ellipse of light in
+   the middle; the violet, blue and copper live inside the material as faint
+   tints instead of separate colour fields. Replaces the old aurora wash. */
+.aurora {
+  background-color: #0A090D;
+  background-image:
+    var(--sand-grain),
+    radial-gradient(52% 34% at 54% 40%, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.045) 42%, rgba(255,255,255,0) 74%),
+    radial-gradient(72% 52% at 18% 10%, rgba(58,71,210,0.16) 0%, rgba(58,71,210,0) 68%),
+    radial-gradient(62% 48% at 90% 80%, rgba(190,120,90,0.11) 0%, rgba(190,120,90,0) 70%),
+    radial-gradient(60% 46% at 84% 24%, rgba(145,123,214,0.12) 0%, rgba(145,123,214,0) 70%),
+    linear-gradient(180deg, #0B0A0E 0%, #08070A 100%);
+  background-blend-mode: soft-light, normal, normal, normal, normal, normal;
+}
+.aurora > div { display: none; }
+html.light .aurora {
+  background-color: #F6F3EC;
+  background-image:
+    var(--sand-grain),
+    radial-gradient(52% 34% at 54% 40%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 74%),
+    radial-gradient(72% 52% at 18% 10%, rgba(58,71,210,0.10) 0%, rgba(58,71,210,0) 68%),
+    radial-gradient(62% 48% at 90% 80%, rgba(190,120,90,0.08) 0%, rgba(190,120,90,0) 70%),
+    radial-gradient(60% 46% at 84% 24%, rgba(145,123,214,0.08) 0%, rgba(145,123,214,0) 70%),
+    linear-gradient(180deg, #F8F5EF 0%, #EFEBE2 100%);
+  background-blend-mode: soft-light, normal, normal, normal, normal, normal;
+}
+
+/* ---------- text effects (Arabic, RTL) ---------- */
+@keyframes kxShimmerSweep {
+  0% { background-position: 130% 0; }
+  100% { background-position: -30% 0; }
+}
+.kx-shimmer {
+  background-image: linear-gradient(100deg, currentColor 0%, currentColor 38%, var(--kx-shimmer-hl, rgba(255, 255, 255, 0.92)) 50%, currentColor 62%, currentColor 100%);
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: kxShimmerSweep var(--kx-shimmer-duration, 2600ms) linear infinite;
+}
+@keyframes kxWaveLift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.16em); }
+}
+.kx-wave-word {
+  display: inline-block;
+  animation: kxWaveLift 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* ---------- app texture (from his image, V removed) ---------- */
+.kx-tex {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url('/tex/kewex-tex-dark.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.28;
+  filter: saturate(0.85);
+}
+html.light .kx-tex {
+  background-image: url('/tex/kewex-tex-light.jpg');
+  opacity: 0.35;
+  filter: none;
+}
+
+html.light .kx-shimmer {
+  --kx-shimmer-hl: rgba(36, 75, 255, 0.9);
+}
+
+/* ---------- liquid glass card ---------- */
+.liquid-glass {
+  --lg-ink: #12121a;
+  --lg-soft: #4a4760;
+  --lg-pill: rgba(255, 255, 255, 0.72);
+  --lg-pill-ink: #3b3a55;
+  --lg-btn: #12121a;
+  --lg-btn-ink: #ffffff;
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.3) 46%, rgba(255, 255, 255, 0.5) 100%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  backdrop-filter: blur(26px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    0 30px 70px -34px rgba(8, 8, 13, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.3);
+}
+.liquid-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 34%, rgba(255, 255, 255, 0) 66%, rgba(255, 255, 255, 0.3) 100%);
+}
+html:not(.light) .liquid-glass {
+  --lg-ink: #f7f5ff;
+  --lg-soft: #c6c1d9;
+  --lg-pill: rgba(255, 255, 255, 0.16);
+  --lg-pill-ink: #efedff;
+  --lg-btn: rgba(255, 255, 255, 0.94);
+  --lg-btn-ink: #12121a;
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.05) 46%, rgba(255, 255, 255, 0.12) 100%);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 30px 70px -30px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+html:not(.light) .liquid-glass::after {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 34%, rgba(255, 255, 255, 0) 66%, rgba(255, 255, 255, 0.14) 100%);
+}
+
+/* ---------- exam list cards: liquid glass ----------
+   the live /exams list (exams-by-subject) gets the same pane as the
+   carousel: translucent sheet, backdrop blur, bright rim, specular sweep.
+   the per-exam tint survives as a faint wash inside the glass. */
+.exam-card.liquid-glass {
+  background:
+    radial-gradient(120% 90% at 20% 0%, rgba(var(--tint-rgb), 0.16) 0%, rgba(var(--tint-rgb), 0) 62%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.3) 46%, rgba(255, 255, 255, 0.52) 100%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  backdrop-filter: blur(26px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow:
+    0 30px 70px -34px rgba(8, 8, 13, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.3);
+}
+html:not(.light) .exam-card.liquid-glass {
+  background:
+    radial-gradient(120% 90% at 20% 0%, rgba(var(--tint-rgb), 0.3) 0%, rgba(var(--tint-rgb), 0) 64%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.045) 46%, rgba(255, 255, 255, 0.11) 100%);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 30px 70px -30px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+html:not(.light) .exam-card .exam-meta { color: rgba(216, 212, 234, 0.84); }
+
+/* ================= liquid glass material (blue-violet) =================
+   one pane, reused everywhere. The gradient field sits behind the content so
+   the glass has colour to refract; the pane itself carries blur + saturation
+   lift, a violet-blue tint over a veil, a bright rim, an inner glow and a slow
+   specular sweep. Specificity is html:not(.light)/html.light so the pane wins
+   over the older sand surfaces it is layered on. */
+.kx-field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.kx-field::before {
+  content: '';
+  position: absolute;
+  inset: -22%;
+  background:
+    radial-gradient(44% 34% at 20% 16%, rgba(122, 88, 232, 0.40) 0%, rgba(122, 88, 232, 0) 62%),
+    radial-gradient(48% 36% at 84% 28%, rgba(52, 84, 232, 0.34) 0%, rgba(52, 84, 232, 0) 64%),
+    radial-gradient(52% 40% at 48% 92%, rgba(96, 116, 255, 0.26) 0%, rgba(96, 116, 255, 0) 66%);
+  filter: blur(14px);
+  animation: kx-breathe 26s ease-in-out infinite alternate;
+  /* طبقة لوحدها وحركة transform بس: البلور بيتحسب مرة واحدة بدل ما يتعاد كل فريم */
+  will-change: transform;
+  transform: translateZ(0);
+}
+html.light .kx-field::before { opacity: 0.5; }
+@keyframes kx-breathe {
+  /* من غير scale: أي تغيير في الحجم بيجبر المتصفح يعيد رسم البلور بالكامل */
+  from { transform: translate3d(-2%, -1%, 0); }
+  to   { transform: translate3d(2%, 2%, 0); }
+}
+
+/* the pane: structure only, so both modes keep blur, clipping and stacking */
+.kx-glass,
+.kx-glass-strong {
+  position: relative;
+  -webkit-backdrop-filter: blur(30px) saturate(185%);
+  backdrop-filter: blur(30px) saturate(185%);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* dark is the strong one */
+html:not(.light) .kx-glass {
+  background:
+    linear-gradient(152deg, rgba(18, 18, 32, 0.50) 0%, rgba(12, 12, 24, 0.58) 100%),
+    linear-gradient(152deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.05) 44%, rgba(255, 255, 255, 0.13) 100%),
+    linear-gradient(152deg, rgba(110, 92, 232, 0.26) 0%, rgba(52, 84, 224, 0.17) 100%);
+  border: 1px solid rgba(198, 190, 255, 0.30);
+  box-shadow:
+    0 34px 80px -34px rgba(6, 6, 16, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -20px 44px -26px rgba(140, 120, 255, 0.38);
+}
+html:not(.light) .kx-glass-strong {
+  background:
+    linear-gradient(152deg, rgba(22, 22, 40, 0.62) 0%, rgba(14, 14, 28, 0.70) 100%),
+    linear-gradient(152deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 44%, rgba(255, 255, 255, 0.16) 100%),
+    linear-gradient(152deg, rgba(112, 90, 240, 0.42) 0%, rgba(50, 86, 232, 0.30) 100%);
+  border: 1px solid rgba(210, 202, 255, 0.40);
+  box-shadow:
+    0 40px 90px -34px rgba(6, 6, 16, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.44),
+    inset 0 -24px 50px -26px rgba(150, 130, 255, 0.45);
+}
+
+/* light: same pane, milk instead of smoke */
+html.light .kx-glass {
+  background:
+    linear-gradient(152deg, rgba(255, 255, 255, 0.62) 0%, rgba(252, 251, 255, 0.70) 100%),
+    linear-gradient(152deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.44) 46%, rgba(255, 255, 255, 0.62) 100%),
+    linear-gradient(152deg, rgba(110, 92, 232, 0.13) 0%, rgba(52, 84, 224, 0.09) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 26px 60px -30px rgba(40, 40, 84, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -18px 40px -28px rgba(110, 92, 232, 0.24);
+}
+html.light .kx-glass-strong {
+  background:
+    linear-gradient(152deg, rgba(255, 255, 255, 0.70) 0%, rgba(253, 252, 255, 0.76) 100%),
+    linear-gradient(152deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.55) 46%, rgba(255, 255, 255, 0.72) 100%),
+    linear-gradient(152deg, rgba(110, 92, 232, 0.20) 0%, rgba(52, 84, 224, 0.14) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 28px 64px -30px rgba(40, 40, 84, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -18px 40px -28px rgba(110, 92, 232, 0.26);
+}
+
+/* the slow specular sweep across the surface */
+.kx-glass::after,
+.kx-glass-strong::after {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(112deg, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, 0.20) 50%, rgba(255, 255, 255, 0) 58%);
+  transform: translate3d(-70%, 0, 0);
+  animation: kx-sweep 9s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+html.light .kx-glass::after,
+html.light .kx-glass-strong::after {
+  background: linear-gradient(112deg, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, 0.60) 50%, rgba(255, 255, 255, 0) 58%);
+}
+@keyframes kx-sweep {
+  0%        { transform: translate3d(-70%, 0, 0); }
+  55%, 100% { transform: translate3d(70%, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kx-field::before, .kx-glass::after, .kx-glass-strong::after { animation: none; }
+}
+
+/* ink that sits on a glass pane: ivory in dark, deep ink in light */
+.kx-ink { color: #F7F5FF; }
+.kx-ink-soft { color: rgba(247, 245, 255, 0.74); }
+html.light .kx-ink { color: #12121A; }
+html.light .kx-ink-soft { color: #3B3A55; }
+
+/* ---------- the icon tile: the same material at small size ----------
+   at 32-56px a real backdrop blur is invisible and costs a frame, so the
+   tile is the pane's paint only: same tint, same rim, same top highlight,
+   same specular angle. Nothing to blur, nothing to pay for. */
+.kx-icon {
+  background:
+    linear-gradient(152deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.05) 46%, rgba(255, 255, 255, 0.13) 100%),
+    linear-gradient(152deg, rgba(110, 92, 232, 0.34) 0%, rgba(52, 84, 224, 0.24) 100%);
+  border: 1px solid rgba(198, 190, 255, 0.34);
+  box-shadow:
+    0 10px 22px -16px rgba(6, 6, 16, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.40),
+    inset 0 -8px 16px -12px rgba(150, 130, 255, 0.55);
+  color: #F2EFFF;
+}
+.kx-icon-strong {
+  background:
+    linear-gradient(152deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.07) 46%, rgba(255, 255, 255, 0.17) 100%),
+    linear-gradient(152deg, rgba(112, 90, 240, 0.62) 0%, rgba(50, 86, 232, 0.48) 100%);
+  border-color: rgba(214, 206, 255, 0.46);
+  box-shadow:
+    0 14px 30px -18px rgba(6, 6, 16, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    inset 0 -10px 20px -12px rgba(160, 140, 255, 0.6);
+}
+html.light .kx-icon {
+  background:
+    linear-gradient(152deg, rgba(255, 255, 255, 0.92) 0%, rgba(246, 243, 255, 0.86) 100%),
+    linear-gradient(152deg, rgba(110, 92, 232, 0.16) 0%, rgba(52, 84, 224, 0.11) 100%);
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 8px 18px -14px rgba(40, 40, 84, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -8px 16px -12px rgba(110, 92, 232, 0.3);
+  color: #2B2350;
+}
+html.light .kx-icon-strong {
+  background:
+    linear-gradient(152deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 246, 255, 0.92) 100%),
+    linear-gradient(152deg, rgba(110, 92, 232, 0.30) 0%, rgba(52, 84, 224, 0.22) 100%);
+  border-color: rgba(255, 255, 255, 1);
+  color: #1F1940;
+}
+
+/* subject rows become panes */
+html:not(.light) .subject-dense {
+  background:
+    linear-gradient(152deg, rgba(18, 18, 32, 0.50) 0%, rgba(12, 12, 24, 0.58) 100%),
+    linear-gradient(152deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.05) 44%, rgba(255, 255, 255, 0.13) 100%),
+    linear-gradient(152deg, rgba(110, 92, 232, 0.26) 0%, rgba(52, 84, 224, 0.17) 100%);
+  border: 1px solid rgba(198, 190, 255, 0.24);
+  box-shadow:
+    0 26px 60px -34px rgba(6, 6, 16, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+html.light .subject-dense {
+  background:
+    linear-gradient(152deg, rgba(255, 255, 255, 0.66) 0%, rgba(252, 251, 255, 0.74) 100%),
+    linear-gradient(152deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.5) 46%, rgba(255, 255, 255, 0.66) 100%),
+    linear-gradient(152deg, rgba(110, 92, 232, 0.13) 0%, rgba(52, 84, 224, 0.09) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 22px 52px -30px rgba(40, 40, 84, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* the small tiles inside the subject row carry the icon material */
+.subject-dense .sd-icon,
+.subject-dense .sd-tile {
+  background:
+    linear-gradient(152deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.05) 46%, rgba(255, 255, 255, 0.13) 100%),
+    linear-gradient(152deg, rgba(110, 92, 232, 0.34) 0%, rgba(52, 84, 224, 0.24) 100%);
+  border: 1px solid rgba(198, 190, 255, 0.30);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  color: #F2EFFF;
+}
+html.light .subject-dense .sd-icon,
+html.light .subject-dense .sd-tile {
+  background:
+    linear-gradient(152deg, rgba(255, 255, 255, 0.94) 0%, rgba(246, 243, 255, 0.88) 100%),
+    linear-gradient(152deg, rgba(110, 92, 232, 0.16) 0%, rgba(52, 84, 224, 0.11) 100%);
+  border-color: rgba(255, 255, 255, 0.95);
+  color: #2B2350;
+}
+
+/* admin surfaces: the same pane over the sand cards */
+html:not(.light) .kx-admin .sand,
+html:not(.light) .kx-admin .sand-sculpt {
+  background:
+    linear-gradient(152deg, rgba(18, 18, 32, 0.52) 0%, rgba(12, 12, 24, 0.6) 100%),
+    linear-gradient(152deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.05) 44%, rgba(255, 255, 255, 0.13) 100%),
+    linear-gradient(152deg, rgba(110, 92, 232, 0.24) 0%, rgba(52, 84, 224, 0.16) 100%);
+  border: 1px solid rgba(198, 190, 255, 0.22);
+  box-shadow:
+    0 26px 60px -34px rgba(6, 6, 16, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+html.light .kx-admin .sand,
+html.light .kx-admin .sand-sculpt {
+  background:
+    linear-gradient(152deg, rgba(255, 255, 255, 0.68) 0%, rgba(252, 251, 255, 0.76) 100%),
+    linear-gradient(152deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.52) 46%, rgba(255, 255, 255, 0.68) 100%),
+    linear-gradient(152deg, rgba(110, 92, 232, 0.13) 0%, rgba(52, 84, 224, 0.09) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 22px 52px -30px rgba(40, 40, 84, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* subject list cards + the icon tiles inside them */
+html:not(.light) .sand-card,
+html:not(.light) .subject-dense,
+html:not(.light) .kx-admin .sand,
+html:not(.light) .kx-admin .sand-sculpt {
+  -webkit-backdrop-filter: blur(26px) saturate(175%);
+  backdrop-filter: blur(26px) saturate(175%);
+}
+html.light .sand-card,
+html.light .subject-dense,
+html.light .kx-admin .sand,
+html.light .kx-admin .sand-sculpt {
+  -webkit-backdrop-filter: blur(26px) saturate(175%);
+  backdrop-filter: blur(26px) saturate(175%);
+}
+html:not(.light) .sand-card {
+  background:
+    linear-gradient(152deg, rgba(18, 18, 32, 0.52) 0%, rgba(12, 12, 24, 0.6) 100%),
+    linear-gradient(152deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.05) 44%, rgba(255, 255, 255, 0.13) 100%),
+    linear-gradient(152deg, rgba(110, 92, 232, 0.26) 0%, rgba(52, 84, 224, 0.17) 100%);
+  border: 1px solid rgba(198, 190, 255, 0.24);
+  box-shadow:
+    0 26px 60px -34px rgba(6, 6, 16, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+html.light .sand-card {
+  background:
+    linear-gradient(152deg, rgba(255, 255, 255, 0.66) 0%, rgba(252, 251, 255, 0.74) 100%),
+    linear-gradient(152deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.5) 46%, rgba(255, 255, 255, 0.66) 100%),
+    linear-gradient(152deg, rgba(110, 92, 232, 0.13) 0%, rgba(52, 84, 224, 0.09) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 22px 52px -30px rgba(40, 40, 84, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* nav-solid is the app's icon tile: give it the icon material */
+.nav-solid {
+  background:
+    linear-gradient(152deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 46%, rgba(255, 255, 255, 0.15) 100%),
+    linear-gradient(152deg, rgba(110, 92, 232, 0.40) 0%, rgba(52, 84, 224, 0.30) 100%);
+  border: 1px solid rgba(198, 190, 255, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -10px 20px -14px rgba(150, 130, 255, 0.6);
+  color: #F2EFFF;
+}
+html.light .nav-solid {
+  background:
+    linear-gradient(152deg, rgba(255, 255, 255, 0.94) 0%, rgba(246, 243, 255, 0.9) 100%),
+    linear-gradient(152deg, rgba(110, 92, 232, 0.20) 0%, rgba(52, 84, 224, 0.14) 100%);
+  border-color: rgba(255, 255, 255, 0.95);
+  color: #2B2350;
+}
+
+/* admin rows and overview cards: .glass/.gloss become the same pane */
+html:not(.light) .kx-admin .glass,
+html:not(.light) .kx-admin .gloss {
+  background:
+    linear-gradient(152deg, rgba(18, 18, 32, 0.52) 0%, rgba(12, 12, 24, 0.6) 100%),
+    linear-gradient(152deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.05) 44%, rgba(255, 255, 255, 0.13) 100%),
+    linear-gradient(152deg, rgba(110, 92, 232, 0.26) 0%, rgba(52, 84, 224, 0.17) 100%);
+  border: 1px solid rgba(198, 190, 255, 0.24);
+  box-shadow:
+    0 26px 60px -34px rgba(6, 6, 16, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(26px) saturate(175%);
+  backdrop-filter: blur(26px) saturate(175%);
+}
+html.light .kx-admin .glass,
+html.light .kx-admin .gloss {
+  background:
+    linear-gradient(152deg, rgba(255, 255, 255, 0.66) 0%, rgba(252, 251, 255, 0.74) 100%),
+    linear-gradient(152deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.5) 46%, rgba(255, 255, 255, 0.66) 100%),
+    linear-gradient(152deg, rgba(110, 92, 232, 0.13) 0%, rgba(52, 84, 224, 0.09) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 22px 52px -30px rgba(40, 40, 84, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  -webkit-backdrop-filter: blur(26px) saturate(175%);
+  backdrop-filter: blur(26px) saturate(175%);
+}
+
+/* the admin rows carry their own grain/gloss overlay: the pane replaces it */
+html:not(.light) .kx-admin .gloss::after,
+html:not(.light) .kx-admin .glass::after,
+html.light .kx-admin .gloss::after,
+html.light .kx-admin .glass::after { background: none; }
+html:not(.light) .kx-admin .glass,
+html:not(.light) .kx-admin .gloss { border-color: rgba(198, 190, 255, 0.24) !important; }
+html.light .kx-admin .glass,
+html.light .kx-admin .gloss { border-color: rgba(255, 255, 255, 0.9) !important; }
+
+/* the admin pane needs a denser base: the page grain shows straight through
+   the thinner glass and reads as speckle at row size */
+html:not(.light) .kx-admin .glass,
+html:not(.light) .kx-admin .gloss,
+html:not(.light) .kx-admin .sand,
+html:not(.light) .kx-admin .sand-sculpt { background-color: rgba(13, 13, 24, 0.86); }
+html.light .kx-admin .glass,
+html.light .kx-admin .gloss,
+html.light .kx-admin .sand,
+html.light .kx-admin .sand-sculpt { background-color: rgba(253, 252, 255, 0.9); }
+
+/* the admin row grain lives in ::before - the pane replaces it */
+html:not(.light) .kx-admin .gloss::before,
+html.light .kx-admin .gloss::before { content: none; }
+
+/* ---------- reader: selectable text, highlights, paper notes, study mode ---------- */
+.kx-text-layer { position: absolute; inset: 0; overflow: hidden; line-height: 1; text-size-adjust: none; forced-color-adjust: none; transform-origin: 0 0; z-index: 2; }
+.kx-text-layer span, .kx-text-layer br { color: transparent; position: absolute; white-space: pre; cursor: text; transform-origin: 0% 0%; }
+.kx-text-layer ::selection { background: rgba(118, 86, 219, 0.35); }
+.kx-text-layer .endOfContent { display: block; position: absolute; inset: 100% 0 0; z-index: -1; cursor: default; user-select: none; }
+
+.kx-hl { position: absolute; z-index: 3; background: rgba(139, 118, 232, 0.48); box-shadow: inset 0 -1px 0 rgba(90, 62, 200, 0.55); border-radius: 2px; }
+
+.note-slip {
+  position: absolute; top: 10px; inset-inline-start: 10px; z-index: 3; width: min(190px, 52%); text-align: start;
+  padding: 10px 12px 15px; border-radius: 10px; transform: rotate(-1.4deg);
+  background: linear-gradient(160deg, #1b1728 0%, #14111f 100%);
+  box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), 86% 100%, 72% calc(100% - 5px), 58% 100%, 44% calc(100% - 6px), 30% 100%, 16% calc(100% - 5px), 0 100%);
+}
+.note-slip::after {
+  content: ''; position: absolute; inset: 0; border-radius: 10px; pointer-events: none;
+  background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 22px);
+}
+.note-slip-pin { position: absolute; top: -4px; inset-inline-end: 14px; width: 16px; height: 5px; border-radius: 2px; background: rgba(118, 86, 219, 0.75); box-shadow: 0 0 10px rgba(118, 86, 219, 0.5); }
+.note-slip-text { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; font-size: 11.5px; line-height: 1.9; color: rgba(239, 234, 246, 0.88); }
+.note-slip-foot { display: block; margin-top: 4px; font-size: 9px; color: rgba(239, 234, 246, 0.35); }
+
+.note-paper { position: relative; background: linear-gradient(165deg, #1c1829 0%, #141120 100%); box-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+.note-paper::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 26px);
+}
+.note-input { direction: rtl; }
+
+html[data-study] .kx-study-hide { display: none !important; }
+html[data-study] main { padding-bottom: 6.5rem !important; }
+.kx-study-dot { width: 7px; height: 7px; border-radius: 9999px; background: #8b7be8; box-shadow: 0 0 12px 2px rgba(139, 123, 232, 0.7); animation: kxStudyPulse 2.4s ease-in-out infinite; }
+@keyframes kxStudyPulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+/* the install bar's call to action: violet by default, the season repaints it */
+.install-cta { background-color: #7656db; }
+
+
+/* the hero greeting: two lines maximum, and a long first name steps down a
+   size instead of pushing the headline into a wall */
+.kx-hero-name {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+h1[data-long='1'] .kx-hero-name { font-size: 0.82em; }
+
+/* ==================================================================
+   SLICE 10 — scroll and navigation smoothness.
+   A 26–30px backdrop blur behind a fixed bar re-blurs everything that
+   scrolls past it on every frame. Capped at 14px, which reads the same
+   at these sizes, and the fixed atmosphere layers get their own
+   composited layer so a scroll never repaints them.
+   ================================================================== */
+.liquid-glass,
+.exam-card.liquid-glass,
+.kx-glass,
+.kx-glass-strong,
+.lg-card,
+.glass-card,
+html:not(.light) .kx-admin .sand-sculpt {
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+}
+
+.kx-bg,
+.kx-xmas-lights,
+.kx-xmas-snow,
+.kx-snow-layer {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+html[data-xmas] .kx-bg { isolation: isolate; }
+
+/* nothing may sit under the app header: anchors and programmatic scrolls
+   stop below it instead of hiding the first row of content */
+html { scroll-padding-top: 84px; }
+
+/* the exam bar is opaque: content scrolling underneath must never read
+   through it, and the timer has to stay legible at a glance */
+.kx-exam-head {
+  background: rgba(255, 255, 255, 0.97);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+html:not(.light) .kx-exam-head { background: rgba(10, 9, 14, 0.96); }
+html[data-xmas] .kx-exam-head { background: rgba(26, 14, 18, 0.96); }
+
+/* fill the strip above the exam bar so nothing scrolls in the gap between
+   the app header and the exam bar */
+.kx-exam-head::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  height: 68px;
+  background: rgba(255, 255, 255, 0.99);
+}
+html:not(.light) .kx-exam-head::before { background: rgba(10, 9, 14, 0.98); }
+html[data-xmas] .kx-exam-head::before { background: rgba(26, 14, 18, 0.98); }
+
+/* ==================================================================
+   Exam cards as a stack, after the reference clip: one card in focus,
+   the neighbours behind it on both sides, a horizontal glide on change.
+   Transform + opacity only.
+   ================================================================== */
+.kx-stack {
+  position: relative;
+  padding: 10px 0 22px;
+  overflow: hidden;
+}
+/* the grid sits straight on the page: it takes the theme's own line colour
+   and adds no ground of its own, so normal mode keeps its indigo night and
+   christmas keeps its burgundy velvet. */
+.kx-stack::before {
+  content: '';
+  position: absolute;
+  inset: -26% -30% 42%;
+  background-image:
+    linear-gradient(to right, rgb(var(--kx-grid-ink) / var(--kx-grid-alpha)) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--kx-grid-ink) / var(--kx-grid-alpha)) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(62% 58% at 50% 42%, black 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(62% 58% at 50% 42%, black 0%, transparent 78%);
+  pointer-events: none;
+}
+.kx-stack { --kx-grid-ink: 176 168 255; --kx-grid-alpha: 0.055; }
+html[data-xmas] .kx-stack { --kx-grid-ink: 232 238 246; --kx-grid-alpha: 0.06; }
+html.light .kx-stack { --kx-grid-ink: 40 38 74; --kx-grid-alpha: 0.05; }
+.kx-stack-rail {
+  position: relative;
+  height: 306px;
+  perspective: 1400px;
+}
+@media (min-width: 640px) {
+  .kx-stack-rail { height: 330px; }
+}
+.kx-stack-slot {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  margin-left: 0;
+  translate: -50% 0;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.kx-stack-slot[data-place='right'] .kx-stack-card,
+.kx-stack-slot[data-place='left'] .kx-stack-card {
+  filter: blur(0.6px);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 24px 58px -34px rgba(8, 8, 13, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+html.light .kx-stack-slot[data-place='right'] .kx-stack-card,
+html.light .kx-stack-slot[data-place='left'] .kx-stack-card {
+  border-color: rgba(20, 20, 32, 0.12);
+  box-shadow:
+    0 24px 58px -34px rgba(20, 20, 32, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.kx-stack-slot[data-place='hidden'] { pointer-events: none; }
+.kx-stack-card {
+  height: 100%;
+  box-shadow: 0 30px 70px -38px rgba(8, 8, 13, 0.55);
+  transition: box-shadow 500ms ease, border-color 500ms ease;
+}
+.kx-stack-slot[data-place='center'] .kx-stack-card {
+  box-shadow: 0 34px 80px -40px rgba(8, 8, 13, 0.65);
+}
+html.light .kx-stack-slot[data-place='center'] .kx-stack-card {
+  box-shadow: 0 34px 80px -40px rgba(20, 20, 32, 0.28);
+}
+.kx-stack-plus {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  line-height: 1;
+  color: rgb(var(--c-ivory) / 0.4);
+}
+.kx-stack--single .kx-stack-rail {
+  height: auto;
+  display: flex;
+  justify-content: center;
+  perspective: none;
+}
+.kx-stack--single .kx-stack-slot {
+  position: relative;
+  inset-block: auto;
+  left: auto;
+  translate: none;
+  will-change: auto;
+}
+.kx-stack--single .kx-stack-card { height: auto; }
+.kx-stack--single::before { inset: -30% -30% 58%; }
+.kx-stack-dots { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 12px; }
+.kx-stack-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(var(--c-ivory) / 0.22);
+  transition: width 260ms ease, background 260ms ease;
+}
+.kx-stack-dot.is-on { width: 18px; background: rgb(var(--c-lime-ink) / 0.9); }
+.kx-stack-count { font-size: 11px; letter-spacing: 0.04em; color: rgb(var(--c-ivory) / 0.6); }
+@media (prefers-reduced-motion: reduce) {
+  .kx-stack-slot { transition: none; }
+}
+
+/* the undo line that takes a deleted row's place */
+@keyframes kewexUndoIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-undo-slot] > * { animation: none !important; }
+}
+
+@keyframes kewexUndoDrain {
+  from { width: 100%; }
+  to { width: 0%; }
+}
+
+
+/* ---------- lecture player: landscape without leaving the page ----------
+   Used when the phone refuses an orientation lock (iOS), and as the only
+   route on desktop. The box is swapped to the viewport's long side and turned
+   a quarter turn, so the video fills the screen and the page never scrolls. */
+.kx-player-landscape {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  width: 100vh !important;
+  height: 100vw !important;
+  aspect-ratio: auto !important;
+  border-radius: 0;
+  transform-origin: 0 0;
+  rotate: 90deg;
+  translate: 100vw 0;
+  background: #000;
+}
+
+
+/* ---------- academic progress: the gold bar ----------
+   CSS only, so the server and the browser render the same markup. */
+.kx-progress-fill {
+  transition: width 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.kx-progress-shine {
+  animation: kxProgressShine 4.8s ease-in-out infinite;
+  opacity: 0;
+}
+@keyframes kxProgressShine {
+  0% { transform: translateX(-60%); opacity: 0; }
+  12% { opacity: 0.85; }
+  55% { transform: translateX(260%); opacity: 0.6; }
+  60%, 100% { transform: translateX(260%); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kx-progress-shine { animation: none; opacity: 0; }
+  .kx-progress-fill { transition: none; }
+}
+
+
+/* ---------- academic progress card ----------
+   The app's own palette by default; burgundy and champagne gold only while the
+   Christmas mode is on. Everything is CSS, so server and browser agree. */
+.kx-acc-card {
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(118, 86, 219, 0.34) 0%, rgba(36, 75, 255, 0.16) 46%, rgba(10, 10, 22, 0.92) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(198, 190, 255, 0.20),
+    0 22px 50px -34px rgba(0, 0, 0, 0.95);
+}
+.kx-acc-glow { background: radial-gradient(circle, rgba(140, 120, 255, 0.30), transparent 68%); }
+.kx-acc-line { background: linear-gradient(90deg, transparent, rgba(198, 190, 255, 0.55), transparent); }
+.kx-acc-icon { color: #C9F27E; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55)); }
+.kx-acc-label { color: rgba(238, 236, 255, 0.66); }
+.kx-acc-value { color: #D8F79B; text-shadow: 0 0 18px rgba(201, 242, 126, 0.35); }
+.kx-acc-track { background: rgba(255, 255, 255, 0.08); }
+.kx-acc-fill {
+  background: linear-gradient(90deg, #7FC24A, #B7E86B 45%, #D8F79B);
+  box-shadow: 0 0 14px rgba(183, 232, 107, 0.50), 0 0 30px rgba(183, 232, 107, 0.20);
+}
+.kx-acc-caption { color: rgba(238, 236, 255, 0.58); }
+.kx-acc-hint { color: rgba(201, 242, 126, 0.92); }
+
+html[data-xmas] .kx-acc-card {
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(120, 26, 44, 0.55) 0%, rgba(58, 14, 26, 0.75) 45%, rgba(18, 10, 14, 0.92) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(214, 183, 120, 0.18),
+    0 22px 50px -34px rgba(0, 0, 0, 0.95);
+}
+html[data-xmas] .kx-acc-glow { background: radial-gradient(circle, rgba(214, 183, 120, 0.24), transparent 68%); }
+html[data-xmas] .kx-acc-line { background: linear-gradient(90deg, transparent, rgba(214, 183, 120, 0.55), transparent); }
+html[data-xmas] .kx-acc-icon { color: #E6C57F; }
+html[data-xmas] .kx-acc-label { color: rgba(232, 217, 191, 0.70); }
+html[data-xmas] .kx-acc-value { color: #F2DCA6; text-shadow: 0 0 18px rgba(242, 220, 166, 0.35); }
+html[data-xmas] .kx-acc-fill {
+  background: linear-gradient(90deg, #9A7A3C, #D6B778 45%, #F6E3B4);
+  box-shadow: 0 0 14px rgba(230, 197, 128, 0.55), 0 0 30px rgba(230, 197, 128, 0.22);
+}
+html[data-xmas] .kx-acc-caption { color: rgba(232, 217, 191, 0.60); }
+html[data-xmas] .kx-acc-hint { color: rgba(214, 183, 120, 0.92); }
+
+
+/* ---------- installed app ----------
+   In the installed window the page fills the screen, so the fixed atmosphere sits
+   directly under every card and the glass — which amplifies what is behind it —
+   reads brighter and more electric than the same card in the browser. In the
+   installed app only, calm the amplification and give the glass a little more of
+   its own body, so the lighting matches what he sees on the web. */
+@media (display-mode: standalone) {
+  html:not(.light) .kx-glass {
+    background:
+      linear-gradient(152deg, rgba(16, 16, 28, 0.66) 0%, rgba(11, 11, 22, 0.72) 100%),
+      linear-gradient(152deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.04) 44%, rgba(255, 255, 255, 0.10) 100%),
+      linear-gradient(152deg, rgba(104, 90, 214, 0.20) 0%, rgba(48, 74, 200, 0.13) 100%);
+  }
+  html:not(.light) .kx-glass-strong {
+    background:
+      linear-gradient(152deg, rgba(19, 19, 33, 0.74) 0%, rgba(12, 12, 24, 0.80) 100%),
+      linear-gradient(152deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.04) 44%, rgba(255, 255, 255, 0.10) 100%),
+      linear-gradient(152deg, rgba(104, 90, 214, 0.18) 0%, rgba(48, 74, 200, 0.12) 100%);
+  }
+  .kx-glass,
+  .kx-glass-strong {
+    -webkit-backdrop-filter: blur(26px) saturate(118%);
+    backdrop-filter: blur(26px) saturate(118%);
+  }
+  .kx-field::before {
+    opacity: 0.82;
+  }
+}
+
+/* keyboard-first: the first Tab reveals a real way past the chrome */
+.skip-link {
+  position: fixed;
+  inset-inline-start: 50%;
+  top: -100px;
+  transform: translateX(-50%);
+  z-index: 200;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #f7f5ff;
+  color: #0b0b12;
+  font-size: 13px;
+  font-weight: 700;
+  transition: top 160ms ease;
+}
+.skip-link:focus-visible { top: 12px; outline: 2px solid #8b7cf6; outline-offset: 3px; }
+
+@keyframes fadein { from { opacity: 0 } to { opacity: 1 } }
+@keyframes sheetup { from { opacity: 0; transform: translateY(28px) scale(.98) } to { opacity: 1; transform: none } }
+
+/* Long lists: the browser skips layout and paint for rows that are off-screen,
+   which is what made scrolling long exam/library pages stutter on a phone. */
+.cv-auto > * {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 120px;
+}
+
+
+
+@font-face {
+  font-family: 'Thmanyah Display AR';
+  src: url('/fonts/thmanyahserifdisplay-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Thmanyah Display AR';
+  src: url('/fonts/thmanyahserifdisplay-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Thmanyah Display AR';
+  src: url('/fonts/thmanyahserifdisplay-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Thmanyah Text AR';
+  src: url('/fonts/thmanyahseriftext-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Thmanyah Text AR';
+  src: url('/fonts/thmanyahseriftext-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@media print {
+  .cert-stage { padding: 0; }
+  @page { size: A4 portrait; margin: 6mm; }
+}
+
+/* ===== الشهادة: قالب أحمد المرجعي كصورة + الحقول فوقه ===== */
+.cert-stage {
+  display: flex;
+  justify-content: center;
+}
+.cert-canvas {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  aspect-ratio: 1 / 1;
+  container-type: inline-size;
+  filter: drop-shadow(0 22px 48px rgba(0, 0, 0, 0.55));
+}
+.cert-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.cert-canvas p {
+  position: absolute;
+  margin: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  line-height: 1;
+  white-space: nowrap;
+}
+.cf-name {
+  top: 35.7%;
+  transform: translateY(-50%);
+  font-family: 'Thmanyah Display AR', serif;
+  font-weight: 700;
+  color: #221809;
+}
+.cf-line {
+  top: 45%;
+  transform: translateY(-50%);
+  font-family: 'Thmanyah Text AR', serif;
+  font-weight: 400;
+  color: #2b2016;
+}
+.cf-score {
+  top: 51.8%;
+  transform: translateY(-50%);
+  font-family: 'Thmanyah Text AR', serif;
+  font-weight: 700;
+  font-size: 3.2cqw;
+  color: #221809;
+}
+.cert-canvas .cf-date {
+  top: 85.3%;
+  left: 78.6%;
+  right: auto;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  font-family: 'Thmanyah Text AR', serif;
+  font-weight: 400;
+  font-size: 2.1cqw;
+  color: #3a2c1b;
+}
+.cf-qr {
+  position: absolute;
+  left: 17.5%;
+  top: 72%;
+  width: 10.2%;
+  height: 10.35%;
+  display: block;
+}
+.cf-qr svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ===== حركة خفيفة بديل framer-motion ===== */
+@keyframes kx-check-draw {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes kx-letter-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes kx-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

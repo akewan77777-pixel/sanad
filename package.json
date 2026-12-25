@@ -1,0 +1,56 @@
+{
+  "name": "commerce-one",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node tests/run.mjs"
+  },
+  "dependencies": {
+    "@dicebear/collection": "^9.4.3",
+    "@dicebear/core": "^9.4.3",
+    "@phosphor-icons/react": "^2.1.10",
+    "@sentry/nextjs": "^10.78.2",
+    "@simplewebauthn/browser": "^14.2.0",
+    "@simplewebauthn/server": "^14.2.1",
+    "clsx": "^2.1.1",
+    "framer-motion": "^11.11.17",
+    "gsap": "^3.15.1",
+    "next": "^15.0.3",
+    "pdfjs-dist": "^3.11.174",
+    "pg": "^8.13.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^2.5.4",
+    "web-push": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "@types/pg": "^8.11.10",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/web-push": "^3.6.4",
+    "autoprefixer": "^10.4.20",
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0",
+    "postcss": "^8.4.49",
+    "qrcode": "^1.5.4",
+    "tailwindcss": "^3.4.15",
+    "typescript": "^5.9.3",
+    "vercel": "^69.5.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "browserslist": [
+    "chrome >= 110",
+    "and_chr >= 110",
+    "firefox >= 110",
+    "safari >= 16",
+    "ios_saf >= 16",
+    "edge >= 110"
+  ]
+}

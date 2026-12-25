@@ -1,0 +1,7 @@
+/* Thmanyah is the Latin fallback behind Ko Khalaya (which owns Arabic).
+   Only the four weights the UI actually renders in Latin are shipped, each
+   subset to Latin + basic punctuation so a page never pulls the whole family. */
+@font-face { font-family: 'Thmanyah Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/thmanyahserifdisplay-Regular-latin.woff2) format('woff2'); unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2027, U+2030-205E, U+20AC; }
+@font-face { font-family: 'Thmanyah Display'; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/thmanyahserifdisplay-Bold-latin.woff2) format('woff2'); unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2027, U+2030-205E, U+20AC; }
+@font-face { font-family: 'Thmanyah Text'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/thmanyahseriftext-Regular-latin.woff2) format('woff2'); unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2027, U+2030-205E, U+20AC; }
+@font-face { font-family: 'Thmanyah Text'; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/thmanyahseriftext-Bold-latin.woff2) format('woff2'); unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2027, U+2030-205E, U+20AC; }
