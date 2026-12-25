@@ -296,6 +296,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
     <nav className="fixed bottom-0 left-1/2 w-full max-w-[430px] -translate-x-1/2">
       <div className="relative" style={{ height: 'var(--nav-h)' }}>
         <div className="sanad-bar absolute inset-x-[var(--sp-1)] bottom-0 top-0" aria-hidden />
+        <div className="pointer-events-none absolute inset-x-0 flex justify-center" style={{ bottom: '6px' }} aria-hidden>
+          <span className="sanad-home-bar" />
+        </div>
         <div className="absolute inset-x-0 bottom-0 grid grid-cols-5 items-start" style={{ height: 'var(--nav-h)', paddingTop: '14px' }}>
           {NAV.slice(0, 2).map(({ label, Icon, active }) => (
             <a key={label} href="#" className="flex flex-col items-center" style={{ gap: 'var(--sp-1)' }}>
@@ -308,7 +311,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
               className="sanad-fab grid place-items-center rounded-full"
               style={{ width: 'var(--fab)', height: 'var(--fab)', marginTop: 'calc(var(--fab) / -2 - 10px)' }}
             >
-              <Plus size={26} strokeWidth={2.6} color="#FFFFFF" />
+              <span
+                className="sanad-fab-inner grid place-items-center rounded-full"
+                style={{ width: 'calc(var(--fab) * 0.68)', height: 'calc(var(--fab) * 0.68)' }}
+              >
+                <Plus size={20} strokeWidth={3} color="hsl(222 88% 52%)" />
+              </span>
             </span>
           </a>
           {NAV.slice(2).map(({ label, Icon, active }) => (
