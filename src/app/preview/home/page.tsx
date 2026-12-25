@@ -9,6 +9,17 @@ export const metadata: Metadata = { title: 'الرئيسية', robots: { index: 
 
 const SUBJECT = 'دراسات إدارية واقتصادية باستخدام الحاسب';
 
+/* the one number the header line may state. The database is empty by his
+   decision, so this is 0 today and the line says so instead of pretending. */
+const LECTURES = 0;
+const arDigits = (n: number) => new Intl.NumberFormat('ar-EG').format(n);
+const lectureLine = (n: number) =>
+  n === 0 ? 'مفيش محاضرات لسه'
+  : n === 1 ? 'محاضرة واحدة متاحة'
+  : n === 2 ? 'محاضرتين متاحتين'
+  : n <= 10 ? `${arDigits(n)} محاضرات متاحة`
+  : `${arDigits(n)} محاضرة متاحة`;
+
 const NAV = [
   { label: 'الرئيسية', Icon: House, active: true },
   { label: 'المواد', Icon: BookOpen },
@@ -37,12 +48,14 @@ function StatCard({
       style={{ height: 'var(--card-h)', padding: 'var(--card-pad-top) var(--card-pad) var(--card-pad)' }}
     >
       <div className="flex items-start justify-between">
-        <img
-          src={icon}
-          alt=""
-          draggable={false}
+        <span
           className="sanad-object select-none"
-          style={{ width: 'var(--object)', height: 'var(--object)', marginTop: 'calc(var(--sp-1) * -1)' }}
+          aria-hidden
+          style={{
+            width: 'var(--object)', height: 'var(--object)',
+            marginTop: 'calc(var(--sp-1) * -1)',
+            ['--obj' as string]: `url(${icon})`,
+          }}
         />
         <span
           className="grid place-items-center rounded-full"
@@ -82,13 +95,19 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
     <div className="flex items-center" style={{ height: 'var(--avatar)', gap: 'var(--sp-3)' }}>
       <span
         className="grid shrink-0 place-items-center rounded-full"
-        style={{ width: 'var(--avatar)', height: 'var(--avatar)', background: '#232326', color: 'hsl(var(--brand))' }}
+        style={{ width: 'var(--avatar)', height: 'var(--avatar)', background: '#232326', color: 'hsl(var(--accent))' }}
         aria-label="سند"
       >
-        <Mark size={24} />
+        <Mark size={26} />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="type-micro truncate" style={{ color: 'var(--top-grey)' }}>مساعدك الدراسي</p>
+        {loading ? (
+          <span className="skel" style={{ display: 'block', width: '58%', height: 'var(--fs-micro)' }} />
+        ) : (
+          <p className="type-micro truncate" style={{ color: 'var(--top-grey)' }}>
+            {error ? 'مش عارف عدد المحاضرات دلوقتي' : lectureLine(LECTURES)}
+          </p>
+        )}
         <p className="type-title mt-0.5 truncate" style={{ color: '#FFFFFF' }}>أهلاً، أحمد</p>
       </div>
       <div className="flex shrink-0 items-center" style={{ gap: 'var(--gap-actions)' }}>
@@ -185,7 +204,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
       <h2 className="type-heading" style={{ color: '#FFFFFF' }}>نظرة عامة</h2>
       <div
         className="mt-[var(--sp-3)] flex items-center rounded-[var(--r-tile)]"
-        style={{ height: 'calc(var(--sp-8) + var(--sp-4))', background: '#2D2D2D' }}
+        style={{ height: 'var(--status-h)', background: '#2D2D2D' }}
       >
         {[
           { label: 'مكتمل', count: '0', dot: '#3FD16B' },
@@ -202,7 +221,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
               {loading ? (
                 <span className="skel" style={{ width: 'var(--sp-6)', height: 'var(--fs-caption)' }} />
               ) : (
-                <span className="type-caption sanad-fig font-bold leading-none" style={{ color: '#FFFFFF' }}>
+                <span className="sanad-fig font-bold leading-none" style={{ color: '#FFFFFF', fontSize: 'var(--fs-figure-sm)' }}>
                   {error ? '—' : count}
                 </span>
               )}
@@ -253,12 +272,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
           className="mt-[var(--sp-3)] flex items-center rounded-[var(--r-tile)]"
           style={{ background: '#212121', padding: 'var(--card-pad)', gap: 'var(--sp-3)' }}
         >
-          <img
-            src="/icons/open_book.webp"
-            alt=""
-            draggable={false}
+          <span
             className="sanad-object shrink-0 select-none"
-            style={{ width: 'var(--object)', height: 'var(--object)' }}
+            aria-hidden
+            style={{ width: 'var(--object)', height: 'var(--object)', ['--obj' as string]: 'url(/icons/open_book.webp)' }}
           />
           <span className="min-w-0 flex-1">
             {loading ? (
@@ -286,7 +303,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
               <span className="type-nav" style={{ color: active ? 'hsl(var(--accent))' : 'hsl(var(--muted-foreground))' }}>{label}</span>
             </a>
           ))}
-          <a href="#" className="flex justify-center" aria-label="إضافة">
+          <a href="#" className="flex justify-center" aria-label="الاختبارات">
             <span
               className="sanad-fab grid place-items-center rounded-full"
               style={{ width: 'var(--fab)', height: 'var(--fab)', marginTop: 'calc(var(--fab) / -2 - var(--sp-3))' }}

@@ -211,7 +211,7 @@ nextjs-portal { display: none !important; }
   /* type: size / line-height, css px at a 390 basis */
   --fs-display: 34px;   --lh-display: 1;      /* card figure, the hero number  */
   --fs-figure:  26px;   --lh-figure:  1.05;   /* secondary figures             */
-  --fs-heading: 17px;   --lh-heading: 1.3;    /* section heading               */
+  --fs-heading: 16px;   --lh-heading: 1.35;   /* section heading: card-label size and weight */
   --fs-title:   18px;   --lh-title:   1.2;    /* header name, row title        */
   --fs-body:    16px;   --lh-body:    1.45;   /* card label, row meta          */
   --fs-caption: 14px;   --lh-caption: 1.4;    /* status labels, secondary      */
@@ -239,7 +239,7 @@ nextjs-portal { display: none !important; }
   --section-gap: var(--sp-6);   /* 24, measured 24 */
 
   /* radius */
-  --r-card:  24px;   /* measured 26 */
+  --r-card:  29px;   /* fitted to his corner: 41 at 552 = 29 css */
   --r-pill:  999px;
   --r-tile:  12px;
   --r-bar:   24px;
@@ -260,6 +260,8 @@ nextjs-portal { display: none !important; }
   --icon-nav:  32px;
   --fs-nav:    11px;
   --gap-actions: 17px;
+  --status-h:  48px;  /* the compact strip */
+  --fs-figure-sm: 13px;
 
   /* fills — the reference's light comes from one corner per surface */
   --ground:   #141414;
@@ -276,7 +278,7 @@ nextjs-portal { display: none !important; }
 /* the type roles, as classes so no component carries a pixel */
 .type-display { font-size: var(--fs-display); line-height: var(--lh-display); font-weight: 900; letter-spacing: -0.02em; }
 .type-figure  { font-size: var(--fs-figure);  line-height: var(--lh-figure);  font-weight: 900; }
-.type-heading { font-size: var(--fs-heading); line-height: var(--lh-heading); font-weight: 700; font-family: 'SanadBold', 'SanadDisplay', system-ui, sans-serif; }
+.type-heading { font-size: var(--fs-heading); line-height: var(--lh-heading); font-weight: 400; font-family: 'SanadText', 'SanadDisplay', system-ui, sans-serif; }
 .type-title   { font-size: var(--fs-title);   line-height: var(--lh-title);   font-weight: 700; font-family: 'SanadBold', 'SanadDisplay', system-ui, sans-serif; }
 .type-body    { font-size: var(--fs-body);    line-height: var(--lh-body);    font-weight: 400; font-family: 'SanadText', 'SanadDisplay', system-ui, sans-serif; }
 .type-caption { font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: 400; font-family: 'SanadText', 'SanadDisplay', system-ui, sans-serif; }
@@ -318,7 +320,29 @@ nextjs-portal { display: none !important; }
 .sanad-card-blue { background: var(--card-blue); }
 .sanad-card-dark { background: var(--card-dark); }
 
-.sanad-object { filter: drop-shadow(0 5px 8px rgba(0,0,0,.55)); }
+.sanad-object {
+  position: relative;
+  display: block;
+  background-image: var(--obj);
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.5)) drop-shadow(0 10px 14px rgba(0,0,0,.45));
+}
+.sanad-object::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(148deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.10) 22%, rgba(255,255,255,0) 38%),
+              radial-gradient(70% 70% at 88% 92%, rgba(120,170,255,.30), rgba(120,170,255,0) 62%);
+  -webkit-mask-image: var(--obj);
+          mask-image: var(--obj);
+  -webkit-mask-size: contain;  mask-size: contain;
+  -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
 
 .sanad-bar {
   background: var(--nav-fill);
@@ -328,7 +352,10 @@ nextjs-portal { display: none !important; }
           mask-image: radial-gradient(circle var(--notch-r) at 50% 0, transparent calc(var(--notch-r) - 1px), #000 var(--notch-r));
 }
 .sanad-fab {
-  background: hsl(var(--accent));
-  box-shadow: 0 0 0 5px var(--ground), 0 10px 24px rgba(49,108,241,.42);
+  /* the light stays inside the disc: an inner highlight, no halo outside it */
+  background:
+    radial-gradient(120% 120% at 32% 24%, rgba(255,255,255,.34) 0%, rgba(255,255,255,0) 52%),
+    linear-gradient(160deg, #4A82F5 0%, hsl(var(--accent)) 58%, #2358D6 100%);
+  box-shadow: 0 0 0 5px var(--ground);
 }
 .type-nav { font-size: var(--fs-nav); line-height: 1.2; font-weight: 400; font-family: 'SanadText', 'SanadDisplay', system-ui, sans-serif; }
