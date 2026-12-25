@@ -247,7 +247,7 @@ nextjs-portal { display: none !important; }
   /* fixed geometry the fractions pinned (all css px at a 390 basis) */
   --card-h:   172px;  /* his 244 at 552 = 172.4 */
   --search-h:  44px;  /* his 62 at 552 = 44 */
-  --nav-h:     clamp(88px, 24.9vw, 104px);  /* 97 at 390; his 137 at 552 */
+  --nav-h:     clamp(80px, 21.5vw, 92px);   /* 84 at 390: icons high, labels close under them */
   --disc:      56px;  /* measured 54 ref px — the arrow button */
   --object:    58px;  /* measured 51x59 ref px — the 3D object */
   --avatar:    53px;  /* measured 50 ref px */
