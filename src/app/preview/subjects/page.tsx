@@ -89,12 +89,7 @@ export default async function Subjects({ searchParams }: { searchParams: Promise
           <SanadHeader line="مفيش محاضرات في أي مادة لسه" loading={loading} error={error} />
         </div>
 
-        <div className="ref-rise ref-rise-3 flex items-baseline justify-between" style={{ marginTop: 'var(--section-gap)' }}>
-          <h1 className="type-heading" style={{ color: '#FFFFFF' }}>المواد</h1>
-          <span className="type-micro" style={{ color: 'hsl(var(--muted-foreground))' }}>{arDigits(SUBJECTS.length)} مواد</span>
-        </div>
-
-        <SubjectSearch subjects={SUBJECTS} loading={loading} />
+        <SubjectSearch subjects={SUBJECTS} loading={loading} count={SUBJECTS.length} />
 
         <SanadNav active="المواد" />
       </main>

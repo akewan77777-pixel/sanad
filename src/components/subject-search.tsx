@@ -50,7 +50,10 @@ function Card({ s, loading }: { s: Subject; loading?: boolean }) {
   );
 }
 
-export function SubjectSearch({ subjects, loading }: { subjects: Subject[]; loading?: boolean }) {
+const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+const arDigits = (n: number) => String(n).replace(/\d/g, (d) => AR[Number(d)]);
+
+export function SubjectSearch({ subjects, loading, count }: { subjects: Subject[]; loading?: boolean; count: number }) {
   const [q, setQ] = useState('');
   const query = q.trim();
   const shown = query ? subjects.filter((s) => s.name.includes(query)) : subjects;
@@ -74,6 +77,11 @@ export function SubjectSearch({ subjects, loading }: { subjects: Subject[]; load
             <SlidersHorizontal size={18} strokeWidth={2} />
           </span>
         </label>
+      </div>
+
+      <div className="ref-rise ref-rise-3 flex items-baseline justify-between" style={{ marginTop: 'var(--section-gap)' }}>
+        <h1 className="type-heading" style={{ color: '#FFFFFF' }}>المواد</h1>
+        <span className="type-micro" style={{ color: 'hsl(var(--muted-foreground))' }}>{arDigits(count)} مواد</span>
       </div>
 
       <div className="ref-rise ref-rise-4 grid grid-cols-2" style={{ marginTop: 'var(--sp-3)', gap: 'var(--card-gap)' }}>
