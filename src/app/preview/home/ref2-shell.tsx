@@ -13,13 +13,14 @@ export type Ref2ShellProps = {
   status: React.ReactNode;
   list: React.ReactNode;
   nav: React.ReactNode;
+  inset?: number;
 };
 
-export function Ref2Shell({ header, search, rowOne, rowTwo, status, list, nav }: Ref2ShellProps) {
+export function Ref2Shell({ header, search, rowOne, rowTwo, status, list, nav, inset = 0 }: Ref2ShellProps) {
   return (
-    <main className="relative mx-auto min-h-dvh w-full max-w-[430px] overflow-x-hidden" style={{ padding: "var(--row-gap) var(--page-margin) calc(var(--nav-h) + var(--sp-4))" }}>
+    <main className="relative mx-auto min-h-dvh w-full max-w-[430px] overflow-x-hidden" style={{ padding: `calc(var(--row-gap) + ${inset}px) var(--page-margin) calc(var(--nav-h) + var(--sp-4))` }}>
       <div className="ref-rise">{header}</div>
-      <div className="ref-rise ref-rise-2" style={{ marginTop: 'var(--card-pad-top)' }}>{search}</div>
+      <div className="ref-rise ref-rise-2" style={{ marginTop: 'var(--sp-4)' }}>{search}</div>
       <div className="ref-rise ref-rise-3 grid grid-cols-2" style={{ marginTop: 'var(--row-gap)', gap: 'var(--card-gap)' }}>{rowOne}</div>
       {rowTwo && (
         <div className="ref-rise ref-rise-4 grid grid-cols-2" style={{ marginTop: 'var(--card-gap)', gap: 'var(--card-gap)' }}>{rowTwo}</div>

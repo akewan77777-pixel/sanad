@@ -158,7 +158,7 @@ nextjs-portal { display: none !important; }
 }
 
 [data-palette="blue"] {
-  --background: 0 0% 7%;        /* #121212 ground, sampled from the reference */
+  --background: 0 0% 8%;        /* #141414 ground, sampled from the reference */
   --foreground: 0 0% 100%;
   --card: 0 0% 13%;             /* #212121 card fill */
   --popover: 0 0% 13%;
@@ -244,13 +244,33 @@ nextjs-portal { display: none !important; }
   --r-tile:  12px;
   --r-bar:   24px;
 
-  /* fixed geometry the fractions pinned */
-  --card-h:  177px;  /* measured .454 of screen width */
-  --search-h: 64px;  /* measured .166 */
-  --nav-h:   92px;   /* measured .239 */
-  --disc:    55px;   /* measured .333 of card width */
-  --object:  40px;   /* measured .235 of card width */
-  --avatar:  41px;   /* measured .106 of screen width */
+  /* fixed geometry the fractions pinned (all css px at a 390 basis) */
+  --card-h:   177px;  /* measured .454 of screen width */
+  --search-h:  48px;  /* measured 46 ref px */
+  --nav-h:     92px;  /* measured 94 ref px, bar top to screen bottom */
+  --disc:      56px;  /* measured 54 ref px — the arrow button */
+  --object:    58px;  /* measured 51x59 ref px — the 3D object */
+  --avatar:    53px;  /* measured 50 ref px */
+  --arrow:     22px;  /* the glyph inside the disc */
+  --q:         44px;  /* the help action */
+  --bell:      33px;  /* the bell, no circle */
+  --filter-disc: 41px;
+  --fab:       64px;  /* the nav's raised button */
+  --notch-r:   36px;  /* the bite taken out of the bar */
+  --icon-nav:  32px;
+  --fs-nav:    11px;
+  --gap-actions: 17px;
+
+  /* fills — the reference's light comes from one corner per surface */
+  --ground:   #141414;
+  --disc-blue: #F1F1F3;   --disc-blue-ink: #2B2B2B;
+  --disc-dark: #090909;   --disc-dark-ink: #FFFFFF;
+  --search-ink: #C8C8C8;  --search-placeholder: #6E6E6E;
+  --top-grey: #B0B0B0;
+  --card-blue: radial-gradient(120% 120% at 100% 100%, rgba(255,255,255,.16), rgba(255,255,255,0) 58%),
+               linear-gradient(135deg, #0952E6 0%, #2E6AEE 55%, #5E8FF9 100%);
+  --card-dark: radial-gradient(130% 130% at 0% 0%, #2A2A2A 0%, #1C1C1C 48%, #141414 100%);
+  --nav-fill:  linear-gradient(180deg, #141414 0%, #282828 100%);
 }
 
 /* the type roles, as classes so no component carries a pixel */
@@ -291,3 +311,24 @@ nextjs-portal { display: none !important; }
   src: url('/fonts/sanad-ar-700.woff2') format('woff2');
   font-weight: 700; font-style: normal; font-display: swap;
 }
+
+
+/* ── surfaces with the reference's light ─────────────────────────────────── */
+.sanad-card { border-radius: var(--r-card); }
+.sanad-card-blue { background: var(--card-blue); }
+.sanad-card-dark { background: var(--card-dark); }
+
+.sanad-object { filter: drop-shadow(0 5px 8px rgba(0,0,0,.55)); }
+
+.sanad-bar {
+  background: var(--nav-fill);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.09);
+  border-radius: var(--r-bar) var(--r-bar) 0 0;
+  -webkit-mask-image: radial-gradient(circle var(--notch-r) at 50% 0, transparent calc(var(--notch-r) - 1px), #000 var(--notch-r));
+          mask-image: radial-gradient(circle var(--notch-r) at 50% 0, transparent calc(var(--notch-r) - 1px), #000 var(--notch-r));
+}
+.sanad-fab {
+  background: hsl(var(--accent));
+  box-shadow: 0 0 0 5px var(--ground), 0 10px 24px rgba(49,108,241,.42);
+}
+.type-nav { font-size: var(--fs-nav); line-height: 1.2; font-weight: 400; font-family: 'SanadText', 'SanadDisplay', system-ui, sans-serif; }
