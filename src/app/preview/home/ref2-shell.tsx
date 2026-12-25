@@ -17,13 +17,15 @@ export type Ref2ShellProps = {
 
 export function Ref2Shell({ header, search, rowOne, rowTwo, status, list, nav }: Ref2ShellProps) {
   return (
-    <main className="relative mx-auto min-h-dvh w-full max-w-[430px] overflow-x-hidden px-5 pb-[108px] pt-[18px]">
+    <main className="relative mx-auto min-h-dvh w-full max-w-[430px] overflow-x-hidden" style={{ padding: "var(--row-gap) var(--page-margin) calc(var(--nav-h) + var(--sp-4))" }}>
       <div className="ref-rise">{header}</div>
-      <div className="ref-rise ref-rise-2 mt-[14px]">{search}</div>
-      <div className="ref-rise ref-rise-3 mt-[19px] grid grid-cols-2 gap-[9px]">{rowOne}</div>
-      <div className="ref-rise ref-rise-4 mt-[9px] grid grid-cols-2 gap-[9px]">{rowTwo}</div>
-      <div className="ref-rise ref-rise-5 mt-[24px]">{status}</div>
-      <div className="ref-rise ref-rise-6 mt-[24px]">{list}</div>
+      <div className="ref-rise ref-rise-2" style={{ marginTop: 'var(--card-pad-top)' }}>{search}</div>
+      <div className="ref-rise ref-rise-3 grid grid-cols-2" style={{ marginTop: 'var(--row-gap)', gap: 'var(--card-gap)' }}>{rowOne}</div>
+      {rowTwo && (
+        <div className="ref-rise ref-rise-4 grid grid-cols-2" style={{ marginTop: 'var(--card-gap)', gap: 'var(--card-gap)' }}>{rowTwo}</div>
+      )}
+      <div className="ref-rise ref-rise-5" style={{ marginTop: 'var(--section-gap)' }}>{status}</div>
+      <div className="ref-rise ref-rise-6" style={{ marginTop: 'var(--section-gap)' }}>{list}</div>
       {nav}
     </main>
   );
