@@ -117,7 +117,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
           className="grid place-items-center rounded-full"
           style={{ width: 'var(--q)', height: 'var(--q)', background: '#D8D8D8', color: '#161616' }}
         >
-          <CircleHelp size={20} strokeWidth={2.6} />
+          <CircleHelp size={13} strokeWidth={2.8} />
         </button>
         <button
           type="button"
@@ -125,10 +125,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
           className="relative grid place-items-center"
           style={{ width: 'var(--bell)', height: 'var(--bell)', color: '#FFFFFF' }}
         >
-          <Bell size={33} strokeWidth={1.9} />
+          <Bell size={26} strokeWidth={2.1} />
           <span
             className="absolute rounded-full"
-            style={{ width: 'var(--sp-2)', height: 'var(--sp-2)', background: 'hsl(var(--accent))', top: 0, right: 0 }}
+            style={{ width: 'var(--dot)', height: 'var(--dot)', background: 'hsl(var(--accent))', top: 0, right: 0 }}
             aria-hidden
           />
         </button>
@@ -295,9 +295,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
   const nav = (
     <nav className="fixed bottom-0 left-1/2 w-full max-w-[430px] -translate-x-1/2">
       <div className="relative" style={{ height: 'var(--nav-h)' }}>
-        <div className="sanad-fade absolute inset-x-0 bottom-0" style={{ height: 'calc(var(--nav-h) + var(--sp-3))' }} aria-hidden />
         <div className="sanad-bar absolute inset-x-[var(--sp-1)] bottom-0 top-0" aria-hidden />
-        <div className="absolute inset-x-0 bottom-0 grid grid-cols-5 items-start" style={{ height: 'var(--nav-h)', paddingTop: 'var(--sp-3)' }}>
+        <div className="absolute inset-x-0 bottom-0 grid grid-cols-5 items-start" style={{ height: 'var(--nav-h)', paddingTop: 'calc(var(--nav-h) * 0.268)' }}>
           {NAV.slice(0, 2).map(({ label, Icon, active }) => (
             <a key={label} href="#" className="flex flex-col items-center" style={{ gap: 'var(--sp-2)' }}>
               <Icon size={30} strokeWidth={1.5} style={{ color: active ? 'hsl(var(--accent))' : 'hsl(var(--muted-foreground))' }} />

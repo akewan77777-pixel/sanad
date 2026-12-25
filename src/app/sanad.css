@@ -245,21 +245,22 @@ nextjs-portal { display: none !important; }
   --r-bar:   24px;
 
   /* fixed geometry the fractions pinned (all css px at a 390 basis) */
-  --card-h:   177px;  /* measured .454 of screen width */
-  --search-h:  48px;  /* measured 46 ref px */
-  --nav-h:     92px;  /* measured 94 ref px, bar top to screen bottom */
+  --card-h:   172px;  /* his 244 at 552 = 172.4 */
+  --search-h:  44px;  /* his 62 at 552 = 44 */
+  --nav-h:     clamp(88px, 24.9vw, 104px);  /* 97 at 390; his 137 at 552 */
   --disc:      56px;  /* measured 54 ref px — the arrow button */
   --object:    58px;  /* measured 51x59 ref px — the 3D object */
   --avatar:    53px;  /* measured 50 ref px */
   --arrow:     22px;  /* the glyph inside the disc */
-  --q:         44px;  /* the help action */
-  --bell:      33px;  /* the bell, no circle */
+  --q:         23px;  /* his 33 at 552 = 23 */
+  --bell:      26px;  /* his 37 at 552 = 26 */
   --filter-disc: 41px;
-  --fab:       64px;  /* the nav's raised button */
+  --fab:       clamp(58px, 16.4vw, 70px);   /* 64 at 390 */
   --notch-r:   36px;  /* the bite taken out of the bar */
-  --icon-nav:  32px;
-  --fs-nav:    11px;
+  --icon-nav:  clamp(26px, 7.7vw, 33px);    /* 30 at 390 */
+  --fs-nav:    clamp(10px, 2.8vw, 12px);    /* 11 at 390 */
   --gap-actions: 17px;
+  --dot:       9px;   /* his 13 at 552, on the bell's corner */
   --status-h:  48px;  /* the compact strip */
   --fs-figure-sm: 13px;
 
@@ -272,7 +273,7 @@ nextjs-portal { display: none !important; }
   --card-blue: radial-gradient(150% 150% at 88% 92%, rgba(255,255,255,.17), rgba(255,255,255,0) 76%),
                linear-gradient(135deg, #0B4FDD 0%, #2E6AEE 48%, #5E8FF9 100%);
   --card-dark: radial-gradient(150% 150% at 0% 0%, #2E2E2E 0%, #232323 34%, #1A1A1A 62%, #141414 100%);
-  --nav-fill:  linear-gradient(180deg, #141414 0%, #282828 100%);
+  --nav-fill:  linear-gradient(180deg, #242424 0%, #202020 55%, #262626 100%);
 }
 
 /* the type roles, as classes so no component carries a pixel */
@@ -351,7 +352,7 @@ nextjs-portal { display: none !important; }
 }
 .sanad-bar {
   background: var(--nav-fill);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.09);
+  box-shadow: 0 -10px 22px rgba(0,0,0,.55), 0 -1px 0 rgba(255,255,255,.04);
   border-radius: var(--r-bar) var(--r-bar) 0 0;
   -webkit-mask-image: radial-gradient(circle var(--notch-r) at 50% 0, transparent calc(var(--notch-r) - 1px), #000 var(--notch-r));
           mask-image: radial-gradient(circle var(--notch-r) at 50% 0, transparent calc(var(--notch-r) - 1px), #000 var(--notch-r));
@@ -361,6 +362,6 @@ nextjs-portal { display: none !important; }
   background:
     radial-gradient(120% 120% at 32% 24%, rgba(255,255,255,.34) 0%, rgba(255,255,255,0) 52%),
     linear-gradient(160deg, #4A82F5 0%, hsl(var(--accent)) 58%, #2358D6 100%);
-  box-shadow: 0 0 0 5px var(--ground);
+  box-shadow: 0 0 0 4px var(--ground), 0 6px 16px rgba(0,0,0,.45), 0 2px 12px rgba(49,108,241,.32);
 }
 .type-nav { font-size: var(--fs-nav); line-height: 1.2; font-weight: 400; font-family: 'SanadText', 'SanadDisplay', system-ui, sans-serif; }
