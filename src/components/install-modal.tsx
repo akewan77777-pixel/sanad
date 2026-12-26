@@ -1,5 +1,7 @@
 'use client';
 
+import { BRAND } from '@/lib/brand';
+
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Download } from './icons/Download';
@@ -28,12 +30,12 @@ const STEPS: Record<Exclude<Platform, 'inapp' | 'other'>, string[]> = {
   ios: [
     'اضغط زر المشاركة في سفاري (المربع اللي فوقه سهم).',
     'اختار «إضافة إلى الشاشة الرئيسية».',
-    'اضغط «إضافة» — وهتلاقي سند مع تطبيقاتك.',
+    `اضغط «إضافة» — وهتلاقي ${BRAND.name} مع تطبيقاتك.`,
   ],
   android: [
     'افتح قائمة المتصفح ⋮ (فوق على اليمين).',
     'اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».',
-    'اضغط «تثبيت» — وهتلاقي سند مع تطبيقاتك.',
+    `اضغط «تثبيت» — وهتلاقي ${BRAND.name} مع تطبيقاتك.`,
   ],
 };
 
@@ -168,7 +170,7 @@ export function InstallModal() {
           <Mark size={40} />
         </div>
         <h2 id="install-title" className="font-display text-[21px] font-black leading-snug text-[#f7f5ff]">
-          ثبّت سند على موبايلك
+          ثبّت {BRAND.name} على موبايلك
         </h2>
         <p className="mx-auto mt-2 max-w-[34ch] text-[12.5px] leading-6 text-[#c9c4e0]">
           {evt

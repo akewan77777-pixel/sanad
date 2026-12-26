@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { BRAND } from '../../../lib/brand';
+import { BRAND } from '@/lib/brand';
 import { getSessionUser } from '../../../../lib/session';
 import { pushWithReport } from '../../../../lib/push';
 

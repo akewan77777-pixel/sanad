@@ -1,5 +1,7 @@
 'use client';
 
+import { BRAND } from '@/lib/brand';
+
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -292,7 +294,7 @@ export function SanadAuth() {
         <div className="flex items-center justify-between">
           <span className="flex items-center" style={{ gap: 'var(--sp-2)' }}>
             <Mark size={28} />
-            <span style={{ fontSize: 'var(--fs-title)', fontFamily: "'SanadDisplay', system-ui, sans-serif", fontWeight: 900, ...titleInk }}>سند</span>
+            <span style={{ fontSize: 'var(--fs-title)', fontFamily: "'SanadDisplay', system-ui, sans-serif", fontWeight: 900, ...titleInk }}>{BRAND.name}</span>
           </span>
           <span className="grid place-items-center rounded-full" aria-hidden
             style={{ width: 'var(--q)', height: 'var(--q)', background: '#D8D8D8', color: '#161616' }}>
@@ -450,7 +452,7 @@ export function SanadAuth() {
           </div>
         </div>
 
-        <p className="type-micro text-center" style={{ ...muted, letterSpacing: '0.18em' }}>منصة سند</p>
+        <p className="type-micro text-center" style={{ ...muted, letterSpacing: '0.18em' }}>منصة {BRAND.name}</p>
       </main>
     </div>
   );
