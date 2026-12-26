@@ -300,32 +300,54 @@ export function ExamRunner({
 
   return (
     <div className="mx-auto max-w-[880px]">
-      <header className="kx-exam-head sticky top-[68px] z-20 -mx-4 rounded-b-[18px] px-4 py-3 sm:-mx-6 sm:px-6">
-        <div className="mx-auto flex max-w-[880px] items-center justify-between gap-4">
+      {/* the runner's own chrome, in سند's material: a glass bar, the exam name,
+          what is answered, the clock, and one submit. Every value below is the
+          system's own (ground #141414, card #212121, accent #316CF1). */}
+      <header className="sticky top-0 z-20"
+        style={{
+          marginInline: '-16px',
+          padding: '12px 20px',
+          background: 'linear-gradient(180deg, rgba(30,30,32,.92) 0%, rgba(22,22,24,.88) 100%)',
+          backdropFilter: 'blur(22px) saturate(150%)',
+          WebkitBackdropFilter: 'blur(22px) saturate(150%)',
+          borderBottom: '1px solid rgba(255,255,255,.10)',
+        }}>
+        <div className="mx-auto flex max-w-[880px] items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="truncate text-[12px] text-muted">{examTitle}</p>
-            <p className="num mt-0.5 text-[11px] text-ivory/60 dark:text-ivory/60">
-              {answeredCount} من {total} تمت الإجابة {saving ? '· جارٍ الحفظ' : ''}
+            <p className="truncate" style={{ color: '#FFFFFF', fontSize: 15, fontWeight: 700, fontFamily: "'SanadBold','SanadDisplay',system-ui,sans-serif" }}>
+              {examTitle}
+            </p>
+            <p className="mt-0.5" style={{ color: '#8A8A8E', fontSize: 12, fontFamily: "'SanadText','SanadDisplay',system-ui,sans-serif" }}>
+              <span className="sanad-fig">{answeredCount}</span> من <span className="sanad-fig">{total}</span> اتجاوب
+              {saving ? ' · بنحفظ' : ''}
             </p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2">
             {remaining !== null ? (
-              <span className={cn('num inline-flex items-center gap-1.5 text-[13px]', remaining < 60 ? 'text-red-600 dark:text-red-300' : 'text-ivory/70 dark:text-ivory/70')}>
-                <Clock className="h-4 w-4" strokeWidth={1.7} />
-                {String(mm).padStart(2, '0')}:{String(ss).padStart(2, '0')}
+              <span className="inline-flex items-center gap-1.5 rounded-full"
+                style={{
+                  height: 32, paddingInline: 12,
+                  background: remaining < 60 ? 'rgba(240,72,79,.16)' : 'rgba(49,108,241,.16)',
+                  color: remaining < 60 ? '#FF9A9D' : '#C9D8FF',
+                }}>
+                <Clock className="h-3.5 w-3.5" strokeWidth={2.2} />
+                <span className="sanad-fig" style={{ fontSize: 13, fontWeight: 700 }}>
+                  {String(mm).padStart(2, '0')}:{String(ss).padStart(2, '0')}
+                </span>
               </span>
             ) : null}
             <button
               type="button"
               onClick={() => setConfirming(true)}
-              className="inline-flex h-9 items-center rounded-full border border-tint/25 bg-tint/[0.10] px-4 text-[12.5px] font-semibold text-ivory transition-colors hover:bg-tint/[0.18]"
+              className="inline-flex items-center rounded-full"
+              style={{ height: 32, paddingInline: 16, background: '#316CF1', color: '#FFFFFF', fontSize: 13, fontWeight: 700, fontFamily: "'SanadBold','SanadDisplay',system-ui,sans-serif" }}
             >
               تسليم
             </button>
           </div>
         </div>
-        <div className="mx-auto mt-2 h-[2px] max-w-[880px] bg-tint/10">
-          <div className="h-full bg-lime transition-[width] duration-500" style={{ width: `${(answeredCount / Math.max(1, total)) * 100}%` }} />
+        <div className="mx-auto mt-2 max-w-[880px]" style={{ height: 2, background: 'rgba(255,255,255,.10)' }}>
+          <div style={{ height: '100%', width: `${(answeredCount / Math.max(1, total)) * 100}%`, background: '#316CF1', transition: 'width 500ms' }} />
         </div>
       </header>
 
