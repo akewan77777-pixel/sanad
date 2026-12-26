@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: 'المواد', robots: { index: fals
    Fluent Emoji 3D, MIT, licence in public/icons/fluentui-emoji-LICENSE.txt */
 const SUBJECTS = [
   { name: 'المحاسبة', icon: 'abacus' },
-  { name: 'الرياضة', icon: 'input_numbers' },
+  { name: 'الرياضة', icon: 'calculator' },
   { name: 'القانون', icon: 'balance_scale' },
   { name: 'الإدارة', icon: 'briefcase' },
   { name: 'الاقتصاد', icon: 'money_bag' },
