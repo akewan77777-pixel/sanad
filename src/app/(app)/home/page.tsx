@@ -1,53 +1,74 @@
 import Link from 'next/link';
-import { ArrowLeft } from '../../../components/icons/ArrowLeft';
-import { ClipboardCheck } from '../../../components/icons/ClipboardCheck';
-import { FileText } from '../../../components/icons/FileText';
-import { BookOpen } from '../../../components/icons/BookOpen';
-import { LayoutGrid } from '../../../components/icons/LayoutGrid';
-import { PlayCircle } from '../../../components/icons/PlayCircle';
+import { Bell, ChevronLeft, CircleHelp } from 'lucide-react';
+import { Mark } from '../../../components/seal';
+import { SanadNav } from '../../../components/sanad-nav';
 import { requireUser } from '../../../lib/session';
 import { announcementsFeed, continueWatching, studentOverview } from '../../../lib/queries';
-import { displayName, formatDate, greeting, percent } from '../../../lib/format';
-import { Progress } from '../../../components/ui';
-import { CountUp, RevealText } from '../../../components/reveal';
-import { Magnetic } from '../../../components/magnetic';
-import { AcademicProgress } from '../../../components/academic-progress';
-import { ScrollReveal } from '../../../components/scroll-reveal';
-import { SandCanvas } from '../../../components/sand-canvas';
-import { LocalGreeting } from '../../../components/local-greeting';
-import { RotatingText } from '../../../components/text/rotating-text';
-import { Search } from '../../../components/icons/Search';
-import { Bell } from '../../../components/icons/Bell';
+import { displayName, formatDate, percent } from '../../../lib/format';
 import { one, q } from '../../../lib/db';
 
 export const dynamic = 'force-dynamic';
 
-function Object({ value, label, accent }: { value: number; label: string; accent: 'sculpt' | 'charcoal' }) {
-  const surface = accent === 'sculpt' ? 'sand-sculpt kx-glass kx-glass-strong' : 'sand kx-glass';
-  const sub = accent === 'sculpt' ? 'kx-ink-soft' : 'kx-ink-soft opacity-80';
+/* ─────────────────────────────────────────────────────────────────────────────
+   الرئيسية — the student's first screen, in the measured system.
+   Presentation only: every number on this page comes from the same queries the
+   previous page called (studentOverview, continueWatching, announcementsFeed,
+   the unread count and the absence check). Nothing here invents a figure.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+const AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+const ar = (n: number) => String(n).replace(/\d/g, (d) => AR[Number(d)]);
+
+const nameInk = {
+  color: '#FFFFFF',
+  fontWeight: 700,
+  fontFamily: "'SanadBold', 'SanadDisplay', system-ui, sans-serif",
+} as const;
+
+function Obj({ name, size = 'var(--object)' }: { name: string; size?: string }) {
   return (
-    <div className={`${surface} relative overflow-hidden rounded-[26px] px-4 py-5`}>
-      <span className="num kx-ink relative z-10 block font-display text-[38px] font-black leading-none">
-        <CountUp value={value} />
-      </span>
-      <span className={`relative z-10 mt-2 block text-[11.5px] ${sub}`}>{label}</span>
-    </div>
+    <span className="sanad-object shrink-0 select-none" aria-hidden
+      style={{ width: size, height: size, ['--obj' as string]: `url(/icons/${name}.webp)` }} />
   );
 }
 
+function Arrow({ ink = 'var(--disc-dark-ink)' }: { ink?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke={ink} strokeWidth="1.7" strokeLinecap="square"
+      style={{ width: 'var(--arrow)', height: 'var(--arrow)' }}>
+      <path d="M6.5 17.5 17.5 6.5" />
+      <path d="M8 6.5h9.5V16" />
+    </svg>
+  );
+}
 
-import Script from 'next/script';
+function StatCard({ label, figure, icon, accent, href }: { label: string; figure: string; icon: string; accent?: boolean; href: string }) {
+  return (
+    <Link href={href}
+      className={'sanad-card flex flex-col justify-between ' + (accent ? 'sanad-card-blue' : 'sanad-card-dark')}
+      style={{ height: 'var(--card-h)', padding: 'var(--card-pad-top) var(--card-pad) var(--card-pad)' }}>
+      <div className="flex items-start justify-between">
+        <Obj name={icon} />
+        <span className="grid place-items-center rounded-full"
+          style={{ width: 'var(--disc)', height: 'var(--disc)', background: accent ? 'var(--disc-blue)' : 'var(--disc-dark)' }}>
+          <Arrow ink={accent ? 'var(--disc-blue-ink)' : 'var(--disc-dark-ink)'} />
+        </span>
+      </div>
+      <div>
+        <p className="type-body" style={{ color: 'rgba(255,255,255,.86)' }}>{label}</p>
+        <p className="type-display mt-0.5" style={{ color: '#FFFFFF' }}><span className="sanad-fig">{figure}</span></p>
+      </div>
+    </Link>
+  );
+}
 
-export default async function HomePage({ searchParams }: { searchParams?: Promise<{ probe?: string }> }) {
-  const probeRaw = (await searchParams)?.probe ?? '';
-  const hide = new Set(probeRaw.split(',').filter(Boolean));
+export default async function HomePage() {
   const user = await requireUser();
   const [stats, cont, feed, bell, seen] = await Promise.all([
     studentOverview(user.id),
     continueWatching(user.id),
     announcementsFeed(user.id, 4),
     one<{ n: string }>(`select count(*)::text as n from commerce.notifications where user_id = $1 and read_at is null`, [user.id]).catch(() => null),
-    // «عتاب الغياب»: بنسأل آخر مرة فتح التطبيق قبل كده، مش آخر مرة دلوقتي
     one<{ days: string | null }>(
       `select floor(extract(epoch from (now() - max(last_seen_at))) / 86400)::text as days
          from commerce.sessions where user_id = $1 and last_seen_at < now() - interval '10 minutes'`,
@@ -57,16 +78,15 @@ export default async function HomePage({ searchParams }: { searchParams?: Promis
   const awayDays = Number(seen?.days ?? 0);
   const unread = Number(bell?.n ?? 0);
   const firstName = displayName(user.full_name);
-  // Progress counts every kind of work that exists: lectures finished, summaries
-  // opened, and exams attempted. With no lectures published yet, a student who has
-  // read four summaries is not at 0%.
+
   const opened = Math.min(stats.materialsOpened, stats.materials);
   const tried = Math.min(stats.attempts, stats.exams);
   const totalUnits = stats.lessons + stats.materials + stats.exams;
   const doneUnits = Math.min(stats.completed, stats.lessons) + opened + tried;
   const done = totalUnits ? percent(doneUnits, totalUnits) : 0;
+  const inProgress = Math.max(0, Math.min(opened + tried, totalUnits) - doneUnits);
+  const notStarted = Math.max(0, totalUnits - doneUnits - inProgress);
 
-  // «الشرح»: a subject that has an uploaded explanation gets its own door on the home screen
   const explained = await q<{ slug: string; name_ar: string }>(
     `select s.slug, s.name_ar from commerce.subjects s
       join commerce.settings st on st.key = 'explain.' || s.id::text
@@ -76,196 +96,194 @@ export default async function HomePage({ searchParams }: { searchParams?: Promis
   const explainTarget = explained[0] ? `/subjects/${explained[0].slug}/explain` : '/subjects';
 
   const quick = [
-    { href: '/videos', label: 'المحاضرات', count: stats.lessons, unit: 'محاضرة', icon: PlayCircle },
-    { href: explainTarget, label: 'الشرح', count: explained.length, unit: 'مادة', icon: BookOpen },
-    { href: '/library', label: 'الملخصات', count: stats.materials, unit: 'ملف', icon: FileText },
-    { href: '/exams', label: 'الاختبارات', count: stats.exams, unit: 'اختبار', icon: ClipboardCheck },
-    { href: '/subjects', label: 'المواد', count: stats.subjects, unit: 'مادة', icon: LayoutGrid },
+    { href: '/videos', label: 'المحاضرات', count: stats.lessons, unit: 'محاضرة', obj: 'play_button' },
+    { href: explainTarget, label: 'الشرح', count: explained.length, unit: 'مادة', obj: 'open_book' },
+    { href: '/library', label: 'الملخصات', count: stats.materials, unit: 'ملف', obj: 'memo' },
+    { href: '/exams', label: 'الاختبارات', count: stats.exams, unit: 'اختبار', obj: 'clipboard' },
+    { href: '/subjects', label: 'المواد', count: stats.subjects, unit: 'مادة', obj: 'books' },
   ];
 
+  /* the one action the page offers: whatever the student was doing last */
+  const step = cont
+    ? { href: `/videos/${cont.lesson_id}`, title: cont.title, meta: cont.subject_name, cta: 'استكمال' }
+    : opened < stats.materials
+      ? { href: '/library', title: 'كمّل ملخص', meta: `فاتح ${ar(opened)} من ${ar(stats.materials)} ملخص — الباقي مستنيك.`, cta: 'افتح الملخصات' }
+      : tried < stats.exams
+        ? { href: '/exams', title: 'جرّب ١٠ أسئلة', meta: `عندك ${ar(stats.exams)} اختبار جاهز، ابدأ بأول محاولة.`, cta: 'ابدأ اختبار' }
+        : { href: '/library', title: 'راجع آخر ملخص', meta: 'كل حاجة اتفتحت — راجع اللي ذاكرته.', cta: 'راجع' };
+
   return (
-    <div className="mx-auto max-w-[1160px]">
-      {awayDays >= 2 ? (
-        <Link
-          href="/mistakes"
-          className="sand-flat mb-4 mt-3 flex items-center justify-between gap-3 rounded-[22px] px-4 py-3"
-        >
-          <span>
-            <span className="block text-[12.5px] font-bold text-ivory">وحشتنا يا {firstName} 👋</span>
-            <span className="mt-0.5 block text-[11.5px] text-ivory/55">
-              بقالك {awayDays} يوم. ابدأ بخمس دقايق مراجعة على اللي غلطت فيه.
-            </span>
+    <div data-palette="blue" className="sanad-page min-h-dvh" style={{ background: 'var(--ground)' }}>
+      <main className="relative mx-auto min-h-dvh w-full max-w-[430px] overflow-x-hidden"
+        style={{ padding: 'var(--row-gap) var(--page-margin) calc(var(--nav-h) + var(--sp-4))' }}>
+
+        <div className="ref-rise flex items-center" style={{ height: 'var(--avatar)', gap: 'var(--sp-3)' }}>
+          <span className="grid shrink-0 place-items-center rounded-full" aria-label="سند"
+            style={{ width: 'var(--avatar)', height: 'var(--avatar)', background: '#232326', color: 'hsl(var(--accent))' }}>
+            <Mark size={26} />
           </span>
-          <ArrowLeft className="h-4 w-4 shrink-0 text-ivory/40" strokeWidth={1.8} />
-        </Link>
-      ) : null}
-
-      {/* ---------- hero ---------- */}
-      <section className="animate-rise">
-        {hide.has('p') ? null : <div id="kx-particle-word" style={{ width: "100%", height: "clamp(150px, 40vw, 215px)", position: "relative", zIndex: 3 }} />}
-        <div className="mt-4 flex items-center gap-2">
-          <Link
-            href="/search"
-            className="glass flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-2xl px-4 text-[12.5px] text-ivory/45 transition-colors hover:text-ivory/70"
-          >
-            <Search className="h-4 w-4 shrink-0" strokeWidth={1.8} />
-            <span className="truncate">دور على ملخص أو محاضرة أو اختبار</span>
-          </Link>
-          <Link
-            data-kx-slot="bell"
-            href="/notifications"
-            aria-label={unread > 0 ? `الإشعارات، ${unread} جديد` : 'الإشعارات'}
-            className="glass relative grid h-11 w-11 shrink-0 place-items-center rounded-2xl text-ivory/70 transition-colors hover:text-ivory"
-          >
-            <Bell className="h-[18px] w-[18px]" strokeWidth={1.7} />
-            {unread > 0 ? (
-              <span className="num absolute -end-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-lime px-1 text-[10px] font-bold text-obsidian">
-                {unread > 9 ? '٩+' : unread}
-              </span>
-            ) : null}
-          </Link>
-        </div>
-
-        {/* primary surface: lime panel carries the main action */}
-        <div className="sand-sculpt kx-glass kx-glass-strong relative mt-8 overflow-hidden rounded-[30px] p-5">
-          {hide.has('s') ? null : <SandCanvas className="pointer-events-none absolute inset-0 h-full w-full opacity-90 mix-blend-soft-light" />}
-          <svg aria-hidden viewBox="0 0 200 200" className="pointer-events-none absolute -left-10 -top-12 h-44 w-44 opacity-[0.10] blur-2xl">
-            <defs>
-              <linearGradient id="org1" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#A99AF5" />
-                <stop offset="1" stopColor="#E5A0C6" />
-              </linearGradient>
-            </defs>
-            <path fill="url(#org1)" d="M104 8c26-4 44 12 52 34 8 22 6 44-10 62-16 18-40 26-62 20-22-6-36-24-40-46-4-22 4-42 22-56C76 12 88 10 104 8Z" />
-          </svg>
-          <div className="relative z-10">
-            <p className="kx-ink-soft text-[11px] font-bold tracking-[0.16em]">الخطوة التالية</p>
-            {cont ? (
-              <>
-                <p className="kx-ink mt-2 font-display text-[19px] font-black leading-[1.4]">{cont.title}</p>
-                <p className="kx-ink-soft mt-1.5 text-[12px]">
-                  {cont.subject_name}
-                  {cont.completed_at ? ' · محاضرة مكتملة' : cont.position_seconds > 0 ? ` · وقفت عند ${Math.floor(cont.position_seconds / 60)}:${String(Math.floor(cont.position_seconds % 60)).padStart(2, '0')}` : ''}
-                </p>
-              </>
-            ) : (
-              <>
-                <p className="kx-ink mt-2 font-display text-[19px] font-black leading-[1.4]">
-                  {opened < stats.materials ? 'كمّل ملخص' : tried < stats.exams ? 'جرّب 10 أسئلة' : 'راجع آخر ملخص'}
-                </p>
-                <p className="kx-ink-soft mt-1.5 text-[12px]">
-                  {opened < stats.materials
-                    ? `فاتح ${opened} من ${stats.materials} ملخص — الباقي مستنيك.`
-                    : tried < stats.exams
-                      ? `عندك ${stats.exams} اختبار جاهز، ابدأ بأول محاولة.`
-                      : 'كل حاجة اتفتحت — راجع اللي ذاكرته.'}
-                </p>
-              </>
-            )}
-            <Magnetic className="mt-4 inline-flex">
-              <Link
-                data-kx-slot="cta"
-                href={cont ? `/videos/${cont.lesson_id}` : opened < stats.materials ? '/library' : tried < stats.exams ? '/exams' : '/library'}
-                className="group inline-flex h-12 items-center gap-2 rounded-full bg-[#08080D] px-6 text-[12.5px] font-bold text-ivory shadow-[0_18px_40px_-18px_rgba(0,0,0,0.9)] transition-transform duration-300 group-hover:scale-[1.02]"
-              >
-                {cont ? 'استكمال' : opened < stats.materials ? 'افتح الملخصات' : tried < stats.exams ? 'ابدأ اختبار' : 'راجع'} 
-                <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" strokeWidth={2.2} />
-              </Link>
-            </Magnetic>
+          <div className="min-w-0 flex-1">
+            <p className="type-micro truncate" style={{ color: 'var(--top-grey)' }}>
+              {stats.lessons === 0 ? 'مفيش محاضرات لسه' : `${ar(stats.lessons)} محاضرة متاحة`}
+            </p>
+            <p className="type-title mt-0.5 truncate" style={{ color: '#FFFFFF' }}>أهلاً، {firstName}</p>
+          </div>
+          <div className="flex shrink-0 items-center" style={{ gap: 'var(--gap-actions)' }}>
+            <Link href="/settings" aria-label="مساعدة" className="grid place-items-center rounded-full"
+              style={{ width: 'var(--q)', height: 'var(--q)', background: '#D8D8D8', color: '#161616' }}>
+              <CircleHelp size={13} strokeWidth={2.8} />
+            </Link>
+            <Link href="/notifications" aria-label={unread > 0 ? `الإشعارات، ${unread} جديد` : 'الإشعارات'}
+              className="relative grid place-items-center" style={{ width: 'var(--bell)', height: 'var(--bell)', color: '#FFFFFF' }}>
+              <Bell size={26} strokeWidth={2.1} />
+              {unread > 0 && (
+                <span className="absolute rounded-full" aria-hidden
+                  style={{ width: 'var(--dot)', height: 'var(--dot)', background: 'hsl(var(--accent))', top: 0, right: 0 }} />
+              )}
+            </Link>
           </div>
         </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-3">
-          <Object value={stats.subjects} label="مادة دراسية" accent="sculpt" />
-          <Object value={stats.exams} label="اختبار متاح" accent="charcoal" />
+        <Link href="/search" className="ref-rise ref-rise-2 mt-[var(--sp-4)] flex items-center rounded-[var(--r-pill)]"
+          style={{ height: 'var(--search-h)', background: '#000000', padding: '0 var(--sp-2) 0 var(--sp-5)' }}>
+          <span className="type-body flex-1" style={{ color: 'var(--search-placeholder)' }}>دور على ملخص أو محاضرة أو اختبار</span>
+          <span className="grid shrink-0 place-items-center rounded-full" aria-hidden
+            style={{ width: 'var(--filter-disc)', height: 'var(--filter-disc)', background: '#1C1C1C', color: '#FFFFFF' }}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" style={{ width: 18, height: 18 }}>
+              <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+            </svg>
+          </span>
+        </Link>
+
+        {awayDays >= 2 && (
+          <Link href="/mistakes" className="ref-rise ref-rise-3 mt-[var(--sp-3)] flex items-center"
+            style={{ background: 'var(--card-fill)', borderRadius: 'var(--r-tile)', padding: 'var(--sp-3) var(--card-pad)', gap: 'var(--sp-3)' }}>
+            <div className="min-w-0 flex-1">
+              <p className="type-body truncate" style={nameInk}>وحشتنا يا {firstName}</p>
+              <p className="type-micro mt-1" style={{ color: 'hsl(var(--muted-foreground))' }}>
+                بقالك {ar(awayDays)} يوم. ابدأ بخمس دقايق مراجعة على اللي غلطت فيه.
+              </p>
+            </div>
+            <ChevronLeft size={18} strokeWidth={2.2} style={{ color: 'hsl(var(--muted-foreground))' }} />
+          </Link>
+        )}
+
+        <div className="ref-rise ref-rise-3 grid grid-cols-2" style={{ marginTop: 'var(--row-gap)', gap: 'var(--card-gap)' }}>
+          <StatCard label="المواد" figure={String(stats.subjects)} icon="/icons/books.webp" accent href="/subjects" />
+          <StatCard label="الاختبارات" figure={String(stats.exams)} icon="/icons/clipboard.webp" href="/exams" />
         </div>
-      </section>
-
-      {/* ---------- progress ---------- */}
-      <ScrollReveal className="mt-10">
-        <AcademicProgress
-          percent={done}
-          completed={stats.completed}
-          lessons={stats.lessons}
-          opened={opened}
-          materials={stats.materials}
-          attempts={tried}
-          exams={stats.exams}
-        />
-      </ScrollReveal>
-
-      {/* ---------- quick access: dimensional panels ---------- */}
-      <ScrollReveal className="mt-10" delay={0.05}>
-        <h2 className="font-display text-[19px] font-black text-ivory">الوصول السريع</h2>
-        <div className="mt-4 grid grid-cols-2 gap-3">
-          {quick.map((q, i) => {
-            const Icon = q.icon;
-            const lime = i % 2 === 0;
-            return (
-              <Link
-                key={q.href}
-                href={q.href}
-                className="sand-flat group relative overflow-hidden rounded-[26px] p-4 transition-transform duration-500 ease-signature hover:-translate-y-1"
-              >
-                <span className={`flex h-10 w-10 items-center justify-center rounded-2xl ${lime ? 'bg-[linear-gradient(145deg,#244BFF,#7656DB)] text-white' : 'bg-tint/10 text-lime-ink'}`}>
-                  <Icon className="h-[18px] w-[18px]" strokeWidth={2} />
-                </span>
-                <span className="mt-4 block font-display text-[15px] font-bold text-ivory">{q.label}</span>
-                <span className="num mt-1 block text-[11px] text-ivory/55">
-                  {q.count} {q.unit}
-                </span>
-                <span className="pointer-events-none absolute -left-6 -top-8 h-24 w-24 rounded-full bg-plum/20 blur-2xl opacity-60 transition-opacity duration-500 group-hover:opacity-100" />
-              </Link>
-            );
-          })}
+        <div className="ref-rise ref-rise-4 grid grid-cols-2" style={{ marginTop: 'var(--card-gap)', gap: 'var(--card-gap)' }}>
+          <StatCard label="المحاضرات" figure={String(stats.lessons)} icon="/icons/play_button.webp" href="/videos" />
+          <StatCard label="الملخصات" figure={String(stats.materials)} icon="/icons/memo.webp" href="/library" />
         </div>
-      </ScrollReveal>
 
-      {/* ---------- continue ---------- */}
-      {cont ? (
-        <section className="mt-10">
-          <Link href={`/videos/${cont.lesson_id}`} className="sand relative block overflow-hidden rounded-[28px] p-5">
-            <span className="pointer-events-none absolute -right-8 -bottom-10 h-32 w-32 rounded-full bg-[radial-gradient(circle,rgba(118,86,219,0.5),transparent_70%)]" />
-            <p className="text-[11px] tracking-[0.16em] text-ivory/60">استكمال</p>
-            <p className="mt-2 font-display text-[17px] font-black leading-snug text-ivory">{cont.title}</p>
-            <p className="mt-1 text-[11.5px] text-ivory/65">{cont.subject_name}</p>
-            <div className="mt-4 flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[linear-gradient(145deg,#244BFF,#7656DB)] text-ivory">
-                <PlayCircle className="h-5 w-5" strokeWidth={2} />
+        {/* the step: one card, one action */}
+        <section className="ref-rise ref-rise-5" style={{ marginTop: 'var(--section-gap)' }}>
+          <h2 className="type-heading" style={{ color: '#FFFFFF' }}>الخطوة التالية</h2>
+          <Link href={step.href} className="sanad-card sanad-card-blue mt-[var(--sp-3)] flex flex-col justify-between"
+            style={{ padding: 'var(--card-pad-top) var(--card-pad) var(--card-pad)', minHeight: 'calc(var(--card-h) * 0.86)' }}>
+            <div className="flex items-start justify-between">
+              <span className="type-micro" style={{ color: 'rgba(255,255,255,.72)', letterSpacing: '0.06em' }}>الخطوة التالية</span>
+              <span className="grid place-items-center rounded-full"
+                style={{ width: 'var(--disc)', height: 'var(--disc)', background: 'var(--disc-blue)' }}>
+                <Arrow ink="var(--disc-blue-ink)" />
               </span>
-              <span className="text-[12px] text-ivory/80">استكمل من حيث توقفت</span>
+            </div>
+            <div>
+              <p className="type-title" style={{ color: '#FFFFFF' }}>{step.title}</p>
+              <p className="type-caption mt-1.5" style={{ color: 'rgba(255,255,255,.78)' }}>{step.meta}</p>
+              <p className="type-caption mt-3 inline-flex items-center rounded-[var(--r-pill)]"
+                style={{ padding: 'var(--sp-2) var(--sp-4)', background: 'rgba(0,0,0,.28)', color: '#FFFFFF', fontWeight: 700 }}>
+                {step.cta}
+              </p>
             </div>
           </Link>
         </section>
-      ) : null}
 
-      {/* ---------- announcements ---------- */}
-      {feed.length > 0 ? (
-      <ScrollReveal className="mt-10" delay={0.05}>
-        <h2 className="font-display text-[19px] font-black text-ivory">من الإدارة</h2>
-        {(
-          <ul className="mt-3 space-y-2.5">
-            {feed.map((a) => (
-              <li key={a.id} className="glass-soft overflow-hidden rounded-[22px]">
-                {a.has_image || a.image_url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={a.has_image ? `/api/announcements/${a.id}/image` : (a.image_url as string)}
-                    alt=""
-                    className="h-40 w-full object-cover"
-                  />
-                ) : null}
-                <div className="px-4 py-3.5">
-                  <p className="font-display text-[13.5px] font-bold text-ivory">{a.title}</p>
-                  {a.body ? <p className="mt-1.5 line-clamp-2 text-[12px] leading-7 text-soft">{a.body}</p> : null}
-                  <p className="mt-2 text-[10.5px] text-ivory/35">{formatDate(a.publish_at)}</p>
+        {/* the progress strip: the three states, from the same counts */}
+        <section className="ref-rise ref-rise-6" style={{ marginTop: 'var(--section-gap)' }}>
+          <div className="flex items-baseline justify-between">
+            <h2 className="type-heading" style={{ color: '#FFFFFF' }}>نظرة عامة</h2>
+            <span className="type-micro" style={{ color: 'hsl(var(--muted-foreground))' }}>
+              <span className="sanad-fig" style={{ color: '#FFFFFF' }}>{done}</span>٪ خلصت
+            </span>
+          </div>
+          <div className="mt-[var(--sp-3)]" style={{ height: 'var(--status-h)', background: 'var(--raised-fill)', borderRadius: 'var(--r-tile)' }}>
+            <div className="flex h-full items-center">
+              {[
+                { label: 'مكتمل', value: String(doneUnits), dot: '#3FD16B' },
+                { label: 'قيد الدراسة', value: String(inProgress), dot: '#F5B32A' },
+                { label: 'لم يبدأ', value: String(notStarted), dot: '#F0484F' },
+              ].map(({ label, value, dot }, i) => (
+                <div key={label} className="flex flex-1 items-center">
+                  {i > 0 && <span aria-hidden style={{ width: 'var(--hairline)', height: 'var(--sp-7)', background: 'rgba(255,255,255,.15)' }} />}
+                  <div className="flex flex-1 flex-col items-center justify-center gap-1">
+                    <span className="flex items-center" style={{ gap: 'var(--sp-2)' }}>
+                      <span className="rounded-full" aria-hidden style={{ width: 'var(--sp-2)', height: 'var(--sp-2)', background: dot }} />
+                      <span className="type-caption" style={{ color: 'rgba(255,255,255,.72)' }}>{label}</span>
+                    </span>
+                    <span className="sanad-fig font-bold leading-none" style={{ color: '#FFFFFF', fontSize: 'var(--fs-figure-sm)' }}>{value}</span>
+                  </div>
                 </div>
-              </li>
+              ))}
+            </div>
+          </div>
+          <div className="mt-[var(--sp-2)] overflow-hidden" style={{ height: 'var(--sp-1)', borderRadius: 'var(--r-pill)', background: 'rgba(255,255,255,.08)' }}>
+            <div style={{ width: `${done}%`, height: '100%', background: 'hsl(var(--accent))' }} />
+          </div>
+        </section>
+
+        {/* quick access: one list, not five identical cards */}
+        <section style={{ marginTop: 'var(--section-gap-list)' }}>
+          <h2 className="type-heading" style={{ color: '#FFFFFF' }}>الوصول السريع</h2>
+          <div className="mt-[var(--sp-3)] overflow-hidden divide-y divide-[rgba(255,255,255,.07)]"
+            style={{ background: 'var(--card-fill)', borderRadius: 'var(--r-tile)' }}>
+            {quick.map((item, i) => (
+              <Link key={item.href} href={item.href} className="flex w-full items-center text-start"
+                style={{ padding: i === 0 ? 'var(--sp-4) var(--card-pad) var(--sp-3)' : 'var(--sp-3) var(--card-pad)', gap: 'var(--sp-3)', minHeight: 'var(--row-h-sm)' }}>
+                <Obj name={item.obj} size="var(--row-obj)" />
+                <span className="min-w-0 flex-1">
+                  <span className="type-body block truncate" style={nameInk}>{item.label}</span>
+                  <span className="type-micro mt-1 block" style={{ color: 'hsl(var(--muted-foreground))' }}>
+                    {item.count === 0 ? `مفيش ${item.unit} لسه` : `${ar(item.count)} ${item.unit}`}
+                  </span>
+                </span>
+                <ChevronLeft size={20} strokeWidth={2.2} style={{ color: 'hsl(var(--muted-foreground))' }} />
+              </Link>
             ))}
-          </ul>
+          </div>
+        </section>
+
+        {feed.length > 0 && (
+          <section style={{ marginTop: 'var(--section-gap-list)' }}>
+            <h2 className="type-heading" style={{ color: '#FFFFFF' }}>من الإدارة</h2>
+            <div className="mt-[var(--sp-3)] space-y-[var(--sp-2)]">
+              {feed.map((a) => (
+                <article key={a.id} style={{ background: 'var(--card-fill)', borderRadius: 'var(--r-tile)', overflow: 'hidden' }}>
+                  {(a.has_image || a.image_url) && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={a.has_image ? `/api/announcements/${a.id}/image` : (a.image_url as string)} alt=""
+                      style={{ width: '100%', height: 'var(--sheet-h)', maxHeight: 'calc(var(--sheet-h) * 0.42)', objectFit: 'cover', display: 'block' }} />
+                  )}
+                  <div style={{ padding: 'var(--card-pad)' }}>
+                    <p className="type-body" style={nameInk}>{a.title}</p>
+                    {a.body && <p className="type-caption mt-1.5" style={{ color: 'hsl(var(--muted-foreground))', lineHeight: 1.6 }}>{a.body}</p>}
+                    <p className="type-micro mt-2" style={{ color: 'rgba(255,255,255,.38)' }}>{formatDate(a.publish_at)}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
         )}
-      </ScrollReveal>
-      ) : null}
+
+        {cont && (
+          <p className="type-micro mt-[var(--sp-5)] text-center" style={{ color: 'rgba(255,255,255,.32)' }}>
+            آخر حاجة وقفت عندها: {cont.title}
+          </p>
+        )}
+
+        <SanadNav active="الرئيسية" />
+      </main>
     </div>
   );
 }
