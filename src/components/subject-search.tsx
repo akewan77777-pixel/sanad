@@ -3,8 +3,7 @@
 import { useState } from 'react';
 import { Search, SlidersHorizontal } from 'lucide-react';
 
-import type { Subject } from '@/app/preview/subjects-data';
-export type { Subject };
+export type Subject = { slug: string; name: string; icon: string };
 
 const Arrow = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="var(--disc-dark-ink)" strokeWidth="1.7" strokeLinecap="square"
@@ -36,7 +35,7 @@ const nameStyle: React.CSSProperties = {
 
 function Card({ s, loading }: { s: Subject; loading?: boolean }) {
   return (
-    <a href={`/preview/subjects/${s.slug}`} className="sanad-card sanad-card-dark flex flex-col justify-between" style={{ height: 'var(--card-h-subject)', padding: 'var(--card-pad)' }}>
+    <a href={`/subjects/${s.slug}`} className="sanad-card sanad-card-dark flex flex-col justify-between" style={{ height: 'var(--card-h-subject)', padding: 'var(--card-pad)' }}>
       <div className="flex items-start justify-between">
         <Object icon={s.icon} />
         <span className="grid place-items-center rounded-full" style={{ width: 'var(--disc)', height: 'var(--disc)', background: 'var(--disc-dark)' }}>
@@ -97,7 +96,7 @@ export function SubjectSearch({ subjects, loading, count }: { subjects: Subject[
       )}
 
       {wide && (
-        <a href={`/preview/subjects/${wide.slug}`} className="sanad-card sanad-card-dark ref-rise ref-rise-5 mt-[var(--card-gap)] flex items-center justify-between" style={{ height: 'var(--row-h)', padding: 'var(--card-pad)', gap: 'var(--sp-3)' }}>
+        <a href={`/subjects/${wide.slug}`} className="sanad-card sanad-card-dark ref-rise ref-rise-5 mt-[var(--card-gap)] flex items-center justify-between" style={{ height: 'var(--row-h)', padding: 'var(--card-pad)', gap: 'var(--sp-3)' }}>
           <div className="flex min-w-0 items-center" style={{ gap: 'var(--sp-3)' }}>
             <Object icon={wide.icon} />
             <div className="min-w-0">

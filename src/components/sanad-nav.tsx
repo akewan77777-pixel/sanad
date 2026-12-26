@@ -6,19 +6,19 @@ import { Bell, BookOpen, ClipboardList, House, LayoutGrid, Settings, ShieldCheck
    Right to left as it renders. The admin bar carries the same geometry and the
    same five slots, so the two halves of the app never feel like two apps. */
 const STUDENT = [
-  { label: 'الاختبارات', Icon: ClipboardList, href: '/preview/exams' },
-  { label: 'المواد', Icon: BookOpen, href: '/preview/subjects' },
-  { label: 'الرئيسية', Icon: House, href: '/preview/home' },
-  { label: 'الإشعارات', Icon: Bell, href: '/preview/notifications' },
-  { label: 'الإعدادات', Icon: Settings, href: '/preview/settings' },
+  { label: 'الاختبارات', Icon: ClipboardList, href: '/exams' },
+  { label: 'المواد', Icon: BookOpen, href: '/subjects' },
+  { label: 'الرئيسية', Icon: House, href: '/home' },
+  { label: 'الإشعارات', Icon: Bell, href: '/notifications' },
+  { label: 'الإعدادات', Icon: Settings, href: '/settings' },
 ];
 
 const ADMIN = [
-  { label: 'الطلاب', Icon: Users, href: '/preview/admin/students' },
-  { label: 'المحتوى', Icon: LayoutGrid, href: '/preview/admin/content' },
-  { label: 'الرئيسية', Icon: House, href: '/preview/admin' },
-  { label: 'الأدمن', Icon: ShieldCheck, href: '/preview/admin/admins' },
-  { label: 'الإعدادات', Icon: Settings, href: '/preview/settings' },
+  { label: 'الطلاب', Icon: Users, href: '/admin/students' },
+  { label: 'المحتوى', Icon: LayoutGrid, href: '/admin/subjects' },
+  { label: 'الرئيسية', Icon: House, href: '/admin' },
+  { label: 'الأدمن', Icon: ShieldCheck, href: '/admin/admins' },
+  { label: 'الإعدادات', Icon: Settings, href: '/admin/settings' },
 ];
 
 export function SanadNav({ active = 'الرئيسية', area = 'student' }: { active?: string; area?: 'student' | 'admin' }) {
