@@ -21,9 +21,11 @@ export function SignupsChart({ days }: { days: { day: string; n: number }[] }) {
       <div className="sx-row" style={{ paddingTop: 0, borderTop: 'none' }}>
         <div className="grow">
           <p className="sx-label" style={{ margin: 0 }}>تسجيلات جديدة</p>
-          <p className="sx-num" style={{ fontSize: 30, lineHeight: 1.25, color: 'var(--sx-ivory)', marginTop: 6 }}>
-            {ar(total)}
-          </p>
+          {total > 0 ? (
+            <p className="sx-num" style={{ fontSize: 30, lineHeight: 1.25, color: 'var(--text-1)', marginTop: 6 }}>
+              {ar(total)}
+            </p>
+          ) : null}
           <p className="sx-meta">
             {total === 0
               ? 'آخر أسبوعين'

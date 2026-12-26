@@ -39,6 +39,8 @@
   pointer-events: none;
 }
 .sx-wrap { position: relative; z-index: 1; width: 100%; max-width: 480px; margin-inline: auto; padding: 20px 18px 40px; }
+/* the bar is fixed, so the last control must never slide under it */
+.sx-nav ~ .sx-wrap, .sx:has(.sx-nav) .sx-wrap { padding-bottom: calc(var(--sx-nav-h, 84px) + 28px + env(safe-area-inset-bottom)); }
 .sx-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 4px 18px; }
 .sx-brand { display: flex; align-items: center; gap: 10px; }
 .sx-brand b { font-family: var(--sx-font-display); font-weight: 900; font-size: 17px; letter-spacing: -.01em; }
@@ -84,6 +86,7 @@
 .sx-empty p { font-size: 13px; color: var(--sx-muted); line-height: 1.9; }
 .sx-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--sx-accent, var(--sx-jade)); box-shadow: 0 0 0 4px var(--sx-blue-soft); }
 .sx-dot.off { background: var(--sx-faint); box-shadow: none; }
+.sx { --sx-nav-h: 84px; }
 .sx-nav {
   position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
   width: 100%; max-width: 480px; z-index: 5;
@@ -97,7 +100,7 @@
 .sx-nav .glyph { width: 21px; height: 21px; flex: none; }
 .sx-chev { color: var(--sx-faint); flex: none; }
 .sx-row:active { background: rgba(255,255,255,.02); }
-.sx-spacer { height: calc(84px + env(safe-area-inset-bottom)); }
+.sx-spacer { height: calc(var(--sx-nav-h, 84px) + env(safe-area-inset-bottom)); }
 .sx-switch { position: relative; width: 46px; height: 27px; border-radius: 999px; background: var(--sx-raise); border: 1px solid var(--sx-line-strong); }
 .sx-switch i { position: absolute; top: 3px; inset-inline-start: 3px; width: 19px; height: 19px; border-radius: 999px; background: var(--sx-muted); transition: transform .22s cubic-bezier(.22,.75,.2,1), background .22s ease; }
 .sx-switch[data-on="1"] { background: var(--sx-blue-soft); border-color: var(--sx-blue-line); }

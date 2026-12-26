@@ -7,8 +7,8 @@ lectures, summaries, exams, results and an admin back office. Built with Next.js
 ## What this archive contains
 
 The complete application source: pages, components, API routes, styles, public assets
-and configuration, plus `package.json` / `package-lock.json` and the SQL migrations
-used by the app.
+and configuration, plus `package.json` / `package-lock.json` and the database schema
+in db/schema.sql (there are no migration files in this project).
 
 ## What it does not contain
 
