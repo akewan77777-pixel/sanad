@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import './sanad-tokens.css';
 import './globals.css';
 import './christmas.css';
 import { Aurora } from '../components/aurora';

@@ -1,3 +1,4 @@
+import { guardManage } from '@/lib/manage/guard';
 import { AdminShell } from '@/components/sanad-admin/shell';
 import { AddItem } from '@/components/sanad-admin/add-item';
 import { AddFile } from '@/components/sanad-admin/add-file';
@@ -8,6 +9,7 @@ export const dynamic = 'force-dynamic';
 
 /** A subject, opened: what is inside it, and the three things you add to one. */
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+  await guardManage();
   const { id } = await params;
   const subject = await getSubject(id);
   if (!subject) {

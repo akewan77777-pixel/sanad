@@ -1,3 +1,4 @@
+import { guardManage } from '@/lib/manage/guard';
 import { AdminShell } from '@/components/sanad-admin/shell';
 import { AdminPerms } from '@/components/sanad-admin/admin-perms';
 import { listAdmins } from '@/lib/manage/data';
@@ -8,6 +9,7 @@ export const dynamic = 'force-dynamic';
 
 /** الأدمن — the top admin, and the switches that decide what a lower one can touch. */
 export default async function Page() {
+  await guardManage();
   const me = await who();
   const admins = await listAdmins();
   const owner = admins.filter((a) => a.is_owner);

@@ -1,3 +1,4 @@
+import { guardManage } from '@/lib/manage/guard';
 import { AdminShell } from '@/components/sanad-admin/shell';
 import { AddSubject } from '@/components/sanad-admin/add-subject';
 import { SignupsChart } from '@/components/sanad-admin/signups-chart';
@@ -8,6 +9,7 @@ export const dynamic = 'force-dynamic';
 
 /** المواد — the list, and the one action that matters: a new subject. */
 export default async function Page({ searchParams }: { searchParams: Promise<{ v?: string }> }) {
+  await guardManage();
   const { v } = await searchParams;
   const variant = v === 'a' || v === 'b' ? v : undefined;
   const [subjects, signups] = await Promise.all([listSubjects(), signupsPerDay(14)]);

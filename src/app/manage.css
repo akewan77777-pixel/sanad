@@ -3,21 +3,22 @@
    Nothing here is shared with the KEWEX panel: different ground, different radii,
    different type scale, different motion. */
 .sx {
-  --sx-ground: #07080A;
-  --sx-panel: #0D0F10;
-  --sx-raise: #121516;
-  --sx-line: rgba(255, 255, 255, .07);
-  --sx-line-strong: rgba(255, 255, 255, .14);
-  --sx-ink: #F3F1EB;
-  --sx-muted: #8B8C87;
-  --sx-faint: #5D5F5C;
-  --sx-jade: #7FC9AE;
-  /* سند's blue: deep and desaturated so it sits on the black without neon. */
-  --sx-blue: #3A5BB8;
-  --sx-blue-soft: rgba(58, 91, 184, .13);
-  --sx-blue-line: rgba(58, 91, 184, .42);
-  --sx-danger: #E4756B;
-  --sx-r: 20px;
+  /* Every value below is an alias of a SANAD token. The panel used to carry its
+     own hexes; now it carries none, so the identity changes in one file. */
+  --sx-ground: var(--bg);
+  --sx-panel: var(--surface-1);
+  --sx-raise: var(--surface-2);
+  --sx-line: var(--border);
+  --sx-line-strong: var(--border-strong);
+  --sx-ink: var(--text-1);
+  --sx-muted: var(--text-2);
+  --sx-faint: var(--text-3);
+  --sx-jade: var(--support);
+  --sx-blue: var(--primary);
+  --sx-blue-soft: var(--primary-soft);
+  --sx-blue-line: color-mix(in oklab, var(--primary) 42%, transparent);
+  --sx-danger: var(--danger);
+  --sx-r: var(--r-4);
   background: var(--sx-ground);
   color: var(--sx-ink);
   min-height: 100svh;

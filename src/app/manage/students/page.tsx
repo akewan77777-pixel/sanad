@@ -1,3 +1,4 @@
+import { guardManage } from '@/lib/manage/guard';
 import { AdminShell } from '@/components/sanad-admin/shell';
 import { StudentRow } from '@/components/sanad-admin/student-row';
 import { listStudents } from '@/lib/manage/data';
@@ -7,6 +8,7 @@ export const dynamic = 'force-dynamic';
 
 /** الطلاب — who is here, and the two actions that matter. */
 export default async function Page() {
+  await guardManage();
   const students = await listStudents();
   return (
     <AdminShell active="الطلاب">

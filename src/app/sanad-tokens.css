@@ -1,0 +1,159 @@
+/*
+ * SANAD · design tokens — the one place a colour, a shadow or a duration is written.
+ *
+ * The five identity colours are the source. Every scale below is generated from
+ * them in OKLCH: a fixed lightness ramp, with chroma following the reference and
+ * fading at both ends, so a scale is a material ramp and not a linear blend.
+ * Components read the semantic tokens, never a ramp step directly.
+ */
+
+:root {
+  /* forest — reference #0B1F1A */
+  --c-forest-50: #EDFAF6;  /* oklch(0.975 0.015 175.3) */
+  --c-forest-100: #E2F1EC;  /* oklch(0.945 0.016 175.3) */
+  --c-forest-200: #D1E0DC;  /* oklch(0.895 0.018 175.3) */
+  --c-forest-300: #BACCC6;  /* oklch(0.830 0.021 175.3) */
+  --c-forest-400: #A3B6B0;  /* oklch(0.760 0.023 175.3) */
+  --c-forest-500: #889E97;  /* oklch(0.680 0.027 175.3) */
+  --c-forest-600: #6C817B;  /* oklch(0.585 0.026 175.3) */
+  --c-forest-700: #51625D;  /* oklch(0.480 0.022 175.3) */
+  --c-forest-800: #3A4743;  /* oklch(0.385 0.018 175.3) */
+  --c-forest-900: #26302D;  /* oklch(0.300 0.014 175.3) */
+  --c-forest-950: #0B1F1A;  /* oklch(0.221 0.028 175.3) */
+
+  /* petrol — reference #14B8A6 */
+  --c-petrol-50: #CBFFFA;  /* oklch(0.975 0.060 182.5) */
+  --c-petrol-100: #BDFCF0;  /* oklch(0.945 0.065 182.5) */
+  --c-petrol-200: #A6EDE0;  /* oklch(0.895 0.073 182.5) */
+  --c-petrol-300: #87D9CC;  /* oklch(0.830 0.083 182.5) */
+  --c-petrol-400: #65C5B6;  /* oklch(0.760 0.094 182.5) */
+  --c-petrol-500: #14B8A6;  /* oklch(0.704 0.123 182.5) */
+  --c-petrol-600: #038F81;  /* oklch(0.585 0.104 182.5) */
+  --c-petrol-700: #006D62;  /* oklch(0.480 0.087 182.5) */
+  --c-petrol-800: #005047;  /* oklch(0.385 0.072 182.5) */
+  --c-petrol-900: #003730;  /* oklch(0.300 0.058 182.5) */
+  --c-petrol-950: #002520;  /* oklch(0.235 0.048 182.5) */
+
+  /* emerald — reference #22D3A7 */
+  --c-emerald-50: #C2FFEF;  /* oklch(0.975 0.078 170.0) */
+  --c-emerald-100: #B3FFE4;  /* oklch(0.945 0.084 170.0) */
+  --c-emerald-200: #9AF1D3;  /* oklch(0.895 0.095 170.0) */
+  --c-emerald-300: #78DEBD;  /* oklch(0.830 0.108 170.0) */
+  --c-emerald-400: #4ECAA5;  /* oklch(0.760 0.123 170.0) */
+  --c-emerald-500: #22D3A7;  /* oklch(0.774 0.148 170.0) */
+  --c-emerald-600: #00946F;  /* oklch(0.585 0.136 170.0) */
+  --c-emerald-700: #007154;  /* oklch(0.480 0.114 170.0) */
+  --c-emerald-800: #00533C;  /* oklch(0.385 0.094 170.0) */
+  --c-emerald-900: #003928;  /* oklch(0.300 0.076 170.0) */
+  --c-emerald-950: #002719;  /* oklch(0.235 0.062 170.0) */
+
+  /* amber — reference #F59E0B */
+  --c-amber-50: #FFEDB7;  /* oklch(0.975 0.087 70.1) */
+  --c-amber-100: #FFE2A8;  /* oklch(0.945 0.094 70.1) */
+  --c-amber-200: #FFD08E;  /* oklch(0.895 0.106 70.1) */
+  --c-amber-300: #F9B96B;  /* oklch(0.830 0.121 70.1) */
+  --c-amber-400: #E8A042;  /* oklch(0.760 0.137 70.1) */
+  --c-amber-500: #F59E0B;  /* oklch(0.769 0.165 70.1) */
+  --c-amber-600: #B36700;  /* oklch(0.585 0.151 70.1) */
+  --c-amber-700: #894D00;  /* oklch(0.480 0.127 70.1) */
+  --c-amber-800: #663700;  /* oklch(0.385 0.105 70.1) */
+  --c-amber-900: #482400;  /* oklch(0.300 0.085 70.1) */
+  --c-amber-950: #321600;  /* oklch(0.235 0.070 70.1) */
+
+  /* ivory — reference #F8FAFC */
+  --c-ivory-50: #F8FAFC;  /* oklch(0.984 0.003 247.9) */
+  --c-ivory-100: #EBEDEF;  /* oklch(0.945 0.004 247.9) */
+  --c-ivory-200: #DADDDF;  /* oklch(0.895 0.004 247.9) */
+  --c-ivory-300: #C5C7CA;  /* oklch(0.830 0.004 247.9) */
+  --c-ivory-400: #AFB1B3;  /* oklch(0.760 0.004 247.9) */
+  --c-ivory-500: #96989B;  /* oklch(0.680 0.004 247.9) */
+  --c-ivory-600: #7A7C7E;  /* oklch(0.585 0.004 247.9) */
+  --c-ivory-700: #5C5E60;  /* oklch(0.480 0.004 247.9) */
+  --c-ivory-800: #424446;  /* oklch(0.385 0.004 247.9) */
+  --c-ivory-900: #2C2E30;  /* oklch(0.300 0.004 247.9) */
+  --c-ivory-950: #1D1E20;  /* oklch(0.235 0.004 247.9) */
+
+
+  /* ── surfaces: the ground, then three steps of lift ───────────────────── */
+  --bg:              var(--c-forest-950);
+  --bg-deep:         color-mix(in oklab, var(--c-forest-950) 88%, #000);
+  --surface-1:       color-mix(in oklab, var(--c-forest-950) 94%, var(--c-petrol-400));
+  --surface-2:       color-mix(in oklab, var(--c-forest-950) 88%, var(--c-petrol-400));
+  --surface-3:       color-mix(in oklab, var(--c-forest-950) 82%, var(--c-petrol-400));
+  --border:          color-mix(in oklab, var(--c-ivory-50) 9%, transparent);
+  --border-strong:   color-mix(in oklab, var(--c-ivory-50) 16%, transparent);
+
+  /* ── text: three levels, never a raw ramp step in a component ─────────── */
+  --text-1:          var(--c-ivory-50);
+  --text-2:          color-mix(in oklab, var(--c-ivory-50) 68%, transparent);
+  --text-3:          color-mix(in oklab, var(--c-ivory-50) 44%, transparent);
+
+  /* ── brand roles ──────────────────────────────────────────────────────── */
+  --primary:         var(--c-petrol-400);
+  --primary-strong:  var(--c-petrol-300);
+  --primary-soft:    color-mix(in oklab, var(--c-petrol-400) 16%, transparent);
+  --on-primary:      var(--c-forest-950);
+  --accent:          var(--c-amber-400);
+  --accent-soft:     color-mix(in oklab, var(--c-amber-400) 14%, transparent);
+  --support:         var(--c-emerald-400);
+
+  /* ── semantic states ──────────────────────────────────────────────────── */
+  --ok:              var(--c-emerald-300);
+  --warn:            var(--c-amber-300);
+  --danger:          #E5484D;
+  --danger-soft:     color-mix(in oklab, #E5484D 15%, transparent);
+
+  /* ── lighting: a source, a key, an edge, and the shadow each casts ─────── */
+  --light-key:       radial-gradient(58% 42% at 68% 12%, color-mix(in oklab, var(--c-petrol-400) 26%, transparent) 0%, transparent 72%);
+  --light-ambient:   linear-gradient(180deg, color-mix(in oklab, var(--c-forest-950) 0%, transparent) 0%, color-mix(in oklab, var(--c-forest-950) 55%, transparent) 100%);
+  --light-edge:      inset 0 1px 0 color-mix(in oklab, var(--c-ivory-50) 7%, transparent);
+  --bloom:           0 0 0 1px color-mix(in oklab, var(--c-petrol-400) 22%, transparent), 0 8px 40px -12px color-mix(in oklab, var(--c-petrol-400) 45%, transparent);
+
+  /* ── elevation: four steps, each a light and a shadow, not a blur value ── */
+  --shadow-1: 0 1px 2px rgba(3, 10, 8, .5);
+  --shadow-2: 0 2px 6px -1px rgba(3, 10, 8, .55), 0 1px 2px rgba(3, 10, 8, .4);
+  --shadow-3: 0 12px 28px -12px rgba(3, 10, 8, .7), 0 2px 8px -2px rgba(3, 10, 8, .45);
+  --shadow-4: 0 28px 64px -28px rgba(3, 10, 8, .85), 0 6px 18px -8px rgba(3, 10, 8, .5);
+
+  /* ── radii ─────────────────────────────────────────────────────────────── */
+  --r-1: 8px;  --r-2: 12px;  --r-3: 16px;  --r-4: 22px;  --r-pill: 999px;
+
+  /* ── spacing: one 4px rhythm ───────────────────────────────────────────── */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-7: 32px; --s-8: 40px;
+
+  /* ── motion: durations and curves, so nothing invents its own ──────────── */
+  --dur-1: 120ms; --dur-2: 200ms; --dur-3: 320ms; --dur-4: 520ms;
+  --ease-out: cubic-bezier(.22, .61, .36, 1);
+  --ease-in-out: cubic-bezier(.65, .05, .36, 1);
+  --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+}
+
+
+/* ── light theme: the same roles, re-pointed; no component changes ──────── */
+:root[data-theme="light"] {
+  --bg: var(--c-ivory-100);
+  --bg-deep: var(--c-ivory-200);
+  --surface-1: #FFFFFF;
+  --surface-2: var(--c-ivory-100);
+  --surface-3: var(--c-ivory-200);
+  --border: color-mix(in oklab, var(--c-forest-950) 12%, transparent);
+  --border-strong: color-mix(in oklab, var(--c-forest-950) 22%, transparent);
+  --text-1: var(--c-forest-950);
+  --text-2: color-mix(in oklab, var(--c-forest-950) 72%, transparent);
+  --text-3: color-mix(in oklab, var(--c-forest-950) 48%, transparent);
+  --primary: var(--c-petrol-600);
+  --primary-strong: var(--c-petrol-700);
+  --on-primary: #FFFFFF;
+  --accent: var(--c-amber-600);
+  --light-key: radial-gradient(58% 42% at 68% 12%, color-mix(in oklab, var(--c-petrol-300) 22%, transparent) 0%, transparent 72%);
+  --light-edge: inset 0 1px 0 rgba(255, 255, 255, .8);
+  --bloom: 0 0 0 1px color-mix(in oklab, var(--c-petrol-600) 18%, transparent), 0 10px 34px -14px color-mix(in oklab, var(--c-petrol-600) 40%, transparent);
+  --shadow-1: 0 1px 2px rgba(11, 31, 26, .08);
+  --shadow-2: 0 2px 6px -1px rgba(11, 31, 26, .10), 0 1px 2px rgba(11, 31, 26, .06);
+  --shadow-3: 0 12px 28px -12px rgba(11, 31, 26, .16), 0 2px 8px -2px rgba(11, 31, 26, .08);
+  --shadow-4: 0 28px 64px -28px rgba(11, 31, 26, .22), 0 6px 18px -8px rgba(11, 31, 26, .12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; --dur-4: 0ms; }
+}

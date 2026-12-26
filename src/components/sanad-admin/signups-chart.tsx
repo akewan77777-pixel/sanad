@@ -6,8 +6,8 @@ import { ar } from '@/lib/manage/ar';
  * Drawn by hand: no chart library, and the only thing coloured is the last two
  * days, which is the accent doing one job instead of decorating.
  */
-const ACCENT = 'var(--sx-accent, #3A5BB8)';
-const SOFT = 'rgba(58, 91, 184, .26)';
+const ACCENT = 'var(--primary)';
+const SOFT = 'color-mix(in oklab, var(--primary) 26%, transparent)';
 
 const fmt = new Intl.DateTimeFormat('ar-EG', { weekday: 'short', timeZone: 'Africa/Cairo' });
 
@@ -50,7 +50,7 @@ export function SignupsChart({ days }: { days: { day: string; n: number }[] }) {
                     height: `${Math.max(4, Math.round((d.n / max) * 100))}%`,
                     borderRadius: 3,
                     background: last ? ACCENT : SOFT,
-                    boxShadow: last ? '0 0 18px -4px rgba(58,91,184,.75)' : 'none',
+                    boxShadow: last ? 'var(--bloom)' : 'none',
                   }}
                 />
               );

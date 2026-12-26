@@ -1,3 +1,4 @@
+import { guardManage } from '@/lib/manage/guard';
 import { AdminShell } from '@/components/sanad-admin/shell';
 import { AnnounceForm } from '@/components/sanad-admin/announce-form';
 
