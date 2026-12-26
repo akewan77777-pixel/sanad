@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { SanadNav } from '../../../components/sanad-nav';
 import { requireUser } from '../../../lib/session';
 import { one, q } from '../../../lib/db';
 import { formatDate, formatDateTime, percent } from '../../../lib/format';
@@ -10,7 +11,7 @@ import { CardQr } from '../../../components/card-qr';
 import { ExamDateForm } from '../../../components/exam-date-form';
 import { CalendarDots } from '../../../components/icons/CalendarDots';
 import { Trash } from '../../../components/icons/Trash';
-import { deleteExamDate } from './actions';
+import { deleteExamDate } from '@/app/(app)/me/actions';
 import { EIGHT } from '../../../lib/features';
 
 export const dynamic = 'force-dynamic';
@@ -89,7 +90,8 @@ export default async function PrivatePage({ searchParams }: { searchParams: Prom
       : 0;
 
   return (
-    <div className="mx-auto max-w-[760px] pb-24">
+    <div data-palette="blue" className="sanad-page min-h-dvh" style={{ background: 'var(--ground)' }}>
+      <main className="relative mx-auto min-h-dvh w-full max-w-[430px] overflow-x-hidden" style={{ padding: 'var(--row-gap) var(--page-margin) calc(var(--nav-h) + var(--sp-4))' }}>
       <PageHeader eyebrow="كارتك" title="كارتك الخاص" description="صورتك وغلافك، وكل نتايجك في الاختبارات في مكان واحد." />
 
       {exam === 'saved' ? (
@@ -264,6 +266,8 @@ export default async function PrivatePage({ searchParams }: { searchParams: Prom
           </ul>
         )}
       </section>
+      <SanadNav active="الإعدادات" />
+      </main>
     </div>
   );
 }
