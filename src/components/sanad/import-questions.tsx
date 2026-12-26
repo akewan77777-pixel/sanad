@@ -38,6 +38,24 @@ async function readPdf(file: File): Promise<string> {
   return parts.join('\n');
 }
 
+const AR = '٠١٢٣٤٥٦٧٨٩';
+const ar = (n: number) => String(n).replace(/[0-9]/g, (d) => AR[Number(d)]);
+
+/** A document with a folded corner and a badge carrying the real format. */
+function FileGlyph({ format }: { format: string }) {
+  const label = format.toUpperCase().slice(0, 4) || 'ملف';
+  return (
+    <svg width="92" height="104" viewBox="0 0 92 104" aria-hidden style={{ filter: 'drop-shadow(0 10px 16px -8px rgba(0,0,0,.6))' }}>
+      <path d="M14 6h44l20 20v62a10 10 0 0 1-10 10H14a10 10 0 0 1-10-10V16a10 10 0 0 1 10-10Z" fill="#242426" stroke="rgba(255,255,255,.14)" strokeWidth="1.5" />
+      <path d="M58 6l20 20H64a6 6 0 0 1-6-6V6Z" fill="#2E2E31" stroke="rgba(255,255,255,.14)" strokeWidth="1.5" />
+      <rect x="20" y="40" width="36" height="4" rx="2" fill="rgba(255,255,255,.20)" />
+      <rect x="20" y="50" width="28" height="4" rx="2" fill="rgba(255,255,255,.14)" />
+      <rect x="10" y="66" width="42" height="20" rx="5" fill="hsl(var(--accent))" />
+      <text x="31" y="80" textAnchor="middle" fontSize="11" fontWeight="800" fill="#fff" style={{ fontFamily: 'ui-sans-serif, system-ui' }}>{label}</text>
+    </svg>
+  );
+}
+
 const KIND_LABEL: Record<string, string> = {
   mcq: 'اختيار من متعدد',
   true_false: 'صح وغلط',
@@ -122,7 +140,7 @@ export function SanadImportQuestions({ examId }: { examId: string }) {
   const counts = result ? countKinds(result.questions) : null;
 
   return (
-    <div dir="rtl" className="sanad-page" style={{ minHeight: '100svh', background: 'var(--ground)', padding: 'var(--page-margin)' }}>
+    <div dir="rtl" data-palette="blue" className="sanad-page" style={{ minHeight: '100svh', background: 'var(--ground)', padding: 'var(--page-margin)' }}>
       <header className="flex items-start justify-between gap-3">
         <div>
           <h1 className="type-heading" style={{ color: '#fff' }}>ارفع ملف أسئلة</h1>
@@ -131,23 +149,8 @@ export function SanadImportQuestions({ examId }: { examId: string }) {
       </header>
 
       <div className="mt-6 flex justify-center">
-        <div
-          aria-hidden
-          style={{
-            width: 92,
-            height: 104,
-            borderRadius: 14,
-            background: 'var(--raised-fill)',
-            border: '1px solid rgba(255,255,255,.12)',
-            display: 'grid',
-            placeItems: 'center',
-            transform: phase === 'idle' ? 'translateY(0)' : 'translateY(-2px)',
-            transition: `transform 260ms ${MOTION.ease}`,
-          }}
-        >
-          <span className="num" style={{ fontSize: 11, fontWeight: 800, color: 'hsl(var(--accent))' }}>
-            {(fileName.split('.').pop() || 'FILE').toUpperCase().slice(0, 4)}
-          </span>
+        <div style={{ transform: phase === 'idle' ? 'translateY(0)' : 'translateY(-2px)', transition: `transform 260ms ${MOTION.ease}` }}>
+          <FileGlyph format={fileName.split('.').pop() || 'ملف'} />
         </div>
       </div>
 
@@ -188,21 +191,15 @@ export function SanadImportQuestions({ examId }: { examId: string }) {
               <span style={{ color: '#fff', fontSize: 14, fontWeight: 800 }}>تم</span>
             ) : null}
           </span>
-          <span
-            aria-hidden
-            className="grid shrink-0 place-items-center"
-            style={{
-              width: 48,
-              height: 48,
-              borderRadius: 999,
-              background: accent ? 'rgba(255,255,255,.18)' : 'var(--raised-fill)',
-              color: accent ? '#fff' : 'hsl(var(--accent))',
-              opacity: accent ? 0 : 1,
-              transition: `background ${MOTION.fillMs}ms ${MOTION.ease}, opacity 200ms ${MOTION.ease}`,
-            }}
-          >
-            ↑
-          </span>
+          {accent ? null : (
+            <span
+              aria-hidden
+              className="grid shrink-0 place-items-center"
+              style={{ width: 48, height: 48, borderRadius: 999, background: 'var(--raised-fill)', color: 'hsl(var(--accent))' }}
+            >
+              ↑
+            </span>
+          )}
         </button>
         <input
           ref={inputRef}
@@ -251,7 +248,7 @@ export function SanadImportQuestions({ examId }: { examId: string }) {
               <div className="mt-3 flex flex-wrap gap-2">
                 {Object.entries(counts).filter(([k, n]) => k !== 'total' && n > 0).map(([k, n]) => (
                   <span key={k} className="rounded-full px-2.5 py-1" style={{ background: 'var(--raised-fill)', fontSize: 11, color: 'hsl(var(--muted-foreground))' }}>
-                    {KIND_LABEL[k] ?? k} · {n}
+                    {KIND_LABEL[k] ?? k} {ar(Number(n))}
                   </span>
                 ))}
               </div>
