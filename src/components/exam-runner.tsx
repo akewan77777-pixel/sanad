@@ -534,11 +534,11 @@ export function ExamRunner({
       </div>
 
       {confirming ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/50 px-5">
-          <div className="w-full max-w-sm rounded-[26px] border border-tint/15 bg-ink/95 p-6 shadow-[0_40px_90px_-40px_rgba(0,0,0,0.95)]">
-            <h3 className="font-display text-[17px] font-medium text-ivory dark:text-ivory">تسليم الاختبار؟</h3>
-            <p className="num mt-2 text-[12.5px] leading-7 text-graphite">
-              أجبت عن {answeredCount} من {total} سؤالًا. بعد التسليم لا يمكن الرجوع.
+        <div className="fixed inset-0 z-50 flex items-center justify-center px-5" style={{ background: 'rgba(8,8,10,.62)', backdropFilter: 'blur(6px)' }}>
+          <div className="w-full max-w-sm rounded-[18px] p-5" style={{ background: '#212121', border: '1px solid rgba(255,255,255,.08)' }}>
+            <h3 style={{ color: '#FFFFFF', fontSize: 17, fontWeight: 700, fontFamily: "'SanadBold','SanadDisplay',system-ui,sans-serif" }}>تسليم الاختبار؟</h3>
+            <p className="mt-2" style={{ color: 'rgba(255,255,255,.62)', fontSize: 14, lineHeight: 1.7, fontFamily: "'SanadText','SanadDisplay',system-ui,sans-serif" }}>
+              أجبت عن <span className="sanad-fig">{answeredCount}</span> من <span className="sanad-fig">{total}</span> سؤالًا. بعد التسليم لا يمكن الرجوع.
             </p>
             <div className="mt-5 flex items-center gap-2">
               <button
@@ -547,11 +547,11 @@ export function ExamRunner({
                   play('examEnd');
                   void submit();
                 }}
-                className="btn-primary inline-flex h-10 items-center rounded-full px-4 text-[12.5px] font-semibold"
+                className="inline-flex h-11 items-center rounded-full px-5 text-[14px]" style={{ background: '#316CF1', color: '#FFFFFF', fontWeight: 700, fontFamily: "'SanadBold','SanadDisplay',system-ui,sans-serif" }}
               >
                 تأكيد التسليم
               </button>
-              <button type="button" onClick={() => setConfirming(false)} className="h-10 rounded-2xl px-4 text-[12.5px] text-ivory/70 dark:text-ivory/70">
+              <button type="button" onClick={() => setConfirming(false)} className="h-11 rounded-full px-4" style={{ border: '1px solid rgba(255,255,255,.16)', color: '#FFFFFF', fontSize: 14 }}>
                 رجوع
               </button>
             </div>
