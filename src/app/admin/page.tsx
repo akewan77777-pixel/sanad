@@ -3,6 +3,8 @@ import { one, q } from '../../lib/db';
 import { formatDateTime } from '../../lib/format';
 import { requireAdmin } from '../../lib/session';
 import { actionKind, actionLabel as labelOf, KIND_META } from '../../lib/audit-labels';
+import { getAdminPulse } from '../../lib/admin-pulse';
+import { PulseSurface } from '../../components/admin/pulse-surface';
 
 export const dynamic = 'force-dynamic';
 
@@ -86,6 +88,8 @@ export default async function AdminOverview() {
     ),
   ]);
 
+  const pulse = await getAdminPulse();
+
   const c = counts ?? {};
   const pending = Number(ungraded?.n ?? 0);
 
@@ -98,6 +102,8 @@ export default async function AdminOverview() {
         </h1>
         <p className="mt-2 text-[12.5px] leading-7 text-ivory/60">كل الأرقام من قاعدة البيانات مباشرة، من غير أي بيانات تجريبية.</p>
       </header>
+
+      <PulseSurface pulse={pulse} />
 
       <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {!limited ? (
