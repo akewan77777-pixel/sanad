@@ -106,11 +106,12 @@ export async function deleteStudent(id: string): Promise<number> {
   }
 }
 
-export async function publishAnnouncement(title: string, body: string): Promise<string> {
+export async function publishAnnouncement(title: string, body: string, published: boolean): Promise<string> {
+  // published=false is the rehearsal: the row exists but no student's feed shows it
   const row = await one<{ id: string }>(
     `insert into commerce.announcements (title, body, publish_at, is_published)
-     values ($1, $2, now(), true) returning id`,
-    [title.trim(), body.trim()],
+     values ($1, $2, now(), $3) returning id`,
+    [title.trim(), body.trim(), published],
   );
   if (!row) throw new Error('insert failed');
   return row.id;

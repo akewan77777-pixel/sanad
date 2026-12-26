@@ -1,7 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { createSubject, setStudentActive, deleteStudent } from '@/lib/manage/data';
+import { createSubject, setStudentActive, deleteStudent, publishAnnouncement } from '@/lib/manage/data';
 import { requirePerm, permsOf, setPerms, who, type Perms } from '@/lib/manage/perms';
 
 export type Act = { ok: boolean; message: string };
@@ -77,4 +77,24 @@ export async function savePerms(_prev: Act | null, form: FormData): Promise<Act>
 
 export async function loadPerms(id: string): Promise<Perms> {
   return permsOf(id, false);
+}
+
+/** Announcement: the one control that cannot be taken back once it is out, so the
+ *  rehearsal path exists and is the default in the UI's copy. */
+export async function publishAnnouncementAction(_prev: Act | null, form: FormData): Promise<Act> {
+  const me = await who();
+  if (!me || !me.owner) return { ok: false, message: 'الإعلان بينشره الأدمن الأعلى بس.' };
+  const title = String(form.get('title') ?? '').trim();
+  const body = String(form.get('body') ?? '').trim();
+  const mode = String(form.get('mode') ?? 'test');
+  if (title.length < 3 || body.length < 3) return { ok: false, message: 'اكتب عنوان ورسالة.' };
+  try {
+    await publishAnnouncement(title, body, mode === 'all');
+    revalidatePath('/manage/announce');
+    return mode === 'all'
+      ? { ok: true, message: 'الإعلان اتنشر وظهر لكل الطلاب.' }
+      : { ok: true, message: 'اتعملت مسودة للتجربة، ومش ظاهرة لأي طالب.' };
+  } catch {
+    return { ok: false, message: 'مقدرناش ننشر الإعلان. جرّب تاني.' };
+  }
 }
