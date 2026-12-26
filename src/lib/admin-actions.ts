@@ -1,5 +1,6 @@
-import { BRAND, brandHost } from './brand';
 'use server';
+
+import { BRAND, brandHost } from './brand';
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';

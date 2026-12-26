@@ -27,6 +27,10 @@ type Brand = {
   logoUrl: string | null;
   themeColor: string;
   background: string;
+  /** The brand's accent, as the bare HSL triplet the stylesheet's tokens use.
+   *  Set on <html> so a route that forgets its palette wrapper is still right. */
+  accentHsl: string;
+  accentForegroundHsl: string;
 };
 
 const BRANDS: Record<BrandId, Brand> = {
@@ -41,6 +45,8 @@ const BRANDS: Record<BrandId, Brand> = {
     logoUrl: null,
     themeColor: '#08080D',
     background: '#08080D',
+    accentHsl: '223 58% 48%',
+    accentForegroundHsl: '220 40% 96%',
   },
   kewex: {
     id: 'kewex',
@@ -53,6 +59,8 @@ const BRANDS: Record<BrandId, Brand> = {
     logoUrl: 'https://kewex.vercel.app/icons/icon-192-v7.png',
     themeColor: '#08080D',
     background: '#08080D',
+    accentHsl: '222 88% 57%',
+    accentForegroundHsl: '0 0% 100%',
   },
 };
 

@@ -55,7 +55,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     ? ";try{if(localStorage.getItem('kewex:xmas')==='1'){document.documentElement.setAttribute('data-xmas','1');}}catch(e){}"
     : ";try{localStorage.removeItem('kewex:xmas');document.documentElement.removeAttribute('data-xmas');}catch(e){}";
   return (
-    <html lang="ar" dir="rtl" className="dark" suppressHydrationWarning>
+    <html
+      lang="ar"
+      dir="rtl"
+      className="dark"
+      suppressHydrationWarning
+      style={{ '--accent': BRAND.accentHsl, '--accent-foreground': BRAND.accentForegroundHsl } as React.CSSProperties}
+    >
       <head>
         <script src="/particle-word.js" defer data-kx-particle="1" />
         {/* مراقبة أخطاء المتصفح: سكربت سطر واحد، مفيش مكتبة */}
