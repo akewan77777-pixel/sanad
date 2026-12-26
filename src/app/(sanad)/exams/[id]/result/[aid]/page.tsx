@@ -13,6 +13,7 @@ import { ShareSheet } from '../../../../../../components/share-sheet';
 import { ShareResult } from '../../../../../../components/share-result';
 import { ReportQuestion } from '../../../../../../components/report-question';
 import { EIGHT, SHARE_CARD } from '../../../../../../lib/features';
+import { Back } from '../../../../../../components/sanad/ui';
 
 export const dynamic = 'force-dynamic';
 
@@ -107,12 +108,11 @@ export default async function ResultPage({
     : [];
 
   return (
-    <div className="mx-auto max-w-[900px]">
-      <Link href={`/exams/${examId}`} className="inline-flex items-center gap-1.5 text-[12px] text-muted transition-colors hover:text-ivory dark:hover:text-ivory">
-        <ArrowLeft className="h-3.5 w-3.5 rotate-180" strokeWidth={1.8} /> {attempt.title}
-      </Link>
+    <div data-palette="blue" className="sanad-page min-h-dvh" style={{ background: 'var(--ground)' }}>
+      <main className="relative mx-auto min-h-dvh w-full max-w-[430px] overflow-x-hidden" style={{ padding: 'var(--row-gap) var(--page-margin) var(--sp-6)' }}>
+      <Back href={`/exams/${examId}`} title={attempt.title} sub={attempt.subject_name} />
 
-      <section className="glass bevel relative mt-6 grid gap-6 overflow-hidden rounded-[30px] px-6 py-7 sm:grid-cols-[1fr_auto] sm:items-center sm:px-8 sm:py-8">
+      <section className="relative mt-[var(--sp-4)] grid overflow-hidden rounded-[var(--r-tile)] px-4 py-4" style={{ background: 'var(--card-fill)', gridTemplateColumns: '1fr auto', alignItems: 'center', gap: 'var(--sp-4)' }}>
         <div>
           <p className="eyebrow">{attempt.subject_name}</p>
           <h1 className="mt-3 font-display text-[clamp(1.5rem,3.4vw,2.1rem)] font-semibold leading-tight text-ivory">{attempt.title}</h1>
@@ -141,8 +141,8 @@ export default async function ResultPage({
             ) : null}
           </div>
         </div>
-        <div className="panel-lime relative overflow-hidden rounded-[24px] px-7 py-6 text-center">
-          <p className="num font-editorial text-[42px] leading-none text-ivory drop-shadow-[0_6px_18px_rgba(8,8,13,0.35)]">{pct}%</p>
+        <div className="relative overflow-hidden rounded-[var(--r-tile)] px-4 py-4 text-center" style={{ background: 'hsl(var(--accent))', minWidth: 104 }}>
+          <p className="sanad-fig" style={{ color: '#FFFFFF', fontSize: 34, lineHeight: 1, fontWeight: 700 }}>{pct}%</p>
           <p className="num mt-2 text-[11.5px] text-ivory/85">{score} من {max} درجة</p>
           <p className="num mt-1 text-[10.5px] text-ivory/70">النجاح {attempt.pass_percent}%</p>
         </div>
@@ -236,6 +236,7 @@ export default async function ResultPage({
           )}
         </nav>
       ) : null}
+      </main>
     </div>
   );
 }
