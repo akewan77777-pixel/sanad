@@ -1,5 +1,6 @@
 import { AdminShell } from '@/components/sanad-admin/shell';
 import { AddItem } from '@/components/sanad-admin/add-item';
+import { AddFile } from '@/components/sanad-admin/add-file';
 import { getSubject, listLessons, listExams, listMaterials } from '@/lib/manage/data';
 import { ar } from '@/lib/manage/ar';
 
@@ -23,7 +24,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     <AdminShell active="المواد">
       <h1 className="sx-title">{subject.name}</h1>
       <p className="sx-sub">
-        {ar(lessons.length)} محاضرة · {ar(files.length)} ملف · {ar(exams.length)} اختبار
+        محاضرات <span className="sx-num">{ar(lessons.length)}</span> · ملفات{' '}
+        <span className="sx-num">{ar(files.length)}</span> · اختبارات <span className="sx-num">{ar(exams.length)}</span>
       </p>
 
       <div className="sx-section">
@@ -34,8 +36,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           ) : (
             lessons.map((l) => (
               <div key={l.id} className="sx-row">
-                <span className="sx-dot" aria-hidden />
                 <div className="grow"><p className="sx-name">{l.title}</p></div>
+                <span className="sx-chip">منشورة</span>
               </div>
             ))
           )}
@@ -51,11 +53,18 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           ) : (
             files.map((f) => (
               <div key={f.id} className="sx-row">
-                <div className="grow"><p className="sx-name">{f.title}</p></div>
+                <div className="grow">
+                  <p className="sx-name">{f.title}</p>
+                  <p className="sx-meta">
+                    {f.file_name} · {f.byte_size < 1024 * 1024 ? `${ar(String(Math.max(1, Math.round(f.byte_size / 1024))))} كيلو` : `${ar(String(Math.round((f.byte_size / 1024 / 1024) * 10) / 10))} ميجا`}
+                  </p>
+                </div>
+                <a className="sx-chev" href={`/api/materials/${f.id}/file`} target="_blank" rel="noreferrer">افتح</a>
               </div>
             ))
           )}
         </div>
+        <AddFile subjectId={id} />
       </div>
 
       <div className="sx-section">
@@ -66,8 +75,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           ) : (
             exams.map((e) => (
               <div key={e.id} className="sx-row">
-                <span className="sx-dot" aria-hidden />
                 <div className="grow"><p className="sx-name">{e.title}</p></div>
+                <span className="sx-chip" data-on={e.published ? '1' : '0'}>{e.published ? 'منشور' : 'مسودة'}</span>
               </div>
             ))
           )}

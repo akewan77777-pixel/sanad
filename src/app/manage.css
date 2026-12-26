@@ -154,3 +154,21 @@ nextjs-portal { display: none !important; }
 
 /* figures: the display face, and always Arabic-Indic digits */
 .sx-num { font-family: var(--sx-font-display); font-variant-numeric: tabular-nums; }
+
+/* a word instead of a bare dot: the row says what it is */
+.sx-chip {
+  flex: none; font-size: 11px; line-height: 1; padding: 6px 9px; border-radius: 999px;
+  color: var(--sx-jade); border: 1px solid rgba(127, 201, 174, 0.28); background: rgba(127, 201, 174, 0.07);
+}
+.sx-chip[data-on="0"] { color: var(--sx-faint); border-color: var(--sx-line); background: transparent; }
+
+/* file picker: same panel language, no browser default chrome */
+.sx-drop {
+  display: flex; flex-direction: column; gap: 4px; align-items: center; justify-content: center;
+  margin-top: 8px; padding: 18px 14px; border-radius: 12px; cursor: pointer;
+  border: 1px dashed var(--sx-line); background: rgba(255, 255, 255, 0.015);
+  transition: border-color 160ms ease, background 160ms ease;
+}
+.sx-drop:active { border-color: var(--sx-blue-line); background: var(--sx-blue-soft); }
+.sx-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.sx-drop-name { font-size: 14px; color: var(--sx-ivory); }

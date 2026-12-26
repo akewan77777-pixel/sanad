@@ -1,7 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { createSubject, setStudentActive, deleteStudent, publishAnnouncement, addItemToSubject } from '@/lib/manage/data';
+import { createSubject, setStudentActive, deleteStudent, publishAnnouncement, addItemToSubject, addFileToSubject } from '@/lib/manage/data';
 import { requirePerm, permsOf, setPerms, who, type Perms } from '@/lib/manage/perms';
 
 export type Act = { ok: boolean; message: string };
@@ -116,5 +116,41 @@ export async function addItem(_prev: Act | null, form: FormData): Promise<Act> {
     return { ok: true, message: `اتضاف ${word} «${title}».` };
   } catch {
     return { ok: false, message: 'مقدرناش نضيفه. جرّب تاني.' };
+  }
+}
+
+const MAX_BYTES = 8 * 1024 * 1024;
+const ALLOWED = [
+  'application/pdf',
+  'application/msword',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'application/vnd.ms-powerpoint',
+  'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  'image/png',
+  'image/jpeg',
+];
+
+/** A file: checked here, bytes read here, row written last. */
+export async function addFile(_prev: Act | null, form: FormData): Promise<Act> {
+  let me;
+  try {
+    me = await requirePerm('materials');
+  } catch (e) {
+    const code = (e as Error).message;
+    return { ok: false, message: code === 'forbidden' ? 'مش مسموح لك بالإجراء ده.' : 'لازم تدخل بحساب أدمن.' };
+  }
+  const subjectId = String(form.get('subject_id') ?? '');
+  const file = form.get('file');
+  if (!subjectId || !(file instanceof File) || file.size === 0) return { ok: false, message: 'اختار ملف الأول.' };
+  if (file.size > MAX_BYTES) return { ok: false, message: 'الملف أكبر من ٨ ميجا.' };
+  if (!ALLOWED.includes(file.type)) return { ok: false, message: 'النوع ده مش مدعوم. PDF أو Word أو PowerPoint أو صورة.' };
+  try {
+    const bytes = Buffer.from(await file.arrayBuffer());
+    if (bytes.length === 0) return { ok: false, message: 'الملف فاضي.' };
+    await addFileToSubject(subjectId, { name: file.name, type: file.type, size: bytes.length, bytes }, me.id);
+    revalidatePath(`/manage/subjects/${subjectId}`);
+    return { ok: true, message: `اتضاف «${file.name}».` };
+  } catch {
+    return { ok: false, message: 'مقدرناش نرفع الملف. جرّب تاني.' };
   }
 }

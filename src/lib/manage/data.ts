@@ -139,12 +139,13 @@ export async function listLessons(subjectId: string) {
     `select id, title from commerce.lessons where subject_id = $1 order by created_at desc`, [subjectId]).catch(() => []);
 }
 export async function listMaterials(subjectId: string) {
-  return q<{ id: string; title: string }>(
-    `select id, title from commerce.materials where subject_id = $1 order by created_at desc`, [subjectId]).catch(() => []);
+  return q<{ id: string; title: string; file_name: string; byte_size: number }>(
+    `select id, title, file_name, byte_size from commerce.materials where subject_id = $1 order by created_at desc`,
+    [subjectId]).catch(() => []);
 }
 export async function listExams(subjectId: string) {
-  return q<{ id: string; title: string }>(
-    `select id, title from commerce.exams where subject_id = $1 order by created_at desc`, [subjectId]).catch(() => []);
+  return q<{ id: string; title: string; published: boolean }>(
+    `select id, title, is_published as published from commerce.exams where subject_id = $1 order by created_at desc`, [subjectId]).catch(() => []);
 }
 
 /** A lecture, a file or an exam inside a subject. One insert per kind, no magic. */
@@ -163,6 +164,24 @@ export async function addItemToSubject(kind: 'lesson' | 'exam', subjectId: strin
            values ($1, $2, 'mcq', 50, false, true) returning id`,
           [subjectId, title.trim()],
         );
+  if (!row) throw new Error('insert failed');
+  return row.id;
+}
+
+/** A file lands in the row only after its bytes are in hand: one insert, so a
+ *  file row can never exist with no file behind it. The student's own reader
+ *  (/api/materials/[id]/file) serves file_data, which is why the bytes live there. */
+export async function addFileToSubject(
+  subjectId: string,
+  f: { name: string; type: string; size: number; bytes: Buffer },
+  createdBy: string,
+): Promise<string> {
+  const row = await one<{ id: string }>(
+    `insert into commerce.materials
+       (subject_id, title, file_name, mime_type, byte_size, file_data, download_allowed, is_published, created_by)
+     values ($1, $2, $3, $4, $5, $6, true, true, $7) returning id`,
+    [subjectId, f.name.replace(/\.[^.]+$/, ''), f.name, f.type, f.size, f.bytes, createdBy],
+  );
   if (!row) throw new Error('insert failed');
   return row.id;
 }
