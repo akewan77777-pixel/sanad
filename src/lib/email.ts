@@ -1,3 +1,4 @@
+import { BRAND } from './brand';
 /**
  * Transactional email through Brevo (free plan: 9,000 emails/month, 300/day).
  * The API key lives in the environment only; nothing here is client-side.
@@ -6,7 +7,7 @@
 const BREVO_ENDPOINT = 'https://api.brevo.com/v3/smtp/email';
 
 /** Verified sender on the Brevo account. Replace with a domain address once one exists. */
-export const EMAIL_FROM = { name: 'سند', email: 'akewan7777777@gmail.com' } as const;
+export const EMAIL_FROM = { name: BRAND.name, email: 'akewan7777777@gmail.com' } as const;
 
 export type SendEmailInput = {
   to: string;

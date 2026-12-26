@@ -1,3 +1,4 @@
+import { BRAND } from './brand';
 import { exec, one } from './db';
 import { pushToUsers } from './push';
 import { notifyOwner } from './telegram';
@@ -59,6 +60,6 @@ export async function publishNotice(opts: {
 }) {
   await notifyStudents(opts.title, opts.body, undefined, opts.url);
   const count = await studentCount();
-  const text = ['<b>سند</b>', ...opts.ownerLines, `اتبعته لـ ${count} طالب · ${new Date().toLocaleString('ar-EG', { timeZone: 'Africa/Cairo' })}`].join('\n');
+  const text = [`<b>${BRAND.name}</b>`, ...opts.ownerLines, `اتبعته لـ ${count} طالب · ${new Date().toLocaleString('ar-EG', { timeZone: 'Africa/Cairo' })}`].join('\n');
   await notifyOwnerEvent('publish', text);
 }

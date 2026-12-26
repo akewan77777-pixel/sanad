@@ -1,5 +1,7 @@
 'use client';
 
+import { BRAND, brandHost } from '@/lib/brand';
+
 import { useState } from 'react';
 import { Copy } from '../icons/Copy';
 import { Check } from '../icons/Check';
@@ -15,7 +17,7 @@ export function CopyBatch({ rows }: { rows: Row[] }) {
   // One message with every account in it: the owner forwards it in one tap to a
   // group, for students who have not opened the bot yet.
   const waText = created.length
-    ? ['حسابات سند الجديدة:', ...created.map((r) => `• ${r.name} — ${r.phone} — كلمة السر: ${r.password}`), '', 'ادخل من kewex.vercel.app والتطبيق هيطلب منك تغيّر كلمة السر.'].join('\n')
+    ? [`حسابات ${BRAND.name} الجديدة:`, ...created.map((r) => `• ${r.name} — ${r.phone} — كلمة السر: ${r.password}`), '', 'ادخل من ${brandHost} والتطبيق هيطلب منك تغيّر كلمة السر.'].join('\n')
     : '';
   const waHref = created.length ? `https://wa.me/?text=${encodeURIComponent(waText)}` : '';
 

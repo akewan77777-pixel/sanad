@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand';
 import Link from 'next/link';
 
 /** 404: Arabic, on-brand, and always with a way back. */
@@ -29,7 +30,7 @@ export default function NotFound() {
           </Link>
         </div>
       </div>
-      <p className="mt-6 text-[11px] text-ivory/30">سند · منصة أكاديمية</p>
+      <p className="mt-6 text-[11px] text-ivory/30">{BRAND.fullName}</p>
     </main>
   );
 }

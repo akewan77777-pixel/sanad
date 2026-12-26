@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand';
 import { NextResponse } from 'next/server';
 import { exec, one } from '../../../../../lib/db';
 import { createSession } from '../../../../../lib/session';
@@ -66,7 +67,7 @@ export async function POST(req: Request) {
   // only thing that tells the owner someone arrived.
   if (result.created) {
     const who = await one<{ full_name: string | null }>(`select full_name from commerce.users where id = $1`, [result.userId]);
-    await notifyOwnerEvent('signup', ['<b>سند</b>', 'طالب جديد سجّل بنفسه', `الاسم: ${who?.full_name ?? 'بدون اسم'}`, `الإيميل: ${email}`].join('\n'));
+    await notifyOwnerEvent('signup', [`<b>${BRAND.name}</b>`, 'طالب جديد سجّل بنفسه', `الاسم: ${who?.full_name ?? 'بدون اسم'}`, `الإيميل: ${email}`].join('\n'));
   }
 
   return NextResponse.json({

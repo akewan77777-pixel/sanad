@@ -1,3 +1,4 @@
+import { BRAND, brandHost } from '@/lib/brand';
 import { one } from '../../../lib/db';
 
 export const dynamic = 'force-dynamic';
@@ -62,7 +63,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ attempt
             <p className="cf-date num">{date}</p>
           </article>
           <p className="mt-5 text-center text-[12px] leading-6 text-ivory/50">
-            شهادة صحيحة وموثقة · kewex.vercel.app
+            شهادة صحيحة وموثقة · {brandHost}
           </p>
         </div>
       ) : (
@@ -71,7 +72,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ attempt
           <p className="mt-2 text-[12.5px] leading-7 text-ivory/55">
             لو وصلك لينك ومش شغال، اطلب من صاحبه يبعته تاني من التطبيق.
           </p>
-          <a href="/" className="mt-4 inline-block text-[12px] text-ivory/45">kewex.vercel.app</a>
+          <a href="/" className="mt-4 inline-block text-[12px] text-ivory/45">{brandHost}</a>
         </div>
       )}
     </main>

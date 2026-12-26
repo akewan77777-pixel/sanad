@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand';
 import { NextRequest, NextResponse } from 'next/server';
 import { getSessionUser } from '../../../../lib/session';
 import { restoreBackup } from '../../../../lib/backup';
@@ -35,7 +36,7 @@ export async function POST(req: NextRequest) {
   try {
     parsed = JSON.parse(await file.text());
   } catch {
-    return NextResponse.json({ error: 'not_json', message: 'الملف مش JSON صالح — غالبًا مش نسخة سند.' }, { status: 400 });
+    return NextResponse.json({ error: 'not_json', message: `الملف مش JSON صالح — غالبًا مش نسخة ${BRAND.name}.` }, { status: 400 });
   }
 
   const report = await restoreBackup(parsed, { dryRun: mode !== 'restore' });

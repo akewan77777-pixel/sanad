@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand';
 import Link from 'next/link';
 import { Bell, ChevronLeft, CircleHelp } from 'lucide-react';
 import { Mark } from '../../../components/seal';
@@ -118,7 +119,7 @@ export default async function HomePage() {
         style={{ padding: 'var(--row-gap) var(--page-margin) calc(var(--nav-h) + var(--sp-4))' }}>
 
         <div className="ref-rise flex items-center" style={{ height: 'var(--avatar)', gap: 'var(--sp-3)' }}>
-          <span className="grid shrink-0 place-items-center rounded-full" aria-label="سند"
+          <span className="grid shrink-0 place-items-center rounded-full" aria-label={BRAND.name}
             style={{ width: 'var(--avatar)', height: 'var(--avatar)', background: '#232326', color: 'hsl(var(--accent))' }}>
             <Mark size={26} />
           </span>

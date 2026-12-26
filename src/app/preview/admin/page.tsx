@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ChevronLeft, ShieldCheck } from 'lucide-react';
@@ -52,7 +53,7 @@ export default async function AdminHome({ searchParams }: {
       <Screen inset={inset}>
         <div className="ref-rise flex items-center" style={{ height: 'var(--avatar)', gap: 'var(--sp-3)' }}>
           <span className="grid shrink-0 place-items-center rounded-full"
-            style={{ width: 'var(--avatar)', height: 'var(--avatar)', background: '#232326', color: 'hsl(var(--accent))' }} aria-label="سند">
+            style={{ width: 'var(--avatar)', height: 'var(--avatar)', background: '#232326', color: 'hsl(var(--accent))' }} aria-label={BRAND.name}>
             <Mark size={26} />
           </span>
           <div className="min-w-0 flex-1">

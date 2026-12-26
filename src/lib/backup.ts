@@ -1,3 +1,4 @@
+import { BRAND } from './brand';
 import { pool } from './db';
 
 /**
@@ -133,8 +134,8 @@ function fail(message: string): RestoreReport {
 /** Accepts the parsed file and either checks it or writes it. Never deletes. */
 export async function restoreBackup(raw: unknown, opts: { dryRun: boolean }): Promise<RestoreReport> {
   const file = raw as Partial<BackupFile> | null;
-  if (!file || typeof file !== 'object' || !file.meta || !file.data) return fail('الملف مش نسخة احتياطية من سند.');
-  if (file.meta.app !== 'KEWEX') return fail('الملف مش نسخة احتياطية من سند.');
+  if (!file || typeof file !== 'object' || !file.meta || !file.data) return fail(`الملف مش نسخة احتياطية من ${BRAND.name}.`);
+  if (file.meta.app !== 'KEWEX') return fail(`الملف مش نسخة احتياطية من ${BRAND.name}.`);
   if (Number(file.meta.version) !== BACKUP_VERSION) {
     return fail(`نسخة الملف إصدار ${file.meta.version} والمطلوب ${BACKUP_VERSION}.`);
   }

@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
@@ -41,7 +42,7 @@ const GROUPS: { title: string; items: Item[] }[] = [
     title: 'المساعدة',
     items: [
       { icon: <MessageCircle size={17} strokeWidth={2} />, label: 'كلّم الإدارة', href: '/preview/settings' },
-      { icon: <Info size={17} strokeWidth={2} />, label: 'عن سند', value: 'نسخة ١', href: '/preview/settings' },
+      { icon: <Info size={17} strokeWidth={2} />, label: `عن ${BRAND.name}`, value: 'نسخة ١', href: '/preview/settings' },
     ],
   },
 ];

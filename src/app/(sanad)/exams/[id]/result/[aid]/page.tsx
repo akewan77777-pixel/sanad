@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from '../../../../../../components/icons/ArrowLeft';
@@ -163,7 +164,7 @@ export default async function ResultPage({
                 <div className="flex items-start justify-between gap-4">
                   <span className="flex items-center gap-2">
                     <p className="num rounded-full border border-tint/15 bg-tint/[0.06] px-2.5 py-1 text-[10.5px] text-graphite">سؤال {offset + i + 1} · {points} درجة</p>
-                    {EIGHT ? <ShareSheet compact label="شارك السؤال" title={r.prompt} subtitle={`${attempt.subject_name} · سند`} url={`https://kewex.vercel.app/exams/${examId}`} /> : null}
+                    {EIGHT ? <ShareSheet compact label="شارك السؤال" title={r.prompt} subtitle={`${attempt.subject_name} · ${BRAND.name}`} url={`${BRAND.siteUrl}/exams/${examId}`} /> : null}
                     <ReportQuestion questionId={r.id} />
                   </span>
                   {(r.kind === 'essay' || r.kind === 'qa') ? (

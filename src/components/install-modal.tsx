@@ -1,6 +1,6 @@
 'use client';
 
-import { BRAND } from '@/lib/brand';
+import { BRAND, brandHost } from '@/lib/brand';
 
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
@@ -190,7 +190,7 @@ export function InstallModal() {
 
         {!evt && platform === 'inapp' ? (
           <p className="mx-auto mt-4 max-w-[36ch] text-right text-[12px] leading-6 text-[#d6d1ea]">
-            انت فاتح الصفحة من جوه تطبيق تاني. افتح kewex.vercel.app في كروم أو سفاري الأول، وبعدين ثبّته من قائمة المتصفح.
+            انت فاتح الصفحة من جوه تطبيق تاني. افتح {brandHost} في كروم أو سفاري الأول، وبعدين ثبّته من قائمة المتصفح.
           </p>
         ) : null}
 

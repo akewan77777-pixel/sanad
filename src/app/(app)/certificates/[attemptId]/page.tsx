@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import QRCode from 'qrcode';
@@ -49,7 +50,7 @@ export default async function CertificatePage({ params }: { params: Promise<{ at
     : '';
 
   const grade = pct >= 85 ? 'ممتاز' : pct >= 75 ? 'جيد جدًا' : pct >= 65 ? 'جيد' : pct >= 50 ? 'مقبول' : 'ضعيف';
-  const verifyUrl = `https://kewex.vercel.app/verify/${attemptId}`;
+  const verifyUrl = `${BRAND.siteUrl}/verify/${attemptId}`;
   const qrSvg = await QRCode.toString(verifyUrl, {
     type: 'svg',
     margin: 0,

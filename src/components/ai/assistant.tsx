@@ -1,5 +1,7 @@
 'use client';
 
+import { BRAND } from '@/lib/brand';
+
 import { AnimatePresence, m } from '../motion-lite';
 import { Mark } from '../brand';
 import { ArrowUp } from '../icons/ArrowUp';
@@ -74,7 +76,7 @@ export function AiTrigger({ children, className }: { children: ReactNode; classN
   const { open, enabled } = useAi();
   if (!enabled) return <span className={className}>{children}</span>;
   return (
-    <button type="button" onClick={open} data-sound="assistant" className={cn('relative', className)} aria-label="افتح مساعد سند AI">
+    <button type="button" onClick={open} data-sound="assistant" className={cn('relative', className)} aria-label={`افتح مساعد ${BRAND.name} AI`}>
       <m.span layoutId="ledgr-ai-core" className="inline-flex" transition={{ type: 'spring', stiffness: 260, damping: 28 }}>
         {children}
       </m.span>
@@ -227,7 +229,7 @@ function AiPanel({
               setMinimized(false);
             }}
             className="fixed bottom-[calc(7.5rem+env(safe-area-inset-bottom))] left-4 z-40 lg:bottom-8 lg:left-8"
-            aria-label="افتح مساعد سند AI"
+            aria-label={`افتح مساعد ${BRAND.name} AI`}
           >
             <span className="glass-strong flex h-14 w-14 items-center justify-center rounded-full">
               <Mark size={30} breathe={false} />
@@ -261,7 +263,7 @@ function AiPanel({
                   <Mark size={30} breathe={false} />
                 </m.span>
                 <div className="min-w-0 flex-1">
-                  <p className="font-display text-[14.5px] font-black text-ivory">سند AI</p>
+                  <p className="font-display text-[14.5px] font-black text-ivory">{BRAND.name} AI</p>
                   <p className="mt-0.5 flex items-center gap-1.5 text-[10.5px] text-lime-ink/85">
                     <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-lime" /> متصل
                     {ctxLabel ? <span className="text-ivory/35">· {ctxLabel}</span> : null}
@@ -294,7 +296,7 @@ function AiPanel({
                     <div className="mx-auto flex h-16 w-16 items-center justify-center">
                       <Mark size={52} breathe={false} />
                     </div>
-                    <p className="mt-4 font-display text-[16px] font-black text-ivory">أهلاً بك. أنا سند AI</p>
+                    <p className="mt-4 font-display text-[16px] font-black text-ivory">أهلاً بك. أنا {BRAND.name} AI</p>
                     <p className="mx-auto mt-2 max-w-[34ch] text-[12px] leading-7 text-ivory/55">
                       <TextGenerateEffect text="كيف أساعدك؟ اسأل عن أي مادة، أو اطلب شرح فكرة خطوة بخطوة، أو أسئلة تدريب." />
                     </p>
@@ -380,7 +382,7 @@ function AiPanel({
                 </div>
                 {lastAi ? (
                   <p className="mt-2 flex items-center gap-1 px-1 text-[9.5px] text-ivory/25">
-                    <Sparkles className="h-2.5 w-2.5" /> سند AI ممكن يغلط، راجع المادة الأصلية.
+                    <Sparkles className="h-2.5 w-2.5" /> {BRAND.name} AI ممكن يغلط، راجع المادة الأصلية.
                   </p>
                 ) : null}
               </div>

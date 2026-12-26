@@ -1,5 +1,7 @@
 'use client';
 
+import { BRAND } from '@/lib/brand';
+
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { m } from './motion-lite';
@@ -826,7 +828,7 @@ export function LoginScreen() {
           </m.div>
         </div>
 
-        <p className="lg-faint pb-2 text-center text-[10.5px] tracking-[0.18em]">منصة سند</p>
+        <p className="lg-faint pb-2 text-center text-[10.5px] tracking-[0.18em]">منصة {BRAND.name}</p>
       </div>
     </main>
   );

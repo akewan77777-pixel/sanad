@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand';
 import { Bell, CircleHelp } from 'lucide-react';
 import { Mark } from '@/components/seal';
 
@@ -9,7 +10,7 @@ export function SanadHeader({ line, loading, error }: { line: string; loading?: 
       <span
         className="grid shrink-0 place-items-center rounded-full"
         style={{ width: 'var(--avatar)', height: 'var(--avatar)', background: '#232326', color: 'hsl(var(--accent))' }}
-        aria-label="سند"
+        aria-label={BRAND.name}
       >
         <Mark size={26} />
       </span>

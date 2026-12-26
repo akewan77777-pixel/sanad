@@ -1,3 +1,4 @@
+import { BRAND, brandHost } from './brand';
 import { exec, one, q } from './db';
 import { sendMessage } from './telegram-register';
 
@@ -14,12 +15,12 @@ import { sendMessage } from './telegram-register';
 export function credentialText(name: string, phone: string, temp: string): string {
   return [
     `أهلاً ${name} 🤍`,
-    'حسابك على <b>سند</b> جاهز.',
+    `حسابك على <b>${BRAND.name}</b> جاهز.`,
     '',
     `<b>الرقم:</b> ${phone}`,
     `<b>كلمة السر المؤقتة:</b> <code>${temp}</code>`,
     '',
-    'ادخل من kewex.vercel.app بالرقم ده، والتطبيق هيطلب منك تغيّر كلمة السر على طول.',
+    `ادخل من ${brandHost} بالرقم ده، والتطبيق هيطلب منك تغيّر كلمة السر على طول.`,
   ].join('\n');
 }
 
@@ -67,10 +68,10 @@ export async function bindAndDeliver(phone: string, chatId: string): Promise<{ b
 
 /** The one-tap message the owner forwards on WhatsApp for a student who has not opened the bot. */
 export function whatsappText(name: string, phone: string, temp: string | null): string {
-  const lines = [`أهلاً ${name || 'طالب'} 🤍`, 'حسابك على سند جاهز.'];
+  const lines = [`أهلاً ${name || 'طالب'} 🤍`, `حسابك على ${BRAND.name} جاهز.`];
   lines.push(`الرقم: ${phone}`);
   if (temp) lines.push(`كلمة السر المؤقتة: ${temp}`);
-  lines.push('ادخل من kewex.vercel.app والتطبيق هيطلب منك تغيّر كلمة السر.');
+  lines.push(`ادخل من ${brandHost} والتطبيق هيطلب منك تغيّر كلمة السر.`);
   return lines.join('\n');
 }
 

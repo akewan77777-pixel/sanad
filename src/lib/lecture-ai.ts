@@ -1,3 +1,4 @@
+import { BRAND } from './brand';
 /**
  * Lecture pipeline: turn an uploaded lecture (PDF or photos) into a summary
  * and a set of review questions. Everything here runs server-side only.
@@ -145,7 +146,7 @@ export type GeneratedQuestion = {
   explanation?: string;
 };
 
-const SUMMARY_INSTRUCTIONS = `أنت مساعد أكاديمي في منصة سند.
+const SUMMARY_INSTRUCTIONS = `أنت مساعد أكاديمي في منصة ${BRAND.name}.
 لخّص النص التالي تلخيصًا دراسيًا منظمًا بالفصحى:
 - ابدأ بجملة تحدد موضوع المحاضرة.
 - اعرض النقاط الأساسية في نقاط قصيرة، بأرقام أو شرطات.
@@ -154,7 +155,7 @@ const SUMMARY_INSTRUCTIONS = `أنت مساعد أكاديمي في منصة س�
 - لا تضف معلومة غير موجودة في النص، ولا تخترع أرقامًا أو أسماء.
 أعد النتيجة كنص عادي منسق، بدون رموز ماركداون معقدة.`;
 
-const QUESTIONS_INSTRUCTIONS = `أنت مساعد أكاديمي في منصة سند.
+const QUESTIONS_INSTRUCTIONS = `أنت مساعد أكاديمي في منصة ${BRAND.name}.
 من النص التالي اكتب أسئلة مراجعة بالفصحى:
 - من 4 إلى 6 أسئلة اختيار من متعدد، لكل سؤال 4 خيارات وخيار صحيح واحد فقط.
 - من 1 إلى 2 سؤال صح أو خطأ.

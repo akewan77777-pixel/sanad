@@ -1,5 +1,7 @@
 'use client';
 
+import { BRAND, brandHost } from '@/lib/brand';
+
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Share } from './icons/Share';
 
@@ -80,7 +82,7 @@ export function ShareResult({ pct, score, max, subject, title, passed, who }: Pr
     // brand
     ctx.fillStyle = '#1a1712';
     ctx.font = '700 46px "Ko Khalaya", system-ui, sans-serif';
-    ctx.fillText('سند', W - 72, 110);
+    ctx.fillText(BRAND.name, W - 72, 110);
     ctx.font = '400 24px "Ko Khalaya", system-ui, sans-serif';
     ctx.fillStyle = 'rgba(26,23,18,0.55)';
     ctx.fillText('منصة أكاديمية', W - 72, 148);
@@ -169,7 +171,7 @@ export function ShareResult({ pct, score, max, subject, title, passed, who }: Pr
     ctx.textAlign = 'right';
     ctx.fillStyle = 'rgba(26,23,18,0.7)';
     ctx.font = '700 34px "Ko Khalaya", system-ui, sans-serif';
-    ctx.fillText('kewex.vercel.app', W - 72, H - 96);
+    ctx.fillText(brandHost, W - 72, H - 96);
     ctx.fillStyle = 'rgba(26,23,18,0.45)';
     ctx.font = '400 26px "Ko Khalaya", system-ui, sans-serif';
     ctx.fillText('سجّل بالإيميل، في أقل من دقيقة', W - 72, H - 52);
@@ -190,7 +192,7 @@ export function ShareResult({ pct, score, max, subject, title, passed, who }: Pr
       const file = new File([blob], 'kewex-result.png', { type: 'image/png' });
       const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean };
       if (nav.canShare && nav.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], text: passed ? 'عدّيتها على سند' : 'محاولة على سند' });
+        await navigator.share({ files: [file], text: passed ? `عدّيتها على ${BRAND.name}` : `محاولة على ${BRAND.name}` });
         return;
       }
       setNote('المتصفح ده مش بيدعم المشاركة المباشرة — الصورة اتنزّلت، ابعتها من معرض الصور.');

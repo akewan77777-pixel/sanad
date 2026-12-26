@@ -1,4 +1,4 @@
-import { BRAND } from './brand';
+import { BRAND, brandHost } from './brand';
 /**
  * Arabic email templates. Plain, readable HTML that survives Gmail and Outlook,
  * right-to-left, no external images (they get blocked anyway).
@@ -13,7 +13,7 @@ const shell = (title: string, body: string) => `<!doctype html>
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:18px;overflow:hidden">
           <tr>
             <td bgcolor="#191430" style="background-color:#191430;background-image:linear-gradient(135deg,#191430 0%,#2b2352 55%,#123a35 100%);padding:26px 24px 22px;text-align:center">
-              <img src="https://kewex.vercel.app/icons/icon-192-v7.png" width="52" height="52" alt="${BRAND.name}" style="display:inline-block;border:0;outline:none;text-decoration:none;border-radius:14px;vertical-align:middle">
+              ${BRAND.logoUrl ? `<img src="${BRAND.logoUrl}" width="52" height="52" alt="${BRAND.name}" style="display:inline-block;border:0;outline:none;text-decoration:none;border-radius:14px;vertical-align:middle">` : ''}
               <span style="display:inline-block;vertical-align:middle;padding-inline-start:12px;font-family:Georgia,'Times New Roman',serif;font-size:27px;line-height:52px;letter-spacing:5px;color:#ffffff;font-weight:700">${BRAND.name}</span>
               <div style="margin-top:12px;font-size:12px;letter-spacing:.4px;color:#c3bce0">منصة ${BRAND.name}</div>
             </td>
@@ -23,7 +23,7 @@ const shell = (title: string, body: string) => `<!doctype html>
             ${body}
             <p style="margin:26px 0 0;font-size:12px;color:#9b95ad;line-height:1.9">
               منصة ${BRAND.name}<br>
-              <a href="https://kewex.vercel.app" style="color:#6f66a8;text-decoration:none">kewex.vercel.app</a>
+              <a href="${BRAND.siteUrl}" style="color:#6f66a8;text-decoration:none">${brandHost}</a>
             </p>
           </td></tr>
         </table>

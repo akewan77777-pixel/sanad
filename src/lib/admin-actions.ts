@@ -1,3 +1,4 @@
+import { BRAND, brandHost } from './brand';
 'use server';
 
 import { revalidatePath } from 'next/cache';
@@ -352,7 +353,7 @@ export async function uploadMaterial(fd: FormData) {
     const subject = await one<{ name_ar: string }>(`select name_ar from commerce.subjects where id = $1`, [subjectId]).catch(() => null);
     void notifySubjectStudents(
       subjectId,
-      `<b>ملخص جديد</b>\n${title}\n${subject?.name_ar ?? ''}\nافتحه من المكتبة في سند.`,
+      `<b>ملخص جديد</b>\n${title}\n${subject?.name_ar ?? ''}\nافتحه من المكتبة في ${BRAND.name}.`,
     ).catch(() => 0);
     await publishNotice({
       title: `ملخص جديد: ${title}`,
@@ -865,7 +866,7 @@ export async function createStudent(fd: FormData) {
   );
   await queueCredentials(phone, name, temp).catch(() => null);
   await logAudit({ actorId: user.id, actorPhone: user.phone, action: 'admin.student_created', entity: 'user', meta: { phone } });
-  await notifyOwnerEvent('signup', ['<b>سند</b>', 'طالب جديد', `الاسم: ${name}`, `الرقم: ${phone}`].join('\n'));
+  await notifyOwnerEvent('signup', [`<b>${BRAND.name}</b>`, 'طالب جديد', `الاسم: ${name}`, `الرقم: ${phone}`].join('\n'));
   revalidatePath('/admin/students');
 }
 
@@ -933,7 +934,7 @@ export async function createStudentsBulk(fd: FormData) {
   );
   const createdCount = rows.filter((r) => r.status === 'created').length;
   if (createdCount > 0) {
-    await notifyOwnerEvent('signup', ['<b>سند</b>', 'طلبة جدد بالجملة', `اتضاف ${createdCount} حساب من ${lines.length} سطر`].join('\n'));
+    await notifyOwnerEvent('signup', [`<b>${BRAND.name}</b>`, 'طلبة جدد بالجملة', `اتضاف ${createdCount} حساب من ${lines.length} سطر`].join('\n'));
   }
   await logAudit({
     actorId: user.id,
@@ -1169,10 +1170,10 @@ export async function emailStudents(fd: FormData) {
 
   const { sendEmail } = await import('./email');
   const html = `<div dir="rtl" style="font-family:system-ui,sans-serif;line-height:2;font-size:15px">
-    <p style="font-weight:800;font-size:18px">سند</p>
+    <p style="font-weight:800;font-size:18px">${BRAND.name}</p>
     <p>${subject.replace(/[<>&]/g, '')}</p>
     <div style="white-space:pre-wrap">${body.replace(/[<>&]/g, '')}</div>
-    <p style="color:#888;font-size:12px">منصة سند — kewex.vercel.app</p>
+    <p style="color:#888;font-size:12px">منصة ${BRAND.name} — ${brandHost}</p>
   </div>`;
 
   let sent = 0;

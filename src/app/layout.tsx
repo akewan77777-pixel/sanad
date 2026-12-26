@@ -13,17 +13,17 @@ import { HydrationSignal } from '../components/hydration-signal';
 import { christmasSeason } from '../lib/season';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://kewex.vercel.app'),
+  metadataBase: new URL(BRAND.siteUrl),
   alternates: { canonical: '/' },
   title: { default: BRAND.fullName, template: `%s · ${BRAND.name}` },
   openGraph: {
     type: 'website',
-    siteName: 'سند',
+    siteName: BRAND.name,
     locale: 'ar_EG',
-    url: 'https://kewex.vercel.app/',
+    url: `${BRAND.siteUrl}/`,
     title: BRAND.fullName,
     description: 'منصة أكاديمية: محاضرات، ملخصات، واختبارات.',
-    images: [{ url: '/icons/icon-512-v7.png?v=7', width: 512, height: 512, alt: 'سند' }],
+    images: [{ url: '/icons/icon-512-v7.png?v=7', width: 512, height: 512, alt: BRAND.name }],
   },
   twitter: {
     card: 'summary',
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
   description: 'منصة أكاديمية: محاضرات، ملخصات، واختبارات.',
   manifest: '/manifest.webmanifest',
-  applicationName: 'سند',
+  applicationName: BRAND.name,
   appleWebApp: { capable: true, title: BRAND.name, statusBarStyle: 'black-translucent' },
   icons: { icon: [{ url: '/icons/favicon-v7.png?v=7', sizes: '32x32', type: 'image/png' }, { url: '/icons/icon-192-v7.png?v=7', sizes: '192x192', type: 'image/png' }, { url: '/icons/icon-512-v7.png?v=7', sizes: '512x512', type: 'image/png' }], apple: '/icons/apple-touch-icon-v7.png?v=7', shortcut: '/icons/favicon-v7.png?v=7' },
 };
@@ -75,16 +75,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'WebSite',
-              name: 'سند',
-              alternateName: 'منصة سند',
-              url: 'https://kewex.vercel.app/',
+              name: BRAND.name,
+              alternateName: BRAND.fullName,
+              url: `${BRAND.siteUrl}/`,
               inLanguage: 'ar',
               description: 'منصة أكاديمية: محاضرات، ملخصات، واختبارات.',
               publisher: {
                 '@type': 'EducationalOrganization',
-                name: 'سند',
-                url: 'https://kewex.vercel.app/',
-                logo: 'https://kewex.vercel.app/icons/icon-512-v7.png?v=7',
+                name: BRAND.name,
+                url: `${BRAND.siteUrl}/`,
+                logo: `${BRAND.siteUrl}/icons/icon-512-v7.png?v=7`,
               },
             }),
           }}

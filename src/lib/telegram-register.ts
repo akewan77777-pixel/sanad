@@ -1,3 +1,4 @@
+import { BRAND, brandHost } from './brand';
 import { normalizePhone, hashPassword, passwordProblem } from './auth';
 import { exec, one } from './db';
 import { getSetting, setSetting } from './settings';
@@ -53,7 +54,7 @@ export async function handleRegistrationMessage(chatId: string, from: string, te
     await bindAndDeliver(done.phone, chatId).catch(() => null);
     await sendMessage(
       chatId,
-      `حسابك اتعمل بالفعل على الرقم <b>${done.phone}</b>.\nادخل من kewex.vercel.app، ولو نسيت كلمة السر استخدم «نسيت كلمة السر؟».`,
+      `حسابك اتعمل بالفعل على الرقم <b>${done.phone}</b>.\nادخل من ${brandHost}، ولو نسيت كلمة السر استخدم «نسيت كلمة السر؟».`,
     );
     return;
   }
@@ -74,7 +75,7 @@ export async function handleRegistrationMessage(chatId: string, from: string, te
       if (linked.delivered > 0) return;
       await sendMessage(
         chatId,
-        `الرقم <b>${phone}</b> متسجل عندنا بالفعل.\nادخل من kewex.vercel.app بالرقم ده، ولو مش فاكر كلمة السر اضغط «نسيت كلمة السر؟» وهتوصلك طريقة تغييرها.`,
+        `الرقم <b>${phone}</b> متسجل عندنا بالفعل.\nادخل من ${brandHost} بالرقم ده، ولو مش فاكر كلمة السر اضغط «نسيت كلمة السر؟» وهتوصلك طريقة تغييرها.`,
       );
       return;
     }
@@ -93,7 +94,7 @@ export async function handleRegistrationMessage(chatId: string, from: string, te
     const clash = await one<{ id: string }>(`select id from commerce.users where phone = $1`, [pending.phone]);
     if (clash) {
       await setSetting(`tg.pending.${chatId}`, { phone: '', name: null, askedAt: '' });
-      await sendMessage(chatId, `الرقم <b>${pending.phone}</b> اتسجل قبل كده. ادخل من kewex.vercel.app.`);
+      await sendMessage(chatId, `الرقم <b>${pending.phone}</b> اتسجل قبل كده. ادخل من ${brandHost}.`);
       return;
     }
     const temp = temporaryPassword();
@@ -108,7 +109,7 @@ export async function handleRegistrationMessage(chatId: string, from: string, te
     await setSetting(`tg.pending.${chatId}`, { phone: '', name: null, askedAt: '' });
     await sendMessage(
       chatId,
-      `اتعمل حسابك ✅\n\n<b>الرقم:</b> ${pending.phone}\n<b>كلمة السر المؤقتة:</b> <code>${temp}</code>\n\nادخل من kewex.vercel.app بالرقم ده، والتطبيق هيطلب منك تغيّر كلمة السر على طول. بعد ما تغيّرها الرسالة دي مش هتنفع.`,
+      `اتعمل حسابك ✅\n\n<b>الرقم:</b> ${pending.phone}\n<b>كلمة السر المؤقتة:</b> <code>${temp}</code>\n\nادخل من ${brandHost} بالرقم ده، والتطبيق هيطلب منك تغيّر كلمة السر على طول. بعد ما تغيّرها الرسالة دي مش هتنفع.`,
     );
     // the owner hears who was created: no password travels to him
     const owner = await getSetting<{ id?: string }>('telegram.owner').catch(() => null);

@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand';
 import { NextResponse } from 'next/server';
 import { getSessionUser } from '../../../../lib/session';
 import { exec, one } from '../../../../lib/db';
@@ -52,7 +53,7 @@ export async function POST(req: Request) {
   await notifyOwnerEvent(
     'question_report',
     [
-      '<b>سند</b>',
+      `<b>${BRAND.name}</b>`,
       '⚠️ <b>طالب بلّغ عن سؤال</b>',
       `الطالب: ${user.full_name} · ${user.phone}`,
       `الاختبار: ${row.exam}`,

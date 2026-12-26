@@ -1,3 +1,4 @@
+import { BRAND, brandHost } from './brand';
 import { exec, one, q } from './db';
 import { logAudit } from './audit';
 import { notifyStudent } from './telegram-link';
@@ -128,7 +129,7 @@ export async function gradeAttempt(attemptId: string, user: { id: string; phone:
     await notifyOwnerEvent(
       'exam_finished',
       [
-        '<b>سند</b>',
+        `<b>${BRAND.name}</b>`,
         '✅ <b>امتحان اتسلّم</b>',
         `الطالب: ${info.student}`,
         `الاختبار: ${info.exam}`,
@@ -148,7 +149,7 @@ export async function gradeAttempt(attemptId: string, user: { id: string; phone:
         info.exam,
         `الدرجة: ${score} من ${maxScore} (${pct}%)`,
         needsManual ? 'المقالي لسه بيتصحح — الدرجة النهائية هتوصلك.' : '',
-        'التفاصيل في التطبيق: kewex.vercel.app/me',
+        `التفاصيل في التطبيق: ${brandHost}/me`,
       ]
         .filter(Boolean)
         .join('\n'),

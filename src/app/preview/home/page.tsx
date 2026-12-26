@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Bell, CircleHelp, RefreshCw, Search, SlidersHorizontal, WifiOff } from 'lucide-react';
@@ -91,7 +92,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
       <span
         className="grid shrink-0 place-items-center rounded-full"
         style={{ width: 'var(--avatar)', height: 'var(--avatar)', background: '#232326', color: 'hsl(var(--accent))' }}
-        aria-label="سند"
+        aria-label={BRAND.name}
       >
         <Mark size={26} />
       </span>

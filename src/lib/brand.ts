@@ -20,6 +20,11 @@ type Brand = {
   description: string;
   /** Cache prefixes, so two brands on one origin never share a cache. */
   cachePrefix: string;
+  /** The public origin this brand is served from: links in email and share cards. */
+  siteUrl: string;
+  /** The icon used in email. Null when the brand has no host of its own yet - the
+   *  template then sends no image rather than borrowing the other brand's asset. */
+  logoUrl: string | null;
   themeColor: string;
   background: string;
 };
@@ -32,6 +37,8 @@ const BRANDS: Record<BrandId, Brand> = {
     descriptor: 'منصة أكاديمية',
     description: 'منصة أكاديمية: محاضرات، ملخصات، واختبارات.',
     cachePrefix: 'sanad',
+    siteUrl: 'https://sanad-acad.vercel.app',
+    logoUrl: null,
     themeColor: '#08080D',
     background: '#08080D',
   },
@@ -42,6 +49,8 @@ const BRANDS: Record<BrandId, Brand> = {
     descriptor: 'منصة أكاديمية',
     description: 'منصة أكاديمية: محاضرات، ملخصات، واختبارات.',
     cachePrefix: 'kewex',
+    siteUrl: 'https://kewex.vercel.app',
+    logoUrl: 'https://kewex.vercel.app/icons/icon-192-v7.png',
     themeColor: '#08080D',
     background: '#08080D',
   },
@@ -52,6 +61,17 @@ function pick(): BrandId {
   return raw === 'kewex' ? 'kewex' : 'sanad';
 }
 
-export const BRAND: Brand = BRANDS[pick()];
+const chosen = BRANDS[pick()];
+
+/** BRAND_SITE_URL / BRAND_LOGO_URL override the defaults at deploy time, so a
+ *  deployment can send its own links without a code change. */
+export const BRAND: Brand = {
+  ...chosen,
+  siteUrl: process.env.BRAND_SITE_URL?.trim() || chosen.siteUrl,
+  logoUrl: process.env.BRAND_LOGO_URL?.trim() || chosen.logoUrl,
+};
+
+/** The host alone, for copy that names where to go. */
+export const brandHost = BRAND.siteUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
 export const brandName = BRAND.name;
 export const brandFullName = BRAND.fullName;

@@ -1,4 +1,6 @@
 'use client';
+
+import { BRAND } from '@/lib/brand';
 import { AiProvider, AiTrigger } from './ai/assistant';
 import { ServiceWorkerRegister } from './sw-register';
 import { SoundBridge } from './sound-bridge';
@@ -71,7 +73,7 @@ export function AppShell({ user, aiEnabled = true, christmas = false, children }
             <div className="px-1 pb-5 pt-1">
               <div className="flex items-center justify-between gap-2">
                 <Trigger className="inline-flex"><span key={pathname} className="mark-pop inline-flex"><Mark size={30} breathe={false} /></span></Trigger>
-                <span className="flex flex-1 items-center gap-2"><Mark size={22} breathe={false} /><span className="font-display text-[15px] font-black tracking-[-0.01em] text-ivory">سند</span></span>
+                <span className="flex flex-1 items-center gap-2"><Mark size={22} breathe={false} /><span className="font-display text-[15px] font-black tracking-[-0.01em] text-ivory">{BRAND.name}</span></span>
                 <span className="header-dot kx-icon flex h-9 w-9 items-center justify-center rounded-full">
                   <ChristmasToggle className="text-ivory/60" />
                 </span>
@@ -136,7 +138,7 @@ export function AppShell({ user, aiEnabled = true, christmas = false, children }
               </span>
               <span className="glass-strong kx-glass kx-glass-strong flex h-11 items-center gap-1.5 rounded-full px-4">
                 <Mark size={18} breathe={false} />
-                <span className="font-display text-[14px] font-black tracking-[-0.01em] text-ivory">سند</span>
+                <span className="font-display text-[14px] font-black tracking-[-0.01em] text-ivory">{BRAND.name}</span>
               </span>
               <Link
                 href="/me"

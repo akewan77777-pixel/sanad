@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand';
 import { notFound } from 'next/navigation';
 import { Star } from 'lucide-react';
 import { requireUser } from '../../../../lib/session';
@@ -89,7 +90,7 @@ export default async function MaterialPage({ params }: { params: Promise<{ mater
             <ShareSheet
               title={`ملخص: ${cleanMaterialTitle(material.title)}`}
               subtitle={`${material.subject_name}${material.unit_title ? ` · ${material.unit_title}` : ''}`}
-              url={`https://kewex.vercel.app/library/${material.id}`}
+              url={`${BRAND.siteUrl}/library/${material.id}`}
             />
           ) : null}
         </div>

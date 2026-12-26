@@ -1,8 +1,9 @@
+import { BRAND } from '@/lib/brand';
 /* ختم سند — the ring, and his S inside it. The path is his mark, traced once
    from the file he sent and kept as a path so it renders at any size. */
 export function Seal({ className = "", markClassName = "", size = 96 }: { className?: string; markClassName?: string; size?: number }) {
   return (
-    <svg viewBox="0 0 100 100" width={size} height={size} className={className} aria-label="سند" role="img">
+    <svg viewBox="0 0 100 100" width={size} height={size} className={className} aria-label={BRAND.name} role="img">
       <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" strokeWidth="3.2" />
       <circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" strokeWidth="1" />
       <rect x="48.7" y="8" width="2.6" height="6.5" fill="currentColor" />

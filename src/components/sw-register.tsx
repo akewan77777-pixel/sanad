@@ -1,12 +1,14 @@
 'use client';
 
+import { BRAND } from '@/lib/brand';
+
 import { useEffect } from 'react';
 
 /**
  * The service worker only runs on the primary hosts. Any other origin (preview hosts)
  * actively unregisters itself and clears caches, so a stale shell can never stick.
  */
-const PRIMARY_HOSTS = ['kewex.vercel.app', 'k1-commerce.vercel.app', 'ledgr-now.vercel.app', 'commerce-one-green.vercel.app', 'ledgr-preview.vercel.app', 'localhost', '127.0.0.1'];
+const PRIMARY_HOSTS = ['kewex.vercel.app', 'sanad-acad.vercel.app', 'k1-commerce.vercel.app', 'ledgr-now.vercel.app', 'commerce-one-green.vercel.app', 'ledgr-preview.vercel.app', 'localhost', '127.0.0.1'];
 
 export function ServiceWorkerRegister() {
   useEffect(() => {

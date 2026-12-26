@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand';
 import { NextResponse } from 'next/server';
 import { handleRegistrationMessage } from '../../../../lib/telegram-register';
 import { bindChat, consumeLinkCode, sendToChat } from '../../../../lib/telegram-link';
@@ -41,7 +42,7 @@ export async function POST(request: Request) {
         await bindChat(userId, String(chatId)).catch(() => null);
         await sendToChat(
           String(chatId),
-          'تم ربط حسابك بـ <b>سند</b> ✅\nهيوصلك هنا: أي مادة جديدة تنزل، نتيجتك لما تظهر، وتنبيه قبل الامتحان بيوم.',
+          `تم ربط حسابك بـ <b>${BRAND.name}</b> ✅\nهيوصلك هنا: أي مادة جديدة تنزل، نتيجتك لما تظهر، وتنبيه قبل الامتحان بيوم.`,
         );
         return NextResponse.json({ ok: true });
       }
@@ -50,7 +51,7 @@ export async function POST(request: Request) {
     }
     await sendToChat(
       String(chatId),
-      'أهلًا بيك في <b>سند</b> 👋\nعشان نربط حسابك، افتح التطبيق: الإعدادات ← إشعارات تليجرام ← «اربط حسابي»، وبعدين ابعتلي الكود اللي هيظهرلك.',
+      `أهلًا بيك في <b>${BRAND.name}</b> 👋\nعشان نربط حسابك، افتح التطبيق: الإعدادات ← إشعارات تليجرام ← «اربط حسابي»، وبعدين ابعتلي الكود اللي هيظهرلك.`,
     );
     return NextResponse.json({ ok: true });
   }

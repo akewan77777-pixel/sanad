@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brand';
 import { NextResponse } from 'next/server';
 import { generateRegistrationOptions } from '@simplewebauthn/server';
 import { getSessionUser } from '../../../../lib/session';
@@ -9,7 +10,7 @@ export async function POST(req: Request) {
   const { rpID } = rpFromRequest(req);
   const existing = await activePasskeys(user.id);
   const options = await generateRegistrationOptions({
-    rpName: 'سند',
+    rpName: BRAND.name,
     rpID,
     userID: new TextEncoder().encode(user.id),
     userName: user.phone ?? user.email ?? user.id,
