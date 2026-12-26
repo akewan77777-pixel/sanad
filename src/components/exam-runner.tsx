@@ -486,7 +486,7 @@ export function ExamRunner({
       </div>
 
       <div className="mt-6">
-        <div className="mb-2 text-center num text-[10.5px] text-ivory/40">
+        <div className="mb-2 text-center" style={{ color: '#8A8A8E', fontSize: 11, fontFamily: "'SanadText','SanadDisplay',system-ui,sans-serif" }}>
           صفحة {currentPage + 1} من {Math.max(1, Math.ceil(total / pageSize))} · الأسئلة {currentPage * pageSize + 1}–{Math.min(total, (currentPage + 1) * pageSize)} من {total}
         </div>
         <div className="flex max-h-[38vh] flex-wrap items-center justify-center gap-1.5 overflow-y-auto overscroll-contain px-1 py-1">
@@ -499,12 +499,12 @@ export function ExamRunner({
                 onClick={() => goTo(i)}
                 aria-label={`سؤال ${i + 1}`}
                 className={cn(
-                  'num h-7 w-7 rounded text-[11px] transition-colors',
+                  'h-7 w-7 rounded-[8px] text-[11px] transition-colors',
                   i === current
-                    ? 'bg-lime text-obsidian font-semibold'
+                    ? 'bg-[#316CF1] text-white font-bold'
                     : done
-                      ? 'bg-lime/20 text-lime-ink dark:text-lime-ink'
-                      : 'border border-tint/12 text-ivory/80/50 dark:border-ivory/12 dark:text-ivory/50',
+                      ? 'bg-[rgba(49,108,241,.18)] text-[#C9D8FF]'
+                      : 'border border-[rgba(255,255,255,.12)] text-[rgba(255,255,255,.5)]',
                 )}
               >
                 {i + 1}
@@ -518,7 +518,7 @@ export function ExamRunner({
             type="button"
             onClick={() => goTo(group[Math.max(0, groupPos - 1)]?.i ?? current)}
             disabled={groupPos <= 0}
-            className="inline-flex h-10 items-center gap-1.5 rounded-2xl border border-tint/12 px-3.5 text-[12.5px] text-ivory/70 disabled:opacity-40 dark:border-ivory/12 dark:text-ivory/70"
+            className="inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-[13px] disabled:opacity-35" style={{ border: '1px solid rgba(255,255,255,.14)', color: '#FFFFFF' }}
           >
             <ChevronRight className="h-4 w-4" /> السابق
           </button>
@@ -526,7 +526,7 @@ export function ExamRunner({
             type="button"
             onClick={() => goTo(group[Math.min(group.length - 1, groupPos + 1)]?.i ?? current)}
             disabled={groupPos >= group.length - 1}
-            className="inline-flex h-10 items-center gap-1.5 rounded-2xl border border-tint/12 px-3.5 text-[12.5px] text-ivory/70 disabled:opacity-40 dark:border-ivory/12 dark:text-ivory/70"
+            className="inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-[13px] disabled:opacity-35" style={{ border: '1px solid rgba(255,255,255,.14)', color: '#FFFFFF' }}
           >
             التالي <ChevronLeft className="h-4 w-4" />
           </button>
