@@ -27,7 +27,16 @@ const MARK_GRADIENT =
 const SMALL_GRADIENT =
   'radial-gradient(70% 62% at 26% 18%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 58%), linear-gradient(135deg, #6062CE 0%, #5256CC 26%, #4B46B2 48%, #4E3CA2 70%, #64468F 100%)';
 
+/**
+ * KEWEX has no mark of its own: every icon in the repo, back through v3, is this
+ * same blob. Until he gives it one, a KEWEX build shows its name alone rather
+ * than wearing سند's mark - the mark is what he recognises at a glance, so the
+ * wrong one is worse than none.
+ */
+const HAS_OWN_MARK = BRAND.id !== 'kewex';
+
 export function Mark({ size = 40, className, breathe = true }: { size?: number; className?: string; breathe?: boolean }) {
+  if (!HAS_OWN_MARK) return null;
   const mask = {
     WebkitMaskImage: 'url(/icons/sanad-mask-v6.png)',
     maskImage: 'url(/icons/sanad-mask-v6.png)',
