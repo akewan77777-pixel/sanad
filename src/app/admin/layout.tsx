@@ -18,7 +18,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const canAttempts = perms ? perms.attempts : true;
   const canReports = perms ? perms.reports : true;
   return (
-    <div className="kx-admin min-h-[100svh] text-ivory/90">
+    <div data-palette="blue" className="kx-admin sanad-page min-h-[100svh] text-ivory/90" style={{ background: 'var(--ground)' }}>
       <AdminUnsavedGuard />
       <div aria-hidden className="kx-field" />
       <div aria-hidden className="kx-tex" />
