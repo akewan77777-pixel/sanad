@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { OWNER_ONLY } from '@/lib/admin-nav-routes';
 import { usePathname } from 'next/navigation';
 import { BarChart3 } from '../icons/BarChart3';
 import { ClipboardCheck } from '../icons/ClipboardCheck';
@@ -51,7 +52,7 @@ const GROUPS: { label: string | null; items: { href: string; label: string; Icon
   },
 ];
 
-export const OWNER_ONLY = ['/admin/students', '/admin/announcements', '/admin/reports', '/admin/admins', '/admin/audit', '/admin/settings'];
+
 
 export function SanadAdminNav({ scope, canAttempts = true }: { scope: string | null; canAttempts?: boolean }) {
   const pathname = usePathname() || '/admin';

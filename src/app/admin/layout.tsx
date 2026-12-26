@@ -9,7 +9,8 @@ import { NavProgress } from '../../components/nav-progress';
 import { LogoutButton } from '../../components/logout-button';
 import { ThemeToggle } from '../../components/theme-toggle';
 import { Home } from '../../components/icons/Home';
-import { SanadAdminNav, OWNER_ONLY } from '../../components/sanad/admin-nav';
+import { SanadAdminNav } from '../../components/sanad/admin-nav';
+import { OWNER_ONLY } from '../../lib/admin-nav-routes';
 import '../sanad.css';
 
 export const dynamic = 'force-dynamic';
