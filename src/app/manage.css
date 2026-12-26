@@ -82,7 +82,7 @@
   padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
   background: linear-gradient(to top, rgba(7,8,10,.98) 55%, rgba(7,8,10,.6) 100%);
   border-top: 1px solid var(--sx-line);
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
 }
 .sx-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 9px 4px 7px; font-size: 11px; line-height: 1; color: var(--sx-faint); border-radius: 14px; transition: color .18s ease, background .18s ease; }
 .sx-nav a[data-on="1"] { color: var(--sx-ink); background: rgba(255,255,255,.045); }

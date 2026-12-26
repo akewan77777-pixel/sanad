@@ -115,3 +115,14 @@ export async function publishAnnouncement(title: string, body: string): Promise<
   if (!row) throw new Error('insert failed');
   return row.id;
 }
+
+export type AdminRow = { id: string; name: string; handle: string; is_owner: boolean };
+
+export async function listAdmins(): Promise<AdminRow[]> {
+  return q<AdminRow>(
+    `select id, full_name as name, coalesce(email, phone, '—') as handle, (admin_scope = 'owner') as is_owner
+       from commerce.users
+      where role = 'admin' and is_active
+      order by (admin_scope = 'owner') desc, created_at asc`,
+  ).catch(() => []);
+}

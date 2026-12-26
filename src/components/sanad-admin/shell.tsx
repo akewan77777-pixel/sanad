@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BookOpen, Megaphone, Users } from 'lucide-react';
+import { BookOpen, Megaphone, ShieldCheck, Users } from 'lucide-react';
 import { BRAND } from '@/lib/brand';
 
 /** سند's own admin frame: three places, nothing else. */
@@ -7,6 +7,7 @@ const NAV = [
   { label: 'المواد', href: '/manage', Icon: BookOpen },
   { label: 'الطلاب', href: '/manage/students', Icon: Users },
   { label: 'إعلان', href: '/manage/announce', Icon: Megaphone },
+  { label: 'الأدمن', href: '/manage/admins', Icon: ShieldCheck },
 ];
 
 export function AdminShell({ active, variant, children }: { active: string; variant?: 'a' | 'b'; children: React.ReactNode }) {
