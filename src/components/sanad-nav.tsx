@@ -21,8 +21,8 @@ const ADMIN = [
   { label: 'الإعدادات', Icon: Settings, href: '/admin/settings' },
 ];
 
-export function SanadNav({ active = 'الرئيسية', area = 'student' }: { active?: string; area?: 'student' | 'admin' }) {
-  const NAV = area === 'admin' ? ADMIN : STUDENT;
+export function SanadNav({ active = 'الرئيسية', area = 'student', hide = [] }: { active?: string; area?: 'student' | 'admin'; hide?: string[] }) {
+  const NAV = (area === 'admin' ? ADMIN : STUDENT).filter((item) => !hide.includes(item.href));
   return (
     <nav className="fixed bottom-0 left-1/2 w-full max-w-[430px] -translate-x-1/2">
       <div className="relative" style={{ height: 'var(--nav-h)' }}>

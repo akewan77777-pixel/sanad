@@ -83,7 +83,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
       <NavProgress />
       <div className="lg:hidden">
-        <SanadNav area="admin" active="نظرة عامة" />
+        <SanadNav area="admin" active="نظرة عامة" hide={user.admin_scope === 'owner' ? [] : ['/admin/admins']} />
       </div>
     </div>
   );

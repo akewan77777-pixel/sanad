@@ -1,3 +1,4 @@
+import { BRAND } from '../lib/brand';
 import { cn } from '../lib/utils';
 
 const blobMask = {
@@ -52,9 +53,9 @@ export function Lockup({ size = 'md', className, bare = false }: { size?: 'sm' |
     <span className={cn('relative inline-flex items-center gap-2.5', className)}>
       <Mark size={markSize} />
       <span className={cn('font-display font-black tracking-[-0.01em] text-ivory', size === 'lg' ? 'text-[22px]' : size === 'md' ? 'text-[17px]' : 'text-[15px]')}>
-        سند
+        {BRAND.name}
       </span>
-      {bare ? null : <span className="sr-only">سند · منصة أكاديمية</span>}
+      {bare ? null : <span className="sr-only">{BRAND.fullName}</span>}
     </span>
   );
 }

@@ -7,6 +7,7 @@ import { RevealGuard } from '../components/reveal-guard';
 import { ThemeProvider } from '../components/theme';
 import { MotionProvider } from '../components/motion-provider';
 import { InstallModal } from '../components/install-modal';
+import { BRAND } from '../lib/brand';
 import { THEME_INIT } from '../lib/theme-init';
 import { HydrationSignal } from '../components/hydration-signal';
 import { christmasSeason } from '../lib/season';
@@ -14,26 +15,26 @@ import { christmasSeason } from '../lib/season';
 export const metadata: Metadata = {
   metadataBase: new URL('https://kewex.vercel.app'),
   alternates: { canonical: '/' },
-  title: { default: 'سند · منصة أكاديمية', template: '%s · سند' },
+  title: { default: BRAND.fullName, template: `%s · ${BRAND.name}` },
   openGraph: {
     type: 'website',
     siteName: 'سند',
     locale: 'ar_EG',
     url: 'https://kewex.vercel.app/',
-    title: 'سند · منصة أكاديمية',
+    title: BRAND.fullName,
     description: 'منصة أكاديمية: محاضرات، ملخصات، واختبارات.',
     images: [{ url: '/icons/icon-512-v7.png?v=7', width: 512, height: 512, alt: 'سند' }],
   },
   twitter: {
     card: 'summary',
-    title: 'سند · منصة أكاديمية',
+    title: BRAND.fullName,
     description: 'منصة أكاديمية: محاضرات، ملخصات، واختبارات.',
     images: ['/icons/icon-512-v7.png?v=7'],
   },
   description: 'منصة أكاديمية: محاضرات، ملخصات، واختبارات.',
-  manifest: '/manifest-v3.webmanifest?v=7',
+  manifest: '/manifest.webmanifest',
   applicationName: 'سند',
-  appleWebApp: { capable: true, title: 'سند', statusBarStyle: 'black-translucent' },
+  appleWebApp: { capable: true, title: BRAND.name, statusBarStyle: 'black-translucent' },
   icons: { icon: [{ url: '/icons/favicon-v7.png?v=7', sizes: '32x32', type: 'image/png' }, { url: '/icons/icon-192-v7.png?v=7', sizes: '192x192', type: 'image/png' }, { url: '/icons/icon-512-v7.png?v=7', sizes: '512x512', type: 'image/png' }], apple: '/icons/apple-touch-icon-v7.png?v=7', shortcut: '/icons/favicon-v7.png?v=7' },
 };
 

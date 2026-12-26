@@ -1,8 +1,17 @@
-/* سند service worker: static assets cached, navigations network-first. */
-const BUILD = '2026-12-25-6';
-const CACHE = 'sanad-static-' + BUILD;
-const PDF_CACHE = 'sanad-pdf-v1';
-const PAGE_CACHE = 'sanad-pages-' + BUILD;
+import { BRAND } from '../../lib/brand';
+
+/**
+ * The service worker, served per brand.
+ *
+ * Its cache names carry the brand, so a KEWEX install and a سند install on the
+ * same device never read each other's cached pages - and the old 'kewex-push-v1'
+ * name that survived the rename is gone with the rest.
+ */
+const SOURCE = String.raw`/* سند service worker: static assets cached, navigations network-first. */
+const BUILD = '2026-12-26-1';
+const CACHE = '__PREFIX__-static-' + BUILD;
+const PDF_CACHE = '__PREFIX__-pdf-v1';
+const PAGE_CACHE = '__PREFIX__-pages-' + BUILD;
 const PAGE_LIMIT = 30;
 const STATIC = /\/_next\/static\/|\/fonts\/|\/icons\/|\/pdf\.min\.js$|\/pdf\.worker\.min\.js$|\.woff2?$|\.png$|\.svg$/;
 
@@ -135,14 +144,14 @@ self.addEventListener('message', (event) => {
 });
 
 /* ---------- real system notifications (web push) ---------- */
-const PUSH_CACHE = 'kewex-push-v1';
+const PUSH_CACHE = '__PREFIX__-push-v1';
 
 self.addEventListener('push', (event) => {
   let data = {};
   try {
     data = event.data ? event.data.json() : {};
   } catch (e) {
-    data = { title: 'سند', body: event.data ? event.data.text() : '' };
+    data = { title: '__BRAND__', body: event.data ? event.data.text() : '' };
   }
   const title = data.title || 'سند';
   const url = data.url || '/notifications';
@@ -217,3 +226,15 @@ self.addEventListener('notificationclick', (event) => {
     })(),
   );
 });
+`;
+
+export function GET() {
+  const body = SOURCE.replaceAll('__PREFIX__', BRAND.cachePrefix).replaceAll('__BRAND__', BRAND.name);
+  return new Response(body, {
+    headers: {
+      'content-type': 'application/javascript; charset=utf-8',
+      'cache-control': 'public, max-age=0, must-revalidate',
+      'service-worker-allowed': '/',
+    },
+  });
+}

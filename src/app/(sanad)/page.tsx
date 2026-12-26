@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
+import { BRAND } from '../../lib/brand';
 import { SanadAuth } from '@/components/sanad/auth';
 
 export const metadata: Metadata = {
-  title: 'سند',
-  description: 'منصة سند — محاضراتك وملخصاتك واختباراتك في مكان واحد.',
+  title: { absolute: BRAND.fullName },
+  description: `${BRAND.name} — محاضراتك وملخصاتك واختباراتك في مكان واحد.`,
 };
 
 /* The door. Prerendered like the old screen was, so the first paint is instant;
