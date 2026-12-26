@@ -264,6 +264,16 @@ nextjs-portal { display: none !important; }
   --dot:       9px;   /* his 13 at 552, on the bell's corner */
   --status-h:  54px;  /* his 76 at 552 = 53.7 */
   --card-h-subject: 148px;  /* a subject card: object, name, one caption line */
+  --row-obj:   40px;  /* the object in a list row, one step down from a card */
+  --row-h-sm:  72px;  /* a list row: object, title, one meta line */
+  --btn-h:     52px;  /* the primary pill, one hand-height */
+  --field-h:   52px;  /* an input, the same height as the button it feeds */
+  --thumb:     92px;  /* the video thumb in a row, 16:9 */
+  --sheet-h:   430px; /* a page in the reader, at the 390 basis */
+  --switch-w:  46px;  /* the permission switch */
+  --switch-h:  28px;
+  --switch-knob: 22px;
+
   --row-h:     84px;  /* a full-width row */
   --fs-figure-sm: 13px;
 
@@ -271,6 +281,11 @@ nextjs-portal { display: none !important; }
   --ground:   #141414;
   --disc-blue: #F1F1F3;   --disc-blue-ink: #2B2B2B;
   --disc-dark: #090909;   --disc-dark-ink: #FFFFFF;
+  --disc-grey: #232326;   /* a back disc, quieter than the arrow disc */
+  --card-fill: #212121;   /* every list block, one step off the ground */
+  --raised-fill: #2D2D2D; /* the status strip, a step above the cards */
+  --danger-ink: #F0484F;
+  --field-ink: #000000;   /* inputs and the search field: the only pure black */
   --search-ink: #C8C8C8;  --search-placeholder: #6E6E6E;
   --top-grey: #B0B0B0;
   --card-blue: radial-gradient(150% 150% at 88% 92%, rgba(255,255,255,.17), rgba(255,255,255,0) 76%),
@@ -394,3 +409,27 @@ nextjs-portal { display: none !important; }
   background: #FFFFFF;
 }
 .type-nav { font-size: var(--fs-nav); line-height: 1.2; font-weight: 400; font-family: 'SanadText', 'SanadDisplay', system-ui, sans-serif; }
+
+/* the auth card's headline rotates through three phrases, exactly as KEWEX's
+   FlipWords did, but with no JavaScript: each word sits in the same grid cell
+   and fades on its third of the cycle. Reduced motion holds the first one. */
+.sanad-word { grid-area: 1 / 1; opacity: 0; animation: sanad-word 10.8s linear infinite; }
+.sanad-word:nth-child(1) { animation-delay: 0s; }
+.sanad-word:nth-child(2) { animation-delay: 3.6s; }
+.sanad-word:nth-child(3) { animation-delay: 7.2s; }
+@keyframes sanad-word { 0%, 33.32% { opacity: 1; } 33.33%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .sanad-word { animation: none; }
+  .sanad-word:nth-child(1) { opacity: 1; }
+}
+
+/* the button's own spinner: a ring that turns, no library */
+@keyframes sanad-spin { to { transform: rotate(360deg); } }
+.sanad-spin {
+  width: var(--sp-4); height: var(--sp-4); border-radius: 999px;
+  border: 2px solid rgba(255,255,255,.35); border-top-color: #FFFFFF;
+  animation: sanad-spin .7s linear infinite;
+}
+
+/* a placeholder is never mistaken for a value: one muted ink, everywhere */
+input::placeholder, textarea::placeholder { color: #6E6E6E; opacity: 1; }

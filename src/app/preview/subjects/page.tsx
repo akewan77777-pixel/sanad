@@ -3,20 +3,10 @@ import { RefreshCw, WifiOff } from 'lucide-react';
 import { SanadHeader } from '@/components/sanad-header';
 import { SanadNav } from '@/components/sanad-nav';
 import { SubjectSearch } from '@/components/subject-search';
+import { SUBJECTS } from '@/app/preview/subjects-data';
 
 export const metadata: Metadata = { title: 'المواد', robots: { index: false } };
 
-/* the seven subjects, each with the object it wears everywhere in the app.
-   Fluent Emoji 3D, MIT, licence in public/icons/fluentui-emoji-LICENSE.txt */
-const SUBJECTS = [
-  { name: 'المحاسبة', icon: 'abacus' },
-  { name: 'الرياضة', icon: 'calculator' },
-  { name: 'القانون', icon: 'balance_scale' },
-  { name: 'الإدارة', icon: 'briefcase' },
-  { name: 'الاقتصاد', icon: 'money_bag' },
-  { name: 'السلوك التنظيمي', icon: 'handshake' },
-  { name: 'الحاسب الآلي', icon: 'laptop' },
-];
 
 const arDigits = (n: number) => new Intl.NumberFormat('ar-EG').format(n);
 

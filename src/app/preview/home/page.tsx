@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Bell, CircleHelp, RefreshCw, Search, SlidersHorizontal, WifiOff } from 'lucide-react';
 import { Mark } from '@/components/seal';
 import { SanadNav } from '@/components/sanad-nav';
@@ -32,10 +33,12 @@ const Arrow = ({ ink }: { ink: string }) => (
 
 /* one card, four of them, identical geometry from tokens */
 function StatCard({
-  label, figure, icon, accent, loading,
-}: { label: string; figure: string; icon: string; accent?: boolean; loading?: boolean }) {
+  label, figure, icon, accent, loading, href,
+}: { label: string; figure: string; icon: string; accent?: boolean; loading?: boolean; href?: string }) {
+  const Tag = (href ? Link : 'div') as 'div';
   return (
-    <div
+    <Tag
+      {...(href ? { href } : {})}
       className={'sanad-card flex flex-col justify-between ' + (accent ? 'sanad-card-blue' : 'sanad-card-dark')}
       style={{ height: 'var(--card-h)', padding: 'var(--card-pad-top) var(--card-pad) var(--card-pad)' }}
     >
@@ -69,7 +72,7 @@ function StatCard({
           </p>
         )}
       </div>
-    </div>
+    </Tag>
   );
 }
 
@@ -111,8 +114,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
         >
           <CircleHelp size={13} strokeWidth={2.8} />
         </button>
-        <button
-          type="button"
+        <Link
+          href="/preview/notifications"
           aria-label="الإشعارات"
           className="relative grid place-items-center"
           style={{ width: 'var(--bell)', height: 'var(--bell)', color: '#FFFFFF' }}
@@ -123,13 +126,14 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
             style={{ width: 'var(--dot)', height: 'var(--dot)', background: 'hsl(var(--accent))', top: 0, right: 0 }}
             aria-hidden
           />
-        </button>
+        </Link>
       </div>
     </div>
   );
 
   const search = (
-    <div
+    <Link
+      href="/preview/search"
       className="flex items-center rounded-[var(--r-pill)]"
       style={{ height: 'var(--search-h)', background: '#000000', padding: '0 var(--sp-2) 0 var(--sp-5)' }}
     >
@@ -137,28 +141,27 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
       <span className="type-body flex-1" style={{ color: 'var(--search-placeholder)', marginInlineStart: 'var(--sp-3)' }}>
         ابحث…
       </span>
-      <button
-        type="button"
-        aria-label="فلترة"
+      <span
+        aria-hidden
         className="grid shrink-0 place-items-center rounded-full"
         style={{ width: 'var(--filter-disc)', height: 'var(--filter-disc)', background: '#1C1C1C', color: '#FFFFFF' }}
       >
         <SlidersHorizontal size={18} strokeWidth={2} />
-      </button>
-    </div>
+      </span>
+    </Link>
   );
 
   const rowOne = error ? null : (
     <>
-      <StatCard label="المواد" figure="1" icon="/icons/books.webp" accent loading={loading} />
-      <StatCard label="الاختبارات" figure="0" icon="/icons/clipboard.webp" loading={loading} />
+      <StatCard label="المواد" figure="1" icon="/icons/books.webp" accent href="/preview/subjects" loading={loading} />
+      <StatCard label="الاختبارات" figure="0" icon="/icons/clipboard.webp" href="/preview/exams" loading={loading} />
     </>
   );
 
   const rowTwo = error ? null : (
     <>
-      <StatCard label="المحاضرات" figure="0" icon="/icons/play_button.webp" loading={loading} />
-      <StatCard label="الملخصات" figure="0" icon="/icons/memo.webp" loading={loading} />
+      <StatCard label="المحاضرات" figure="0" icon="/icons/play_button.webp" href="/preview/videos" loading={loading} />
+      <StatCard label="الملخصات" figure="0" icon="/icons/memo.webp" href="/preview/library" loading={loading} />
     </>
   );
 
@@ -236,7 +239,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
       <section>
         <div className="flex items-baseline justify-between">
           <h2 className="type-heading" style={{ color: '#FFFFFF' }}>آخر المحاضرات</h2>
-          <a href="#" className="type-caption" style={{ color: 'hsl(var(--accent))' }}>الكل</a>
+          <Link href="/preview/videos" className="type-caption" style={{ color: 'hsl(var(--accent))' }}>الكل</Link>
         </div>
         <div className="mt-[var(--sp-3)] rounded-[var(--r-tile)]" style={{ background: '#212121', padding: 'var(--card-pad)' }}>
           {loading ? (
@@ -257,10 +260,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
       <section style={{ marginTop: 'var(--section-gap)' }}>
         <div className="flex items-baseline justify-between">
           <h2 className="type-heading" style={{ color: '#FFFFFF' }}>المواد</h2>
-          <a href="#" className="type-caption" style={{ color: 'hsl(var(--accent))' }}>الكل</a>
+          <Link href="/preview/subjects" className="type-caption" style={{ color: 'hsl(var(--accent))' }}>الكل</Link>
         </div>
-        <a
-          href="#"
+        <Link
+          href="/preview/subjects/accounting"
           className="mt-[var(--sp-3)] flex items-center rounded-[var(--r-tile)]"
           style={{ background: '#212121', padding: 'var(--card-pad)', gap: 'var(--sp-3)' }}
         >
@@ -277,7 +280,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
             )}
             <span className="type-caption mt-1 block" style={{ color: 'hsl(var(--muted-foreground))' }}>0 محاضرة · 0 اختبار</span>
           </span>
-        </a>
+        </Link>
       </section>
     </>
   );
