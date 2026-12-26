@@ -40,41 +40,41 @@ export function SetupOwner() {
   }
 
   const field =
-    'mt-2 h-12 w-full rounded-2xl border border-tint/12 bg-tint/[0.05] px-4 text-[14px] text-ivory outline-none transition-colors placeholder:text-ivory/25 focus:border-lime/60';
-  const label = 'text-[12px] font-bold tracking-[0.02em] text-ivory/55';
+    'mt-2 h-12 w-full rounded-2xl border px-4 text-[14px] outline-none transition-colors';
+  const label = 'text-[12px] font-bold tracking-[0.02em]';
 
   return (
     <main className="mx-auto flex min-h-[100svh] w-full max-w-[520px] flex-col items-center justify-center px-5 py-14">
-      <div className="w-full rounded-[34px] border border-tint/10 bg-tint/[0.04] p-7 sm:p-9">
-        <p className="text-[11px] font-bold tracking-[0.22em] text-lime">{BRAND.name}</p>
-        <h1 className="mt-3 font-display text-[24px] font-black leading-[1.6] text-ivory">
+      <div className="w-full rounded-[34px] p-7 sm:p-9" style={{ border: "1px solid rgba(255,255,255,.09)", background: "rgba(255,255,255,.035)" }}>
+        <p className="text-[11px] font-bold tracking-[0.22em]" style={{ color: "hsl(var(--accent))" }}>{BRAND.name}</p>
+        <h1 className="mt-3 font-display text-[24px] font-black leading-[1.6]" style={{ color: "#FFFFFF" }}>
           أول حساب أدمن
         </h1>
-        <p className="mt-2 text-[13px] leading-8 text-ivory/50">
+        <p className="mt-2 text-[13px] leading-8" style={{ color: "hsl(var(--muted-foreground))" }}>
           القاعدة فاضية، فمفيش حد يقدر يدخل لوحة الإدارة. الحساب اللي هتعمله هنا هو صاحب المنصة،
           والشاشة دي بتختفي بعد كده.
         </p>
 
         <form onSubmit={submit} className="mt-7 space-y-4">
           <div>
-            <label className={label} htmlFor="owner-name">الاسم بالكامل</label>
-            <input id="owner-name" className={field} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
+            <label className={label} style={{ color: "hsl(var(--muted-foreground))" }} htmlFor="owner-name">الاسم بالكامل</label>
+            <input id="owner-name" className={field} style={{ borderColor: "rgba(255,255,255,.12)", background: "rgba(255,255,255,.05)", color: "#FFFFFF" }} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
           </div>
           <div>
-            <label className={label} htmlFor="owner-id">الإيميل</label>
-            <input id="owner-id" className={field} value={identifier} onChange={(e) => setIdentifier(e.target.value)} type="email" autoComplete="email" dir="ltr" />
+            <label className={label} style={{ color: "hsl(var(--muted-foreground))" }} htmlFor="owner-id">الإيميل</label>
+            <input id="owner-id" className={field} style={{ borderColor: "rgba(255,255,255,.12)", background: "rgba(255,255,255,.05)", color: "#FFFFFF" }} value={identifier} onChange={(e) => setIdentifier(e.target.value)} type="email" autoComplete="email" dir="ltr" />
           </div>
           <div>
-            <label className={label} htmlFor="owner-pass">كلمة المرور</label>
-            <input id="owner-pass" className={field} value={password} onChange={(e) => setPassword(e.target.value)} type="password" autoComplete="new-password" dir="ltr" />
+            <label className={label} style={{ color: "hsl(var(--muted-foreground))" }} htmlFor="owner-pass">كلمة المرور</label>
+            <input id="owner-pass" className={field} style={{ borderColor: "rgba(255,255,255,.12)", background: "rgba(255,255,255,.05)", color: "#FFFFFF" }} value={password} onChange={(e) => setPassword(e.target.value)} type="password" autoComplete="new-password" dir="ltr" />
           </div>
 
-          {error ? <p className="text-[12.5px] leading-7 text-red-300">{error}</p> : null}
+          {error ? <p className="text-[12.5px] leading-7" style={{ color: "#FF9A9A" }}>{error}</p> : null}
 
           <button
             type="submit"
             disabled={busy}
-            className="mt-2 inline-flex h-12 w-full items-center justify-center rounded-full bg-lime text-[13.5px] font-bold text-obsidian transition-opacity disabled:opacity-50"
+            className="mt-2 inline-flex h-12 w-full items-center justify-center rounded-full text-[13.5px] font-bold transition-opacity disabled:opacity-50" style={{ background: "hsl(var(--accent))", color: "hsl(var(--accent-foreground))" }}
           >
             {busy ? 'بنجهّز الحساب…' : 'أنشئ الحساب وادخل'}
           </button>
