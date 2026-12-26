@@ -95,7 +95,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ slug: 
     <div data-palette="blue" className="sanad-page min-h-dvh" style={{ background: 'var(--ground)' }}>
       <Screen>
         <div className="ref-rise">
-          <Back href="/subjects" title={subject.name_ar} sub={subject.name_en ?? 'المادة'} />
+          <Back href="/subjects" title="المواد" sub="رجوع للمواد" />
         </div>
 
         <div className="ref-rise ref-rise-2 flex items-start" style={{ marginTop: 'var(--sp-5)', gap: 'var(--sp-4)' }}>

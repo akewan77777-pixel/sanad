@@ -24,7 +24,12 @@ const ADMIN = [
 export function SanadNav({ active = 'الرئيسية', area = 'student', hide = [] }: { active?: string; area?: 'student' | 'admin'; hide?: string[] }) {
   const NAV = (area === 'admin' ? ADMIN : STUDENT).filter((item) => !hide.includes(item.href));
   return (
-    <nav className="fixed bottom-0 left-1/2 w-full max-w-[430px] -translate-x-1/2">
+    <>
+      {/* The bar is fixed, so it takes no space in the flow: without this the last
+          section of every screen sits behind it. The spacer is the bar's height
+          plus the page's own bottom margin, so nothing scrolls under it. */}
+      <div aria-hidden style={{ height: 'calc(var(--nav-h) + var(--sp-5))' }} />
+      <nav className="fixed bottom-0 left-1/2 w-full max-w-[430px] -translate-x-1/2">
       <div className="relative" style={{ height: 'var(--nav-h)' }}>
         <div className="sanad-bar-flat absolute inset-x-[var(--sp-1)] bottom-0 top-0" aria-hidden />
         <div className="pointer-events-none absolute inset-x-0 flex justify-center" style={{ bottom: '6px' }} aria-hidden>
@@ -42,7 +47,8 @@ export function SanadNav({ active = 'الرئيسية', area = 'student', hide =
             );
           })}
         </div>
-      </div>
-    </nav>
+        </div>
+      </nav>
+    </>
   );
 }
