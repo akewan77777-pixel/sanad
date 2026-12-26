@@ -239,7 +239,7 @@ export default async function HomePage() {
           <div className="mt-[var(--sp-3)] overflow-hidden divide-y divide-[rgba(255,255,255,.07)]"
             style={{ background: 'var(--card-fill)', borderRadius: 'var(--r-tile)' }}>
             {quick.map((item, i) => (
-              <Link key={item.href} href={item.href} className="flex w-full items-center text-start"
+              <Link key={item.label} href={item.href} className="flex w-full items-center text-start"
                 style={{ padding: i === 0 ? 'var(--sp-4) var(--card-pad) var(--sp-3)' : 'var(--sp-3) var(--card-pad)', gap: 'var(--sp-3)', minHeight: 'var(--row-h-sm)' }}>
                 <Obj name={item.obj} size="var(--row-obj)" />
                 <span className="min-w-0 flex-1">
