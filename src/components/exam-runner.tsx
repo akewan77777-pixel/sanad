@@ -385,7 +385,7 @@ export function ExamRunner({
         })}
       </div>
 
-      <div className="glass mt-3 rounded-[28px] px-5 py-6 sm:px-7 sm:py-7">
+      <div className="mt-3 rounded-[18px] px-5 py-6 sm:px-7 sm:py-7" style={{ background: '#212121', border: '1px solid rgba(255,255,255,.06)' }}>
         <div className="flex items-baseline justify-between">
           <span className="num text-[11px] text-muted">
             {KIND_LABEL[(q?.kind ?? tab) as Kind]} · سؤال {groupPos + 1} من {group.length || total}
@@ -395,7 +395,7 @@ export function ExamRunner({
 
         {q ? (
           <>
-            <h2 className="mt-3 font-display text-[19px] font-medium leading-relaxed text-ivory dark:text-ivory">{q.prompt}</h2>
+            <h2 className="mt-3 text-[17px] leading-[1.7]" style={{ color: '#FFFFFF', fontWeight: 700, fontFamily: "'SanadBold','SanadDisplay',system-ui,sans-serif" }}>{q.prompt}</h2>
             <div className="mt-2">
               <ReportQuestion questionId={q.id} tone="quiet" />
             </div>
@@ -410,10 +410,10 @@ export function ExamRunner({
                         type="button"
                         onClick={() => void persist(current, q.id, { optionId: opt.id }, q.kind)}
                         className={cn(
-                          'flex min-h-[56px] w-full items-center gap-3 rounded-[18px] border px-3.5 py-3 text-right text-[13.5px] leading-7 transition-all duration-200',
+                          'flex min-h-[60px] w-full items-center gap-3 rounded-[12px] border px-3.5 py-3 text-right text-[15px] leading-7 transition-colors duration-200',
                           active
-                            ? 'border-lavender/50 bg-[#202035] text-ivory shadow-[0_16px_40px_-26px_rgba(44,72,233,0.9)]'
-                            : 'border-tint/12 bg-tint/[0.04] text-graphite hover:border-lavender/30 hover:bg-tint/[0.08] hover:text-ivory',
+                            ? 'border-[#316CF1] bg-[rgba(49,108,241,.16)] text-white'
+                            : 'border-[rgba(255,255,255,.10)] bg-[rgba(255,255,255,.04)] text-[rgba(255,255,255,.82)] hover:border-[rgba(255,255,255,.2)]',
                         )}
                       >
                         <span
