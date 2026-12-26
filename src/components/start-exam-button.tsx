@@ -21,7 +21,7 @@ export function StartExamButton({ examId, label = 'ابدأ الاختبار' }:
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setError(data?.error === 'attempts_exhausted' ? 'خلصت محاولاتك في الاختبار ده. كلّم د. أحمد لو محتاج محاولة زيادة.' : 'تعذّر بدء الاختبار الآن. حاول مرة أخرى.');
+        setError(data?.error === 'attempts_exhausted' ? 'خلصت محاولاتك في الاختبار ده. كلّم الإدارة لو محتاج محاولة زيادة.' : 'تعذّر بدء الاختبار الآن. حاول مرة أخرى.');
         setBusy(false);
         return;
       }
