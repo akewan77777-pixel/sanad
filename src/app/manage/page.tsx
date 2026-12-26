@@ -22,13 +22,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
             <div className="sx-empty"><p>مفيش مواد لسه. أول مادة تتضاف من هنا هي اللي هتفتح للتطبيق.</p></div>
           ) : (
             subjects.map((s) => (
-              <a key={s.id} href={`/manage/subjects/${s.id}`} className="sx-row" style={{ textDecoration: 'none', color: 'inherit' }}>
+              <div key={s.id} className="sx-row">
                 <div className="grow">
                   <p className="sx-name">{s.name}</p>
                   <p className="sx-meta">{ar(s.lectures)} محاضرة · {ar(s.files)} ملف · {ar(s.exams)} اختبار</p>
                 </div>
                 <span className="sx-meta">{s.is_published ? 'منشورة' : 'مسودة'}</span>
-              </a>
+              </div>
             ))
           )}
         </div>
