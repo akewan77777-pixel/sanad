@@ -129,3 +129,40 @@ export async function listAdmins(): Promise<AdminRow[]> {
       order by (admin_scope = 'owner') desc, created_at asc`,
   ).catch(() => []);
 }
+
+export async function getSubject(id: string): Promise<{ id: string; name: string } | null> {
+  return one<{ id: string; name: string }>(`select id, name_ar as name from commerce.subjects where id = $1`, [id]).catch(() => null);
+}
+
+export async function listLessons(subjectId: string) {
+  return q<{ id: string; title: string }>(
+    `select id, title from commerce.lessons where subject_id = $1 order by created_at desc`, [subjectId]).catch(() => []);
+}
+export async function listMaterials(subjectId: string) {
+  return q<{ id: string; title: string }>(
+    `select id, title from commerce.materials where subject_id = $1 order by created_at desc`, [subjectId]).catch(() => []);
+}
+export async function listExams(subjectId: string) {
+  return q<{ id: string; title: string }>(
+    `select id, title from commerce.exams where subject_id = $1 order by created_at desc`, [subjectId]).catch(() => []);
+}
+
+/** A lecture, a file or an exam inside a subject. One insert per kind, no magic. */
+export async function addItemToSubject(kind: 'lesson' | 'exam', subjectId: string, title: string): Promise<string> {
+  // Each table has its own required columns; nothing is left to a default that
+  // would make a row the app cannot render.
+  const row =
+    kind === 'lesson'
+      ? await one<{ id: string }>(
+          `insert into commerce.lessons (subject_id, title, provider, sort_order, is_published)
+           values ($1, $2, 'sanad', 0, true) returning id`,
+          [subjectId, title.trim()],
+        )
+      : await one<{ id: string }>(
+          `insert into commerce.exams (subject_id, title, kind, pass_percent, is_published, shuffle_questions)
+           values ($1, $2, 'mcq', 50, false, true) returning id`,
+          [subjectId, title.trim()],
+        );
+  if (!row) throw new Error('insert failed');
+  return row.id;
+}

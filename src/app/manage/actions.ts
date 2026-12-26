@@ -1,7 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { createSubject, setStudentActive, deleteStudent, publishAnnouncement } from '@/lib/manage/data';
+import { createSubject, setStudentActive, deleteStudent, publishAnnouncement, addItemToSubject } from '@/lib/manage/data';
 import { requirePerm, permsOf, setPerms, who, type Perms } from '@/lib/manage/perms';
 
 export type Act = { ok: boolean; message: string };
@@ -96,5 +96,25 @@ export async function publishAnnouncementAction(_prev: Act | null, form: FormDat
       : { ok: true, message: 'اتعملت مسودة للتجربة، ومش ظاهرة لأي طالب.' };
   } catch {
     return { ok: false, message: 'مقدرناش ننشر الإعلان. جرّب تاني.' };
+  }
+}
+
+/** Add a lecture, a file or an exam inside a subject. */
+export async function addItem(_prev: Act | null, form: FormData): Promise<Act> {
+  const denied = await gate('materials');
+  if (denied) return denied;
+  const kind = String(form.get('kind') ?? '') as 'lesson' | 'exam';
+  const subjectId = String(form.get('subject_id') ?? '');
+  const title = String(form.get('title') ?? '').trim();
+  if (!['lesson', 'exam'].includes(kind) || !subjectId || title.length < 2) {
+    return { ok: false, message: 'اكتب اسم صحيح.' };
+  }
+  try {
+    await addItemToSubject(kind, subjectId, title);
+    revalidatePath(`/manage/subjects/${subjectId}`);
+    const word = kind === 'lesson' ? 'المحاضرة' : 'الاختبار';
+    return { ok: true, message: `اتضاف ${word} «${title}».` };
+  } catch {
+    return { ok: false, message: 'مقدرناش نضيفه. جرّب تاني.' };
   }
 }
