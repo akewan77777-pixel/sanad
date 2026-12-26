@@ -302,7 +302,7 @@ export function ExamRunner({
     <div className="mx-auto max-w-[880px]">
       {/* the runner's own chrome, in سند's material: a glass bar, the exam name,
           what is answered, the clock, and one submit. Every value below is the
-          system's own (ground #141414, card #212121, accent #316CF1). */}
+          system's own (ground #141414, card var(--card-fill), accent hsl(var(--accent))). */}
       <header className="sticky top-0 z-20"
         style={{
           marginInline: '-16px',
@@ -317,7 +317,7 @@ export function ExamRunner({
             <p className="truncate" style={{ color: '#FFFFFF', fontSize: 15, fontWeight: 700, fontFamily: "'SanadBold','SanadDisplay',system-ui,sans-serif" }}>
               {examTitle}
             </p>
-            <p className="mt-0.5" style={{ color: '#8A8A8E', fontSize: 12, fontFamily: "'SanadText','SanadDisplay',system-ui,sans-serif" }}>
+            <p className="mt-0.5" style={{ color: 'hsl(var(--muted-foreground))', fontSize: 12, fontFamily: "'SanadText','SanadDisplay',system-ui,sans-serif" }}>
               <span className="sanad-fig">{answeredCount}</span> من <span className="sanad-fig">{total}</span> اتجاوب
               {saving ? ' · بنحفظ' : ''}
             </p>
@@ -340,14 +340,14 @@ export function ExamRunner({
               type="button"
               onClick={() => setConfirming(true)}
               className="inline-flex items-center rounded-full"
-              style={{ height: 32, paddingInline: 16, background: '#316CF1', color: '#FFFFFF', fontSize: 13, fontWeight: 700, fontFamily: "'SanadBold','SanadDisplay',system-ui,sans-serif" }}
+              style={{ height: 32, paddingInline: 16, background: 'hsl(var(--accent))', color: '#FFFFFF', fontSize: 13, fontWeight: 700, fontFamily: "'SanadBold','SanadDisplay',system-ui,sans-serif" }}
             >
               تسليم
             </button>
           </div>
         </div>
         <div className="mx-auto mt-2 max-w-[880px]" style={{ height: 2, background: 'rgba(255,255,255,.10)' }}>
-          <div style={{ height: '100%', width: `${(answeredCount / Math.max(1, total)) * 100}%`, background: '#316CF1', transition: 'width 500ms' }} />
+          <div style={{ height: '100%', width: `${(answeredCount / Math.max(1, total)) * 100}%`, background: 'hsl(var(--accent))', transition: 'width 500ms' }} />
         </div>
       </header>
 
@@ -385,7 +385,7 @@ export function ExamRunner({
         })}
       </div>
 
-      <div className="mt-3 rounded-[18px] px-5 py-6 sm:px-7 sm:py-7" style={{ background: '#212121', border: '1px solid rgba(255,255,255,.06)' }}>
+      <div className="mt-3 rounded-[18px] px-5 py-6 sm:px-7 sm:py-7" style={{ background: 'var(--card-fill)', border: '1px solid rgba(255,255,255,.06)' }}>
         <div className="flex items-baseline justify-between">
           <span className="num text-[11px] text-muted">
             {KIND_LABEL[(q?.kind ?? tab) as Kind]} · سؤال {groupPos + 1} من {group.length || total}
@@ -412,7 +412,7 @@ export function ExamRunner({
                         className={cn(
                           'flex min-h-[60px] w-full items-center gap-3 rounded-[12px] border px-3.5 py-3 text-right text-[15px] leading-7 transition-colors duration-200',
                           active
-                            ? 'border-[#316CF1] bg-[rgba(49,108,241,.16)] text-white'
+                            ? 'border-[hsl(var(--accent))] bg-[rgba(49,108,241,.16)] text-white'
                             : 'border-[rgba(255,255,255,.10)] bg-[rgba(255,255,255,.04)] text-[rgba(255,255,255,.82)] hover:border-[rgba(255,255,255,.2)]',
                         )}
                       >
@@ -486,7 +486,7 @@ export function ExamRunner({
       </div>
 
       <div className="mt-6">
-        <div className="mb-2 text-center" style={{ color: '#8A8A8E', fontSize: 11, fontFamily: "'SanadText','SanadDisplay',system-ui,sans-serif" }}>
+        <div className="mb-2 text-center" style={{ color: 'hsl(var(--muted-foreground))', fontSize: 11, fontFamily: "'SanadText','SanadDisplay',system-ui,sans-serif" }}>
           صفحة {currentPage + 1} من {Math.max(1, Math.ceil(total / pageSize))} · الأسئلة {currentPage * pageSize + 1}–{Math.min(total, (currentPage + 1) * pageSize)} من {total}
         </div>
         <div className="flex max-h-[38vh] flex-wrap items-center justify-center gap-1.5 overflow-y-auto overscroll-contain px-1 py-1">
@@ -501,7 +501,7 @@ export function ExamRunner({
                 className={cn(
                   'h-7 w-7 rounded-[8px] text-[11px] transition-colors',
                   i === current
-                    ? 'bg-[#316CF1] text-white font-bold'
+                    ? 'bg-[hsl(var(--accent))] text-white font-bold'
                     : done
                       ? 'bg-[rgba(49,108,241,.18)] text-[#C9D8FF]'
                       : 'border border-[rgba(255,255,255,.12)] text-[rgba(255,255,255,.5)]',
@@ -535,7 +535,7 @@ export function ExamRunner({
 
       {confirming ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center px-5" style={{ background: 'rgba(8,8,10,.62)', backdropFilter: 'blur(6px)' }}>
-          <div className="w-full max-w-sm rounded-[18px] p-5" style={{ background: '#212121', border: '1px solid rgba(255,255,255,.08)' }}>
+          <div className="w-full max-w-sm rounded-[18px] p-5" style={{ background: 'var(--card-fill)', border: '1px solid rgba(255,255,255,.08)' }}>
             <h3 style={{ color: '#FFFFFF', fontSize: 17, fontWeight: 700, fontFamily: "'SanadBold','SanadDisplay',system-ui,sans-serif" }}>تسليم الاختبار؟</h3>
             <p className="mt-2" style={{ color: 'rgba(255,255,255,.62)', fontSize: 14, lineHeight: 1.7, fontFamily: "'SanadText','SanadDisplay',system-ui,sans-serif" }}>
               أجبت عن <span className="sanad-fig">{answeredCount}</span> من <span className="sanad-fig">{total}</span> سؤالًا. بعد التسليم لا يمكن الرجوع.
@@ -547,7 +547,7 @@ export function ExamRunner({
                   play('examEnd');
                   void submit();
                 }}
-                className="inline-flex h-11 items-center rounded-full px-5 text-[14px]" style={{ background: '#316CF1', color: '#FFFFFF', fontWeight: 700, fontFamily: "'SanadBold','SanadDisplay',system-ui,sans-serif" }}
+                className="inline-flex h-11 items-center rounded-full px-5 text-[14px]" style={{ background: 'hsl(var(--accent))', color: '#FFFFFF', fontWeight: 700, fontFamily: "'SanadBold','SanadDisplay',system-ui,sans-serif" }}
               >
                 تأكيد التسليم
               </button>
