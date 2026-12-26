@@ -29,7 +29,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const canReports = perms ? perms.reports : true;
 
   return (
-    <div data-palette="blue" className="sanad-page min-h-[100svh]" style={{ background: 'var(--ground)', color: 'var(--fg)' }}>
+    <div data-palette="blue" className="sanad-page min-h-[100svh]" style={{ background: 'var(--ground)', color: 'hsl(var(--foreground))' }}>
       <AdminUnsavedGuard />
 
       <div className="mx-auto flex w-full max-w-[1600px] flex-col lg:flex-row">
@@ -66,7 +66,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             </Link>
             <div className="mt-4 flex items-center justify-between px-1">
               <div className="min-w-0">
-                <p className="truncate" style={{ fontSize: 11.5, color: 'var(--fg)' }}>{user.full_name}</p>
+                <p className="truncate" style={{ fontSize: 11.5, color: 'hsl(var(--foreground))' }}>{user.full_name}</p>
                 <p className="num truncate" style={{ fontSize: 10, color: 'hsl(var(--muted-foreground))' }}>{user.phone}</p>
               </div>
               <div className="flex items-center gap-1">

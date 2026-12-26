@@ -132,7 +132,7 @@ function ManualAdd({ examId, onSaved }: { examId: string; onSaved: () => void })
         value={prompt} onChange={(e) => setPrompt(e.target.value)}
         placeholder="نص السؤال" rows={4}
         className="mt-3 w-full rounded-2xl p-3 outline-none"
-        style={{ background: 'var(--card-fill)', color: 'var(--fg)', fontSize: 13.5, border: '1px solid rgba(255,255,255,.08)' }}
+        style={{ background: 'var(--card-fill)', color: 'hsl(var(--foreground))', fontSize: 13.5, border: '1px solid rgba(255,255,255,.08)' }}
       />
 
       {kind === 'mcq' ? (
@@ -146,7 +146,7 @@ function ManualAdd({ examId, onSaved }: { examId: string; onSaved: () => void })
               <input value={o} onChange={(e) => setOptions((list) => list.map((v, j) => (j === i ? e.target.value : v)))}
                 placeholder={`الاختيار ${['الأول', 'التاني', 'التالت', 'الرابع'][i]}`}
                 className="h-11 flex-1 rounded-2xl px-3 outline-none"
-                style={{ background: 'var(--card-fill)', color: 'var(--fg)', fontSize: 13, border: '1px solid rgba(255,255,255,.08)' }} />
+                style={{ background: 'var(--card-fill)', color: 'hsl(var(--foreground))', fontSize: 13, border: '1px solid rgba(255,255,255,.08)' }} />
             </div>
           ))}
           <p className="type-caption" style={{ color: 'hsl(var(--muted-foreground))' }}>دوس على الحرف اللي جنب الإجابة الصح.</p>
@@ -164,7 +164,7 @@ function ManualAdd({ examId, onSaved }: { examId: string; onSaved: () => void })
         <input value={answer} onChange={(e) => setAnswer(e.target.value)}
           placeholder={kind === 'qa' ? 'اكتب الإجابة اللي الطالب هيقارن بيها' : 'الإجابة النموذجية (اختياري)'}
           className="mt-2 h-12 w-full rounded-2xl px-3 outline-none"
-          style={{ background: 'var(--card-fill)', color: 'var(--fg)', fontSize: 13, border: '1px solid rgba(255,255,255,.08)' }} />
+          style={{ background: 'var(--card-fill)', color: 'hsl(var(--foreground))', fontSize: 13, border: '1px solid rgba(255,255,255,.08)' }} />
       )}
 
       <button type="button" onClick={save} disabled={busy} className="mt-3 h-12 w-full rounded-2xl font-bold"
@@ -290,7 +290,7 @@ export function SanadImportQuestions({ examId }: { examId: string }) {
             <span
               className="truncate"
               style={{
-                color: accent ? '#fff' : 'var(--fg)',
+                color: accent ? '#fff' : 'hsl(var(--foreground))',
                 fontSize: 14,
                 fontWeight: 700,
                 opacity: collapsed ? 0 : 1,
@@ -373,7 +373,7 @@ export function SanadImportQuestions({ examId }: { examId: string }) {
               {result.questions.slice(0, 40).map((q: ParsedQuestion, i: number) => (
                 <li key={i} className="rounded-2xl p-3" style={{ background: 'var(--card-fill)' }}>
                   <div className="flex items-start justify-between gap-2">
-                    <p className="type-body" style={{ color: 'var(--fg)' }}>{q.prompt}</p>
+                    <p className="type-body" style={{ color: 'hsl(var(--foreground))' }}>{q.prompt}</p>
                     <span className="shrink-0 rounded-full px-2 py-0.5" style={{ background: 'var(--raised-fill)', fontSize: 10, color: 'hsl(var(--muted-foreground))' }}>
                       {KIND_LABEL[q.kind] ?? q.kind}
                     </span>
@@ -403,7 +403,7 @@ export function SanadImportQuestions({ examId }: { examId: string }) {
             ) : null}
 
             <div className="mt-5 flex gap-2 pb-2">
-              <button type="button" onClick={() => { setPhase('idle'); setResult(null); }} className="h-12 flex-1 rounded-2xl" style={{ border: '1px solid rgba(255,255,255,.16)', color: 'var(--fg)' }}>
+              <button type="button" onClick={() => { setPhase('idle'); setResult(null); }} className="h-12 flex-1 rounded-2xl" style={{ border: '1px solid rgba(255,255,255,.16)', color: 'hsl(var(--foreground))' }}>
                 إلغاء
               </button>
               <button type="button" onClick={save} className="h-12 flex-1 rounded-2xl font-bold" style={{ background: 'hsl(var(--accent))', color: '#fff' }}>
