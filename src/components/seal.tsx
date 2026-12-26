@@ -1,7 +1,13 @@
 import { BRAND } from '@/lib/brand';
 /* ختم سند — the ring, and his S inside it. The path is his mark, traced once
    from the file he sent and kept as a path so it renders at any size. */
+/* KEWEX has no mark of its own - every icon in the repo, back through v3, is this
+   same S. Until he gives it one, a KEWEX build shows no mark at all: the wrong
+   mark is worse than none, because it is what he recognises at a glance. */
+const HAS_OWN_MARK = BRAND.id !== 'kewex';
+
 export function Seal({ className = "", markClassName = "", size = 96 }: { className?: string; markClassName?: string; size?: number }) {
+  if (!HAS_OWN_MARK) return null;
   return (
     <svg viewBox="0 0 100 100" width={size} height={size} className={className} aria-label={BRAND.name} role="img">
       <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" strokeWidth="3.2" />
@@ -20,6 +26,7 @@ export function Seal({ className = "", markClassName = "", size = 96 }: { classN
 
 /* the mark alone, for the small lockup */
 export function Mark({ className = "", size = 16 }: { className?: string; size?: number }) {
+  if (!HAS_OWN_MARK) return null;
   return (
     <svg viewBox="0 -19.75 174.12 206.51" width={size} height={(size * 206.51) / 174.12} className={className} aria-hidden="true">
       <path d="M76.37 -19.75C80.12 -19.75 90.71 -20.75 98.87 -19.75C107.04 -18.75 118.37 -16.25 125.37 -13.75C132.37 -11.25 136.91 -8.21 140.87 -4.75C144.83 -1.29 147.71 2.62 149.12 7.00C150.54 11.38 150.08 18.04 149.37 21.50C148.66 24.96 146.91 25.92 144.87 27.75C142.83 29.58 140.46 31.67 137.12 32.50C133.79 33.33 130.16 34.67 124.87 32.75C119.58 30.83 110.62 23.25 105.37 21.00C100.12 18.75 97.54 18.71 93.37 19.25C89.21 19.79 83.16 22.00 80.37 24.25C77.58 26.50 76.62 29.33 76.62 32.75C76.62 36.17 77.71 41.00 80.37 44.75C83.04 48.50 81.87 49.71 92.62 55.25C103.37 60.79 134.46 73.00 144.87 78.00C155.29 83.00 151.25 81.42 155.12 85.25C159.00 89.08 164.96 95.25 168.12 101.00C171.29 106.75 173.58 112.46 174.12 119.75C174.66 127.04 173.50 137.83 171.37 144.75C169.25 151.67 165.41 156.83 161.37 161.25C157.33 165.67 153.04 169.25 147.12 171.25C141.21 173.25 131.16 173.75 125.87 173.25C120.58 172.75 118.37 170.42 115.37 168.25C112.37 166.08 109.66 162.92 107.87 160.25C106.08 157.58 105.16 155.83 104.62 152.25C104.08 148.67 103.50 143.67 104.62 138.75C105.75 133.83 110.16 127.42 111.37 122.75C112.58 118.08 113.04 115.21 111.87 110.75C110.71 106.29 109.54 101.25 104.37 96.00C99.21 90.75 91.66 84.92 80.87 79.25C70.08 73.58 48.12 66.21 39.62 62.00C31.12 57.79 32.75 57.21 29.87 54.00C27.00 50.79 24.04 46.62 22.37 42.75C20.71 38.88 20.04 34.67 19.87 30.75C19.71 26.83 19.75 23.88 21.37 19.25C23.00 14.62 24.83 8.29 29.62 3.00C34.41 -2.29 42.33 -8.71 50.12 -12.50C57.91 -16.29 72.00 -18.54 76.37 -19.75C80.75 -20.96 72.62 -19.75 76.37 -19.75Z" fill="currentColor" />
