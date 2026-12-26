@@ -206,6 +206,16 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
         </div>
       </section>
 
+      <section className="glass gloss relative mt-10 overflow-hidden rounded-[28px] p-5">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h2 className="heading-glow font-display text-[19px] font-black text-ivory">الأجهزة المفتوحة</h2>
+            <p className="mt-1.5 text-[11.5px] leading-6 text-muted">الجلسات اللي داخلة بحسابك دلوقتي. اقفل أي جهاز مش عارفه.</p>
+          </div>
+        </div>
+        <SessionList sessions={sessionCards} />
+      </section>
+
       <CharacterPicker initial={(profile[0]?.avatar_options as Record<string, string> | null) ?? null} seed={user.id} />
 
       <PasskeySettings />
