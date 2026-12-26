@@ -10,7 +10,7 @@ export async function SanadHeader({ line, loading, error }: { line: string; load
   // This strip is on every student screen: it has to say their name, not a
   // name written into the component.
   const me = await getSessionUser().catch(() => null);
-  const who = displayName(me?.full_name ?? '') || 'صاحبك';
+  const who = displayName(me?.full_name ?? '');
   return (
     <div className="flex items-center" style={{ height: 'var(--avatar)', gap: 'var(--sp-3)' }}>
       <span
@@ -28,7 +28,7 @@ export async function SanadHeader({ line, loading, error }: { line: string; load
             {error ? 'مش عارف العدد دلوقتي' : line}
           </p>
         )}
-        <p className="type-title mt-0.5 truncate" style={{ color: '#FFFFFF' }}>أهلاً، {who}</p>
+        <p className="type-title mt-0.5 truncate" style={{ color: '#FFFFFF' }}>{who ? `أهلاً، ${who}` : 'أهلاً بك'}</p>
       </div>
       <div className="flex shrink-0 items-center" style={{ gap: 'var(--gap-actions)' }}>
         <button
