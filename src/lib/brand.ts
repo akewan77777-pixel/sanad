@@ -65,7 +65,10 @@ const BRANDS: Record<BrandId, Brand> = {
 };
 
 function pick(): BrandId {
-  const raw = (process.env.APP_BRAND || '').trim().toLowerCase();
+  // The client bundle only ever receives NEXT_PUBLIC_* variables, so a brand read
+  // inside a client component would otherwise fall back to سند in a KEWEX build.
+  // Both are set to the same value at deploy time; either one decides the build.
+  const raw = (process.env.NEXT_PUBLIC_APP_BRAND || process.env.APP_BRAND || '').trim().toLowerCase();
   return raw === 'kewex' ? 'kewex' : 'sanad';
 }
 
