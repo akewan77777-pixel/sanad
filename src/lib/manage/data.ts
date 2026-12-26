@@ -185,3 +185,16 @@ export async function addFileToSubject(
   if (!row) throw new Error('insert failed');
   return row.id;
 }
+
+/** Sign-ups per day, from the student rows themselves: fourteen days, oldest
+ *  first, zero-filled by generate_series so a gap is a gap and not a missing bar. */
+export async function signupsPerDay(days = 14) {
+  return q<{ day: string; n: number }>(
+    `select to_char(d.day, 'YYYY-MM-DD') as day, count(u.id)::int as n
+       from generate_series(current_date - ($1::int - 1), current_date, interval '1 day') as d(day)
+       left join commerce.users u
+         on u.created_at >= d.day and u.created_at < d.day + interval '1 day' and u.role = 'student'
+      group by d.day order by d.day`,
+    [days],
+  ).catch(() => []);
+}

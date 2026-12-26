@@ -1,6 +1,7 @@
 import { AdminShell } from '@/components/sanad-admin/shell';
 import { AddSubject } from '@/components/sanad-admin/add-subject';
-import { listSubjects } from '@/lib/manage/data';
+import { SignupsChart } from '@/components/sanad-admin/signups-chart';
+import { listSubjects, signupsPerDay } from '@/lib/manage/data';
 import { ar } from '@/lib/manage/ar';
 
 export const dynamic = 'force-dynamic';
@@ -9,11 +10,15 @@ export const dynamic = 'force-dynamic';
 export default async function Page({ searchParams }: { searchParams: Promise<{ v?: string }> }) {
   const { v } = await searchParams;
   const variant = v === 'a' || v === 'b' ? v : undefined;
-  const subjects = await listSubjects();
+  const [subjects, signups] = await Promise.all([listSubjects(), signupsPerDay(14)]);
   return (
     <AdminShell active="المواد" variant={variant}>
       <h1 className="sx-title">المواد</h1>
       <p className="sx-sub">كل مادة فيها محاضراتها وملفاتها واختباراتها. افتح مادة عشان تضيف فيها.</p>
+
+      <div className="sx-section">
+        <SignupsChart days={signups} />
+      </div>
 
       <div className="sx-section">
         <p className="sx-label">المواد ({ar(subjects.length)})</p>
