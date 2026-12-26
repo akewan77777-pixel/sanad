@@ -4,10 +4,10 @@ import { useActionState } from 'react';
 import { savePerms, type Act } from '@/app/manage/actions';
 import type { Perms } from '@/lib/manage/perms';
 
-const ROWS: { key: keyof Perms; label: string }[] = [
-  { key: 'materials', label: 'المواد' },
-  { key: 'students', label: 'الطلاب' },
-  { key: 'exams', label: 'الامتحانات' },
+const ROWS: { key: keyof Perms; label: string; hint: string }[] = [
+  { key: 'materials', label: 'المواد', hint: 'يضيف مواد، ومحاضرات وملفات وامتحانات جواها' },
+  { key: 'students', label: 'الطلاب', hint: 'يشوف الطلاب، ويوقف حساب، ويحذفه' },
+  { key: 'exams', label: 'الامتحانات', hint: 'يعمل امتحان، ويصحح إجابات الطلاب' },
 ];
 
 /** One lower admin, three switches. Saving writes the row the server reads. */
@@ -20,15 +20,18 @@ export function AdminPerms({ id, name, handle, perms }: { id: string; name: stri
         <p className="sx-name">{name}</p>
         <p className="sx-meta">{handle}</p>
       </div>
-      <div style={{ display: 'grid', gap: 10, width: '100%', marginTop: 12 }}>
-        {ROWS.map(({ key, label }) => (
-          <label key={key} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-            <span className="sx-meta" style={{ margin: 0 }}>{label}</span>
-            <input type="checkbox" name={key} defaultChecked={perms[key]} style={{ width: 20, height: 20, accentColor: '#3A5BB8' }} />
+      <div style={{ width: '100%', marginTop: 14 }}>
+        {ROWS.map(({ key, label, hint }) => (
+          <label key={key} className="sx-perm">
+            <span className="sx-perm-txt">
+              <b>{label}</b>
+              <span>{hint}</span>
+            </span>
+            <input type="checkbox" name={key} className="sx-check" defaultChecked={perms[key]} aria-label={label} />
           </label>
         ))}
       </div>
-      <button className="sx-btn quiet" type="submit" disabled={busy} style={{ marginTop: 12 }}>
+      <button className="sx-btn" type="submit" disabled={busy} style={{ marginTop: 16, width: '100%' }}>
         {busy ? 'بيحفظ…' : 'احفظ الصلاحيات'}
       </button>
       {state ? (

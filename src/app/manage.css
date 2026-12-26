@@ -117,3 +117,30 @@ nextjs-portal { display: none !important; }
   border-color: rgba(255, 255, 255, .16);
   box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 14px 30px -18px rgba(58, 91, 184, .85);
 }
+
+/* سند's own permission control: drawn here, no browser default anywhere in it.
+   A real checkbox underneath so the form and the keyboard still work. */
+.sx-perm {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 12px 0; border-top: 1px solid var(--sx-line);
+}
+.sx-perm:first-of-type { border-top: 0; }
+.sx-perm-txt { min-width: 0; }
+.sx-perm-txt b { display: block; font-size: 13.5px; font-weight: 700; color: var(--sx-ink); }
+.sx-perm-txt span { display: block; margin-top: 3px; font-size: 11.5px; line-height: 1.7; color: var(--sx-muted); }
+.sx-check {
+  appearance: none; -webkit-appearance: none; flex: none;
+  width: 48px; height: 28px; border-radius: 999px; margin: 0;
+  background: var(--sx-raise); border: 1px solid var(--sx-line-strong);
+  position: relative; cursor: pointer;
+  transition: background .22s cubic-bezier(.22,.75,.2,1), border-color .22s ease;
+}
+.sx-check::after {
+  content: ''; position: absolute; top: 3px; right: 3px;
+  width: 20px; height: 20px; border-radius: 999px;
+  background: var(--sx-faint);
+  transition: transform .22s cubic-bezier(.22,.75,.2,1), background .22s ease;
+}
+.sx-check:checked { background: var(--sx-blue-soft); border-color: var(--sx-blue-line); }
+.sx-check:checked::after { transform: translateX(-20px); background: var(--sx-accent, var(--sx-blue)); }
+.sx-check:focus-visible { outline: 2px solid var(--sx-blue-line); outline-offset: 3px; }
