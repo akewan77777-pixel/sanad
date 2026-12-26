@@ -51,7 +51,7 @@ const GROUPS: { label: string | null; items: { href: string; label: string; Icon
   },
 ];
 
-const OWNER_ONLY = ['/admin/students', '/admin/announcements', '/admin/reports', '/admin/admins', '/admin/audit', '/admin/settings'];
+export const OWNER_ONLY = ['/admin/students', '/admin/announcements', '/admin/reports', '/admin/admins', '/admin/audit', '/admin/settings'];
 
 export function SanadAdminNav({ scope, canAttempts = true }: { scope: string | null; canAttempts?: boolean }) {
   const pathname = usePathname() || '/admin';

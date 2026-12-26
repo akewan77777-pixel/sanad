@@ -35,7 +35,8 @@ export function SanadNav({ active = 'الرئيسية', area = 'student', hide =
         <div className="pointer-events-none absolute inset-x-0 flex justify-center" style={{ bottom: '6px' }} aria-hidden>
           <span className="sanad-home-bar" />
         </div>
-        <div className="absolute inset-x-0 bottom-0 grid grid-cols-5 items-center" style={{ height: 'var(--nav-h)' }}>
+        <div className="absolute inset-x-0 bottom-0 grid items-center"
+          style={{ height: 'var(--nav-h)', gridTemplateColumns: `repeat(${NAV.length}, minmax(0, 1fr))` }}>
           {NAV.map(({ label, Icon, href }) => {
             const on = label === active;
             const ink = on ? 'hsl(var(--accent))' : 'hsl(var(--muted-foreground))';

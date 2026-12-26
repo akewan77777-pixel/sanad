@@ -9,7 +9,7 @@ import { NavProgress } from '../../components/nav-progress';
 import { LogoutButton } from '../../components/logout-button';
 import { ThemeToggle } from '../../components/theme-toggle';
 import { Home } from '../../components/icons/Home';
-import { SanadAdminNav } from '../../components/sanad/admin-nav';
+import { SanadAdminNav, OWNER_ONLY } from '../../components/sanad/admin-nav';
 import '../sanad.css';
 
 export const dynamic = 'force-dynamic';
@@ -83,7 +83,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
       <NavProgress />
       <div className="lg:hidden">
-        <SanadNav area="admin" active="نظرة عامة" hide={user.admin_scope === 'owner' ? [] : ['/admin/admins']} />
+        <SanadNav area="admin" active="نظرة عامة" hide={user.admin_scope === 'owner' ? [] : OWNER_ONLY} />
       </div>
     </div>
   );
