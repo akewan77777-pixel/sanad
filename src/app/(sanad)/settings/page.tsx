@@ -19,6 +19,7 @@ import {
 } from '../../../components/settings/lazy-widgets';
 import { PushToggle } from '../../../components/push-toggle';
 import { TelegramLinkCard } from '../../../components/telegram-link-card';
+import { InstallRow } from '../../../components/install-row';
 import { WhatsappLogo } from '../../../components/icons/WhatsappLogo';
 import { botUsername, telegramConfigured } from '../../../lib/telegram';
 import { BellRinging } from '../../../components/icons/BellRinging';
@@ -205,6 +206,8 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
           </form>
         </div>
       </section>
+
+      <InstallRow />
 
       <section className="glass gloss relative mt-10 overflow-hidden rounded-[28px] p-5">
         <div className="flex items-start justify-between gap-3">

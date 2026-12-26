@@ -1,12 +1,35 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { Download } from './icons/Download';
 import { Mark } from './brand';
 
 type BipEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
 
 const DISMISS_KEY = 'kewex:install-dismissed:v1';
+/** Set the first time a student opens a lecture, a material or a test. */
+const USED_KEY = 'kewex:used:v1';
+/** Screens whose only job is to get the student in; the sheet never covers them. */
+const ENTRY = new Set(['/', '/sign-up', '/login', '/signin', '/forgot', '/reset']);
+/** The thing they just opened: never interrupted either. */
+function isContent(path: string) {
+  return /^\/(library|videos)\/[^/]+\/?$/.test(path) || /^\/exams\/[^/]+/.test(path);
+}
+function readFlag(key: string) {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+function writeFlag(key: string, value: string) {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    /* private mode: nothing is remembered, which is the safe side for a prompt */
+  }
+}
 
 function isStandalone() {
   if (typeof window === 'undefined') return false;
@@ -28,39 +51,48 @@ export function InstallModal() {
   const [ios, setIos] = useState(false);
   const [busy, setBusy] = useState(false);
   const cta = useRef<HTMLButtonElement | null>(null);
+  const pathname = usePathname() || '/';
 
+  // The browser's own install dialog, captured whenever Chrome offers it.
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    if (isStandalone()) return;
-    let dismissed = false;
-    try {
-      dismissed = window.localStorage.getItem(DISMISS_KEY) === '1';
-    } catch {
-      dismissed = false;
-    }
-    if (dismissed) return;
-
-    const ua = window.navigator.userAgent;
-    const isIos = /iPad|iPhone|iPod/.test(ua) || (ua.includes('Macintosh') && 'ontouchend' in document);
-    setIos(isIos);
-
-    let timer: number | undefined;
     const onPrompt = (e: Event) => {
       e.preventDefault();
       setEvt(e as BipEvent);
-      // let the page settle before covering it
-      timer = window.setTimeout(() => setOpen(true), 1400);
     };
+    const ua = window.navigator.userAgent;
+    setIos(/iPad|iPhone|iPod/.test(ua) || (ua.includes('Macintosh') && 'ontouchend' in document));
     window.addEventListener('beforeinstallprompt', onPrompt);
-
-    // iOS never fires the event: offer the steps once, on the first visit
-    if (isIos) timer = window.setTimeout(() => setOpen(true), 2200);
-
-    return () => {
-      window.removeEventListener('beforeinstallprompt', onPrompt);
-      if (timer) window.clearTimeout(timer);
-    };
+    return () => window.removeEventListener('beforeinstallprompt', onPrompt);
   }, []);
+
+  // Asked for by hand, from the quiet row in settings: opens wherever they are.
+  useEffect(() => {
+    const ask = () => setOpen(true);
+    window.addEventListener('kewex:install', ask);
+    return () => window.removeEventListener('kewex:install', ask);
+  }, []);
+
+  /**
+   * When the invitation is allowed to interrupt.
+   * Never on the entry screens, never over the lecture or test they just opened,
+   * and not before they have opened anything at all - the promise only means
+   * something once they have seen what the app does.
+   */
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (isStandalone()) return;
+
+    if (isContent(pathname)) {
+      writeFlag(USED_KEY, '1');
+      return;
+    }
+    if (ENTRY.has(pathname)) return;
+    if (readFlag(DISMISS_KEY) === '1') return;
+    if (readFlag(USED_KEY) !== '1') return;
+
+    const timer = window.setTimeout(() => setOpen(true), 1400);
+    return () => window.clearTimeout(timer);
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -80,11 +112,7 @@ export function InstallModal() {
 
   function close() {
     setOpen(false);
-    try {
-      window.localStorage.setItem(DISMISS_KEY, '1');
-    } catch {
-      /* private mode: just close for this visit */
-    }
+    writeFlag(DISMISS_KEY, '1');
   }
 
   async function install() {
@@ -127,13 +155,15 @@ export function InstallModal() {
             : 'يفتح على طول من الشاشة الرئيسية، من غير شريط المتصفح.'}
         </p>
 
-        {ios && !evt ? (
+        {!evt ? (
           <ol className="mx-auto mt-4 max-w-[36ch] space-y-2 text-right text-[12px] leading-6 text-[#d6d1ea]">
             <li>
-              <span className="text-[#9a94b5]">1.</span> اضغط زر المشاركة في سفاري (المربع اللي فوقه سهم).
+              <span className="text-[#9a94b5]">1.</span>{' '}
+              {ios ? 'اضغط زر المشاركة في سفاري (المربع اللي فوقه سهم).' : 'افتح قائمة المتصفح (⋮ أو المشاركة).'}
             </li>
             <li>
-              <span className="text-[#9a94b5]">2.</span> اختار «إضافة إلى الشاشة الرئيسية».
+              <span className="text-[#9a94b5]">2.</span>{' '}
+              {ios ? 'اختار «إضافة إلى الشاشة الرئيسية».' : 'اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».'}
             </li>
             <li>
               <span className="text-[#9a94b5]">3.</span> اضغط «إضافة» — وهتلاقي سند مع تطبيقاتك.
