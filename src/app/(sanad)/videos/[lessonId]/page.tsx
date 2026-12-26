@@ -1,30 +1,25 @@
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft } from '../../../../components/icons/ArrowLeft';
 import { requireUser } from '../../../../lib/session';
 import { one, q } from '../../../../lib/db';
 import nextDynamic from 'next/dynamic';
 
 const LectureStudio = nextDynamic(() => import('../../../../components/lecture-studio').then((m) => m.LectureStudio), {
-  loading: () => <div className="sand mt-4 aspect-video rounded-[26px]" />,
+  loading: () => <div className="skel" style={{ aspectRatio: '16 / 9', borderRadius: 'var(--r-tile)' }} />,
 });
+import { Back, Screen } from '../../../../components/sanad/ui';
 
 export const dynamic = 'force-dynamic';
 
+/* المحاضرة — presentation only. The same three queries (the lesson, the subject's
+   other lessons with completion, the student's position and notes) and the same
+   LectureStudio component. Only the chrome above the player is new. */
 export default async function LessonPage({ params }: { params: Promise<{ lessonId: string }> }) {
   const { lessonId } = await params;
   const user = await requireUser();
 
   const lesson = await one<{
-    id: string;
-    title: string;
-    description: string | null;
-    video_url: string | null;
-    provider: string;
-    subject_name: string;
-    subject_slug: string;
-    accent: string;
-    duration_seconds: number | null;
+    id: string; title: string; description: string | null; video_url: string | null; provider: string;
+    subject_name: string; subject_slug: string; accent: string; duration_seconds: number | null;
   }>(
     `select l.id, l.title, l.description, l.video_url, l.provider, l.duration_seconds, s.name_ar as subject_name, s.slug as subject_slug, s.accent
        from commerce.lessons l
@@ -56,30 +51,36 @@ export default async function LessonPage({ params }: { params: Promise<{ lessonI
   );
 
   return (
-    <div className="mx-auto max-w-[1240px]">
-      <Link
-        href={`/subjects/${lesson.subject_slug}`}
-        className="inline-flex items-center gap-1.5 text-[12px] text-muted transition-colors hover:text-ivory dark:hover:text-ivory"
-      >
-        <ArrowLeft className="h-3.5 w-3.5 rotate-180" strokeWidth={1.8} /> {lesson.subject_name}
-      </Link>
-      <div className="mt-5">
-        <LectureStudio
-          lesson={{
-            id: lesson.id,
-            title: lesson.title,
-            description: lesson.description,
-            video_url: lesson.video_url,
-            provider: lesson.provider,
-            duration_seconds: lesson.duration_seconds,
-          }}
-          items={items.map((i) => ({ ...i, completed: Boolean(i.completed) }))}
-          initialPosition={progress?.position_seconds ?? 0}
-          initialWatched={progress?.watched_seconds ?? 0}
-          initialNoteList={noteRows}
-          accent={lesson.accent}
-        />
-      </div>
+    <div data-palette="blue" className="sanad-page min-h-dvh" style={{ background: 'var(--ground)' }}>
+      <Screen bottom="none">
+        <div className="ref-rise">
+          <Back href={`/subjects/${lesson.subject_slug}`} title={lesson.title} sub={lesson.subject_name} />
+        </div>
+
+        {lesson.description && (
+          <p className="type-caption mt-[var(--sp-3)]" style={{ color: 'rgba(255,255,255,.6)', lineHeight: 1.6 }}>
+            {lesson.description}
+          </p>
+        )}
+
+        <div className="ref-rise ref-rise-2" style={{ marginTop: 'var(--sp-4)', paddingBottom: 'var(--sp-6)' }}>
+          <LectureStudio
+            lesson={{
+              id: lesson.id,
+              title: lesson.title,
+              description: lesson.description,
+              video_url: lesson.video_url,
+              provider: lesson.provider,
+              duration_seconds: lesson.duration_seconds,
+            }}
+            items={items.map((i) => ({ ...i, completed: Boolean(i.completed) }))}
+            initialPosition={progress?.position_seconds ?? 0}
+            initialWatched={progress?.watched_seconds ?? 0}
+            initialNoteList={noteRows}
+            accent={lesson.accent}
+          />
+        </div>
+      </Screen>
     </div>
   );
 }
