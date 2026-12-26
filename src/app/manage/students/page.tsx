@@ -1,6 +1,7 @@
 import { AdminShell } from '@/components/sanad-admin/shell';
 import { StudentRow } from '@/components/sanad-admin/student-row';
 import { listStudents } from '@/lib/manage/data';
+import { ar } from '@/lib/manage/ar';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,7 +14,7 @@ export default async function Page() {
       <p className="sx-sub">كل حساب سجّل بنفسه. تعطيل الحساب بيمنع الدخول، والحذف بيشيل بياناته معاه.</p>
 
       <div className="sx-section">
-        <p className="sx-label">الحسابات ({students.length})</p>
+        <p className="sx-label">الحسابات ({ar(students.length)})</p>
         <div className="sx-panel mt-2">
           {students.length === 0 ? (
             <div className="sx-empty"><p>مفيش طلاب لسه. أول ما حد يسجّل من التطبيق هيظهر هنا باسمه ورقمه.</p></div>

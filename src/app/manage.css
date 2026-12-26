@@ -21,7 +21,14 @@
   background: var(--sx-ground);
   color: var(--sx-ink);
   min-height: 100svh;
-  font-family: 'SanadText', ui-sans-serif, system-ui, sans-serif;
+  /* The type, as two tokens so the whole panel switches in one line.
+     Thmanyah now; Alexandria is the licensed fallback and is one edit away:
+     --sx-font-text: 'SanadText', ui-sans-serif, system-ui, sans-serif;
+     --sx-font-display: 'SanadDisplay', serif;
+     Alexandria ships with its OFL licence file in public/fonts/alexandria-OFL.txt. */
+  --sx-font-text: 'Thmanyah Text AR', 'SanadText', ui-sans-serif, system-ui, sans-serif;
+  --sx-font-display: 'Thmanyah Display AR', 'SanadDisplay', serif;
+  font-family: var(--sx-font-text);
   -webkit-font-smoothing: antialiased;
 }
 /* one calm glow, no shine: a wide, very low radial behind the header only */
@@ -33,9 +40,9 @@
 .sx-wrap { position: relative; z-index: 1; width: 100%; max-width: 480px; margin-inline: auto; padding: 20px 18px 40px; }
 .sx-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 4px 18px; }
 .sx-brand { display: flex; align-items: center; gap: 10px; }
-.sx-brand b { font-family: 'SanadDisplay', system-ui, sans-serif; font-weight: 900; font-size: 17px; letter-spacing: -.01em; }
+.sx-brand b { font-family: var(--sx-font-display); font-weight: 900; font-size: 17px; letter-spacing: -.01em; }
 .sx-brand span { font-size: 11px; color: var(--sx-faint); letter-spacing: .16em; }
-.sx-title { font-family: 'SanadDisplay', system-ui, sans-serif; font-weight: 900; font-size: 27px; line-height: 1.35; letter-spacing: -.02em; }
+.sx-title { font-family: var(--sx-font-display); font-weight: 900; font-size: 27px; line-height: 1.35; letter-spacing: -.02em; }
 .sx-sub { margin-top: 6px; font-size: 12.5px; line-height: 1.9; color: var(--sx-muted); }
 .sx-section { margin-top: 22px; }
 .sx-label { font-size: 11px; letter-spacing: .14em; color: var(--sx-faint); }
@@ -49,7 +56,7 @@
 .sx-row { display: flex; align-items: center; gap: 12px; padding: 15px 16px; }
 .sx-row + .sx-row { border-top: 1px solid var(--sx-line); }
 .sx-row .grow { min-width: 0; flex: 1; }
-.sx-name { font-size: 14px; font-weight: 700; }
+.sx-name { font-size: 14px; font-weight: 700; font-family: var(--sx-font-text); }
 .sx-meta { margin-top: 3px; font-size: 11.5px; color: var(--sx-muted); }
 .sx-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -144,3 +151,6 @@ nextjs-portal { display: none !important; }
 .sx-check:checked { background: var(--sx-blue-soft); border-color: var(--sx-blue-line); }
 .sx-check:checked::after { transform: translateX(-20px); background: var(--sx-accent, var(--sx-blue)); }
 .sx-check:focus-visible { outline: 2px solid var(--sx-blue-line); outline-offset: 3px; }
+
+/* figures: the display face, and always Arabic-Indic digits */
+.sx-num { font-family: var(--sx-font-display); font-variant-numeric: tabular-nums; }

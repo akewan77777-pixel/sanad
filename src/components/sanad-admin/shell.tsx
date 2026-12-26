@@ -12,7 +12,7 @@ const NAV = [
 
 export function AdminShell({ active, variant, children }: { active: string; variant?: 'a' | 'b'; children: React.ReactNode }) {
   return (
-    <div className="sx" data-variant={variant}>
+    <div className="sx" data-variant={variant ?? 'b'}>
       <div className="sx-glow" aria-hidden />
       <div className="sx-wrap">
         <header className="sx-head">

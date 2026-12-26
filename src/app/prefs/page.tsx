@@ -5,7 +5,7 @@ import '../manage.css';
 /** إعدادات الطالب في سند: أربعة أشياء، وكل واحدة ليها شغل حقيقي. */
 export default function Page() {
   return (
-    <div className="sx">
+    <div className="sx" data-variant="b">
       <div className="sx-glow" aria-hidden />
       <div className="sx-wrap">
         <header className="sx-head">

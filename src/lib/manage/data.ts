@@ -107,10 +107,12 @@ export async function deleteStudent(id: string): Promise<number> {
 }
 
 export async function publishAnnouncement(title: string, body: string, published: boolean): Promise<string> {
-  // published=false is the rehearsal: the row exists but no student's feed shows it
+  // The table has no published flag: a message is live once its publish_at has
+  // passed. The rehearsal is therefore a date far enough away that nothing shows
+  // it, and the real publish is now().
   const row = await one<{ id: string }>(
-    `insert into commerce.announcements (title, body, publish_at, is_published)
-     values ($1, $2, now(), $3) returning id`,
+    `insert into commerce.announcements (title, body, audience, publish_at)
+     values ($1, $2, 'all', case when $3 then now() else now() + interval '100 years' end) returning id`,
     [title.trim(), body.trim(), published],
   );
   if (!row) throw new Error('insert failed');

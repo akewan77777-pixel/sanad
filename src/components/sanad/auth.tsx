@@ -1,6 +1,7 @@
 'use client';
 
 import { BRAND } from '@/lib/brand';
+import { western } from '@/lib/arabic-numerals';
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -42,7 +43,8 @@ function Field({ id, label, value, onChange, placeholder, ltr, type = 'text', di
           id={id}
           type={type}
           value={value}
-          onChange={(e) => onChange(digits ? e.target.value.replace(/\D/g, '').slice(0, 6) : e.target.value)}
+          // a code typed in Arabic-Indic digits is converted here, at the edge
+          onChange={(e) => onChange(digits ? western(e.target.value).replace(/\D/g, '').slice(0, 6) : e.target.value)}
           placeholder={placeholder}
           dir={ltr ? 'ltr' : undefined}
           inputMode={digits ? 'numeric' : ltr && type === 'email' ? 'email' : undefined}

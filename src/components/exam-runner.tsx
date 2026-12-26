@@ -1,5 +1,7 @@
 'use client';
 
+import { ar } from '@/lib/arabic-numerals';
+
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Check } from './icons/Check';
@@ -332,7 +334,7 @@ export function ExamRunner({
                 }}>
                 <Clock className="h-3.5 w-3.5" strokeWidth={2.2} />
                 <span className="sanad-fig" style={{ fontSize: 13, fontWeight: 700 }}>
-                  {String(mm).padStart(2, '0')}:{String(ss).padStart(2, '0')}
+                  {ar(String(mm).padStart(2, '0'))}:{ar(String(ss).padStart(2, '0'))}
                 </span>
               </span>
             ) : null}

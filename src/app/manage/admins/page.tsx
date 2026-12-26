@@ -2,6 +2,7 @@ import { AdminShell } from '@/components/sanad-admin/shell';
 import { AdminPerms } from '@/components/sanad-admin/admin-perms';
 import { listAdmins } from '@/lib/manage/data';
 import { permsOf, who } from '@/lib/manage/perms';
+import { ar } from '@/lib/manage/ar';
 
 export const dynamic = 'force-dynamic';
 
@@ -34,7 +35,7 @@ export default async function Page() {
       </div>
 
       <div className="sx-section">
-        <p className="sx-label">أدمن أصغر ({withPerms.length})</p>
+        <p className="sx-label">أدمن أصغر ({ar(withPerms.length)})</p>
         <div className="sx-panel mt-2">
           {withPerms.length === 0 ? (
             <div className="sx-empty"><p>مفيش أدمن أصغر لسه.</p></div>

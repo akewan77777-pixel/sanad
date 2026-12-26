@@ -1,6 +1,7 @@
 import { AdminShell } from '@/components/sanad-admin/shell';
 import { AddSubject } from '@/components/sanad-admin/add-subject';
 import { listSubjects } from '@/lib/manage/data';
+import { ar } from '@/lib/manage/ar';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,7 +16,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
       <p className="sx-sub">كل مادة فيها محاضراتها وملفاتها واختباراتها. افتح مادة عشان تضيف فيها.</p>
 
       <div className="sx-section">
-        <p className="sx-label">المواد ({subjects.length})</p>
+        <p className="sx-label">المواد ({ar(subjects.length)})</p>
         <div className="sx-panel mt-2">
           {subjects.length === 0 ? (
             <div className="sx-empty"><p>مفيش مواد لسه. أول مادة تتضاف من هنا هي اللي هتفتح للتطبيق.</p></div>
@@ -24,7 +25,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
               <a key={s.id} href={`/manage/subjects/${s.id}`} className="sx-row" style={{ textDecoration: 'none', color: 'inherit' }}>
                 <div className="grow">
                   <p className="sx-name">{s.name}</p>
-                  <p className="sx-meta">{s.lectures} محاضرة · {s.files} ملف · {s.exams} اختبار</p>
+                  <p className="sx-meta">{ar(s.lectures)} محاضرة · {ar(s.files)} ملف · {ar(s.exams)} اختبار</p>
                 </div>
                 <span className="sx-meta">{s.is_published ? 'منشورة' : 'مسودة'}</span>
               </a>

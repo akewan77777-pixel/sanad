@@ -2,6 +2,7 @@
 
 import { useActionState } from 'react';
 import { toggleStudent, removeStudent, type Act } from '@/app/manage/actions';
+import { arDate } from '@/lib/manage/ar';
 
 /** One student: the two things an owner actually does to an account. */
 export function StudentRow({ id, name, handle, active, created }: { id: string; name: string; handle: string; active: boolean; created: string }) {
@@ -13,7 +14,7 @@ export function StudentRow({ id, name, handle, active, created }: { id: string; 
       <span className={active ? 'sx-dot' : 'sx-dot off'} aria-hidden />
       <div className="grow">
         <p className="sx-name">{name}</p>
-        <p className="sx-meta">{handle} · {active ? 'شغّال' : 'موقوف'} · {created.slice(0, 10)}</p>
+        <p className="sx-meta">{handle} · {active ? 'شغّال' : 'موقوف'} · {arDate(created)}</p>
         {toggleState ? (
           <p className="sx-meta" style={{ color: toggleState.ok ? 'var(--sx-jade)' : 'var(--sx-danger)' }}>{toggleState.message}</p>
         ) : null}
