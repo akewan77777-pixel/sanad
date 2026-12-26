@@ -6,7 +6,7 @@ import { cookies } from 'next/headers';
 import { sha256 } from '../../../lib/auth';
 import { describeDevice } from '../../../lib/device';
 import { SessionList } from '../../../components/session-list';
-import { PageHeader } from '../../../components/page-header';
+import { SanadNav } from '../../../components/sanad-nav';
 import { ArrowLeft } from '../../../components/icons/ArrowLeft';
 import { Alert, Badge } from '../../../components/ui';
 import { ThemeSwitch } from '../../../components/theme-switch';
@@ -22,7 +22,7 @@ import { TelegramLinkCard } from '../../../components/telegram-link-card';
 import { WhatsappLogo } from '../../../components/icons/WhatsappLogo';
 import { botUsername, telegramConfigured } from '../../../lib/telegram';
 import { BellRinging } from '../../../components/icons/BellRinging';
-import { changePassword, markNotificationsRead, revokeSession, updateProfile } from './actions';
+import { changePassword, markNotificationsRead, revokeSession, updateProfile } from '@/app/(app)/settings/actions';
 
 export const dynamic = 'force-dynamic';
 
@@ -72,8 +72,12 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
   const unread = notifications.filter((n) => !n.read_at).length;
 
   return (
-    <div className="mx-auto max-w-[900px]" data-kx-slot="settings">
-      <PageHeader eyebrow="الإعدادات الشخصية" title="الإعدادات" description="بياناتك وأمان حسابك." />
+    <div data-palette="blue" className="sanad-page min-h-dvh" style={{ background: 'var(--ground)' }} data-kx-slot="settings">
+      <main className="relative mx-auto min-h-dvh w-full max-w-[430px] overflow-x-hidden" style={{ padding: 'var(--row-gap) var(--page-margin) calc(var(--nav-h) + var(--sp-4))' }}>
+      <div className="ref-rise" style={{ marginTop: 'var(--sp-5)' }}>
+        <h1 className="type-heading" style={{ color: '#FFFFFF' }}>الإعدادات</h1>
+        <p className="type-caption mt-[var(--sp-2)]" style={{ color: 'hsl(var(--muted-foreground))' }}>بياناتك وأمان حسابك.</p>
+      </div>
 
       {force || user.must_change_password ? (
         <div className="mt-6">
@@ -232,6 +236,8 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
       <div className="mt-10">
         <LogoutButton />
       </div>
+      <SanadNav active="الإعدادات" />
+      </main>
     </div>
   );
 }

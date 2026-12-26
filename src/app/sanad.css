@@ -433,3 +433,46 @@ nextjs-portal { display: none !important; }
 
 /* a placeholder is never mistaken for a value: one muted ink, everywhere */
 input::placeholder, textarea::placeholder { color: #6E6E6E; opacity: 1; }
+
+/* ── compatibility surfaces ───────────────────────────────────────────────────
+   A few screens join the new frame before their internals are redrawn. Inside
+   [data-palette], the old surface classes resolve to the system's fills, so a
+   page can take the identity without its markup being rewritten. Scoped: the old
+   app never sets the attribute and is untouched. Each entry goes away as its
+   screen is redrawn. */
+[data-palette] .glass,
+[data-palette] .glass-soft,
+[data-palette] .sand,
+[data-palette] .sand-flat,
+[data-palette] .sand-card,
+[data-palette] .sand-sculpt {
+  background: var(--card-fill) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255,255,255,.07);
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+[data-palette] .num { font-family: 'SanadFigures700', ui-sans-serif, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+[data-palette] .eyebrow { color: hsl(var(--muted-foreground)); font-size: var(--fs-micro); letter-spacing: 0; }
+[data-palette] .btn-primary,
+[data-palette] .lg-btn {
+  background: hsl(var(--accent)) !important;
+  background-image: none !important;
+  border-radius: var(--r-pill) !important;
+  box-shadow: none !important;
+  font-family: 'SanadBold', 'SanadDisplay', system-ui, sans-serif;
+}
+[data-palette] .chip {
+  background: var(--card-fill) !important;
+  border: 1px solid rgba(255,255,255,.10) !important;
+  border-radius: var(--r-pill) !important;
+}
+[data-palette] input:not([type='checkbox']):not([type='radio']),
+[data-palette] textarea,
+[data-palette] select {
+  background: var(--field-ink) !important;
+  border: 1px solid rgba(255,255,255,.10) !important;
+  border-radius: var(--r-tile) !important;
+  color: #FFFFFF !important;
+}
