@@ -1,0 +1,119 @@
+/* سند · الإدارة — its own material.
+   Deep black, one ivory action, a single muted jade for state, hairline rules.
+   Nothing here is shared with the KEWEX panel: different ground, different radii,
+   different type scale, different motion. */
+.sx {
+  --sx-ground: #07080A;
+  --sx-panel: #0D0F10;
+  --sx-raise: #121516;
+  --sx-line: rgba(255, 255, 255, .07);
+  --sx-line-strong: rgba(255, 255, 255, .14);
+  --sx-ink: #F3F1EB;
+  --sx-muted: #8B8C87;
+  --sx-faint: #5D5F5C;
+  --sx-jade: #7FC9AE;
+  /* سند's blue: deep and desaturated so it sits on the black without neon. */
+  --sx-blue: #3A5BB8;
+  --sx-blue-soft: rgba(58, 91, 184, .13);
+  --sx-blue-line: rgba(58, 91, 184, .42);
+  --sx-danger: #E4756B;
+  --sx-r: 20px;
+  background: var(--sx-ground);
+  color: var(--sx-ink);
+  min-height: 100svh;
+  font-family: 'SanadText', ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+/* one calm glow, no shine: a wide, very low radial behind the header only */
+.sx-glow {
+  position: fixed; inset: -20% -20% auto -20%; height: 420px; z-index: 0;
+  background: radial-gradient(60% 60% at 50% 0%, var(--sx-glow-ink, rgba(127, 201, 174, .10)) 0%, rgba(0,0,0,0) 70%);
+  pointer-events: none;
+}
+.sx-wrap { position: relative; z-index: 1; width: 100%; max-width: 480px; margin-inline: auto; padding: 20px 18px 40px; }
+.sx-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 4px 18px; }
+.sx-brand { display: flex; align-items: center; gap: 10px; }
+.sx-brand b { font-family: 'SanadDisplay', system-ui, sans-serif; font-weight: 900; font-size: 17px; letter-spacing: -.01em; }
+.sx-brand span { font-size: 11px; color: var(--sx-faint); letter-spacing: .16em; }
+.sx-title { font-family: 'SanadDisplay', system-ui, sans-serif; font-weight: 900; font-size: 27px; line-height: 1.35; letter-spacing: -.02em; }
+.sx-sub { margin-top: 6px; font-size: 12.5px; line-height: 1.9; color: var(--sx-muted); }
+.sx-section { margin-top: 22px; }
+.sx-label { font-size: 11px; letter-spacing: .14em; color: var(--sx-faint); }
+.sx-panel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255,255,255,.028) 0%, rgba(255,255,255,0) 42%), var(--sx-panel);
+  border: 1px solid var(--sx-line);
+  border-radius: var(--sx-r);
+  box-shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 18px 40px -28px rgba(0,0,0,.9);
+}
+.sx-row { display: flex; align-items: center; gap: 12px; padding: 15px 16px; }
+.sx-row + .sx-row { border-top: 1px solid var(--sx-line); }
+.sx-row .grow { min-width: 0; flex: 1; }
+.sx-name { font-size: 14px; font-weight: 700; }
+.sx-meta { margin-top: 3px; font-size: 11.5px; color: var(--sx-muted); }
+.sx-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 46px; padding-inline: 20px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+  background: var(--sx-ink); color: #08090A; border: 1px solid rgba(255,255,255,.55);
+  box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 10px 24px -16px rgba(243,241,235,.45);
+  transition: transform .18s cubic-bezier(.22,.75,.2,1), opacity .18s ease, box-shadow .18s ease;
+}
+.sx-btn:active { transform: scale(.97); }
+.sx-btn.ghost { background: transparent; color: var(--sx-ink); border-color: var(--sx-line-strong); }
+.sx-btn.quiet { background: transparent; color: var(--sx-muted); border-color: var(--sx-line); height: 38px; padding-inline: 14px; font-size: 12.5px; }
+.sx-btn.danger { background: transparent; color: var(--sx-danger); border-color: rgba(228, 117, 107, .35); height: 38px; padding-inline: 14px; font-size: 12.5px; }
+.sx-btn.block { width: 100%; }
+.sx-field { margin-top: 8px; }
+.sx-input, .sx-area {
+  width: 100%; background: var(--sx-raise); border: 1px solid var(--sx-line); border-radius: 14px;
+  padding: 13px 14px; font-size: 13.5px; color: var(--sx-ink); outline: none;
+  transition: border-color .18s ease;
+}
+.sx-input::placeholder, .sx-area::placeholder { color: var(--sx-faint); }
+.sx-input:focus, .sx-area:focus { border-color: rgba(127, 201, 174, .45); }
+.sx-area { min-height: 96px; resize: vertical; line-height: 1.9; }
+.sx-empty { padding: 30px 18px; text-align: center; }
+.sx-empty p { font-size: 13px; color: var(--sx-muted); line-height: 1.9; }
+.sx-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--sx-accent, var(--sx-jade)); box-shadow: 0 0 0 4px var(--sx-blue-soft); }
+.sx-dot.off { background: var(--sx-faint); box-shadow: none; }
+.sx-nav {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px; z-index: 5;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, rgba(7,8,10,.98) 55%, rgba(7,8,10,.6) 100%);
+  border-top: 1px solid var(--sx-line);
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+}
+.sx-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 9px 4px 7px; font-size: 11px; line-height: 1; color: var(--sx-faint); border-radius: 14px; transition: color .18s ease, background .18s ease; }
+.sx-nav a[data-on="1"] { color: var(--sx-ink); background: rgba(255,255,255,.045); }
+.sx-nav .glyph { width: 21px; height: 21px; flex: none; }
+.sx-chev { color: var(--sx-faint); flex: none; }
+.sx-row:active { background: rgba(255,255,255,.02); }
+.sx-spacer { height: calc(84px + env(safe-area-inset-bottom)); }
+.sx-switch { position: relative; width: 46px; height: 27px; border-radius: 999px; background: var(--sx-raise); border: 1px solid var(--sx-line-strong); }
+.sx-switch i { position: absolute; top: 3px; inset-inline-start: 3px; width: 19px; height: 19px; border-radius: 999px; background: var(--sx-muted); transition: transform .22s cubic-bezier(.22,.75,.2,1), background .22s ease; }
+.sx-switch[data-on="1"] { background: var(--sx-blue-soft); border-color: var(--sx-blue-line); }
+.sx-switch[data-on="1"] i { transform: translateX(-19px); background: var(--sx-accent, var(--sx-jade)); }
+.sx-sk { background: linear-gradient(90deg, rgba(255,255,255,.03), rgba(255,255,255,.06), rgba(255,255,255,.03)); border-radius: 8px; }
+
+/* the framework dev badge is hidden everywhere else in the app; it is not a control */
+nextjs-portal { display: none !important; }
+
+/* Variant A — the blue as accent only: glow, dot, switch. The action stays ivory. */
+.sx[data-variant="a"] {
+  --sx-accent: var(--sx-blue);
+  --sx-glow-ink: rgba(58, 91, 184, .16);
+  --sx-blue-soft: rgba(58, 91, 184, .16);
+}
+/* Variant B — the blue carries the action as well. */
+.sx[data-variant="b"] {
+  --sx-accent: var(--sx-blue);
+  --sx-glow-ink: rgba(58, 91, 184, .18);
+  --sx-blue-soft: rgba(58, 91, 184, .18);
+}
+.sx[data-variant="b"] .sx-btn:not(.quiet):not(.danger):not(.ghost) {
+  background: var(--sx-blue);
+  color: #F7F8FC;
+  border-color: rgba(255, 255, 255, .16);
+  box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 14px 30px -18px rgba(58, 91, 184, .85);
+}

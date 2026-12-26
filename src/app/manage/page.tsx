@@ -1,0 +1,42 @@
+import { AdminShell } from '@/components/sanad-admin/shell';
+import { AddSubject } from '@/components/sanad-admin/add-subject';
+import { listSubjects } from '@/lib/manage/data';
+
+export const dynamic = 'force-dynamic';
+
+/** المواد — the list, and the one action that matters: a new subject. */
+export default async function Page({ searchParams }: { searchParams: Promise<{ v?: string }> }) {
+  const { v } = await searchParams;
+  const variant = v === 'a' || v === 'b' ? v : undefined;
+  const subjects = await listSubjects();
+  return (
+    <AdminShell active="المواد" variant={variant}>
+      <h1 className="sx-title">المواد</h1>
+      <p className="sx-sub">كل مادة فيها محاضراتها وملفاتها واختباراتها. افتح مادة عشان تضيف فيها.</p>
+
+      <div className="sx-section">
+        <p className="sx-label">المواد ({subjects.length})</p>
+        <div className="sx-panel mt-2">
+          {subjects.length === 0 ? (
+            <div className="sx-empty"><p>مفيش مواد لسه. أول مادة تتضاف من هنا هي اللي هتفتح للتطبيق.</p></div>
+          ) : (
+            subjects.map((s) => (
+              <a key={s.id} href={`/manage/subjects/${s.id}`} className="sx-row" style={{ textDecoration: 'none', color: 'inherit' }}>
+                <div className="grow">
+                  <p className="sx-name">{s.name}</p>
+                  <p className="sx-meta">{s.lectures} محاضرة · {s.files} ملف · {s.exams} اختبار</p>
+                </div>
+                <span className="sx-meta">{s.is_published ? 'منشورة' : 'مسودة'}</span>
+              </a>
+            ))
+          )}
+        </div>
+      </div>
+
+      <div className="sx-section">
+        <p className="sx-label">مادة جديدة</p>
+        <AddSubject />
+      </div>
+    </AdminShell>
+  );
+}

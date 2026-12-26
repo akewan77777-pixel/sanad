@@ -1,0 +1,117 @@
+import { Pool } from 'pg';
+import { cookies } from 'next/headers';
+import { createHash } from 'node:crypto';
+
+/**
+ * سند · الإدارة — its own data layer.
+ *
+ * Nothing here comes from the KEWEX admin code: its own pool, its own session
+ * read, its own queries. The tables are the same because the database is the
+ * same shape, but no file is imported from that build.
+ */
+const g = globalThis as unknown as { __sxpool?: Pool };
+const pool =
+  g.__sxpool ??
+  new Pool({
+    connectionString: process.env.DATABASE_URL,
+    ssl: { rejectUnauthorized: false },
+    max: 3,
+    idleTimeoutMillis: 20_000,
+    connectionTimeoutMillis: 12_000,
+  });
+if (!g.__sxpool) g.__sxpool = pool;
+
+const q = async <T>(sql: string, params: unknown[] = []): Promise<T[]> =>
+  (await pool.query(sql, params as never[])).rows as T[];
+const one = async <T>(sql: string, params: unknown[] = []): Promise<T | null> =>
+  (await q<T>(sql, params))[0] ?? null;
+const run = async (sql: string, params: unknown[] = []): Promise<number> =>
+  (await pool.query(sql, params as never[])).rowCount ?? 0;
+
+export type Owner = { id: string; name: string };
+
+/** The signed-in owner, read the way the app writes it: a hashed token in a cookie. */
+export async function owner(): Promise<Owner | null> {
+  const jar = await cookies();
+  const token = jar.get('c1_session')?.value;
+  if (!token) return null;
+  const hash = createHash('sha256').update(token).digest('hex');
+  const row = await one<{ id: string; full_name: string; role: string; admin_scope: string | null }>(
+    `select u.id, u.full_name, u.role, u.admin_scope
+       from commerce.sessions s join commerce.users u on u.id = s.user_id
+      where s.token_hash = $1 and s.revoked_at is null and s.expires_at > now()
+        and u.is_active and u.role = 'admin'`,
+    [hash],
+  ).catch(() => null);
+  if (!row) return null;
+  return { id: row.id, name: row.full_name };
+}
+
+export type SubjectRow = { id: string; name: string; note: string | null; is_published: boolean; lectures: number; files: number; exams: number };
+
+export async function listSubjects(): Promise<SubjectRow[]> {
+  return q<SubjectRow>(
+    `select s.id, s.name_ar as name, s.description as note, s.is_published,
+            (select count(*) from commerce.lessons l where l.subject_id = s.id)::int as lectures,
+            (select count(*) from commerce.materials m where m.subject_id = s.id)::int as files,
+            (select count(*) from commerce.exams e where e.subject_id = s.id)::int as exams
+       from commerce.subjects s
+      order by s.created_at desc`,
+  ).catch(() => []);
+}
+
+export async function createSubject(name: string, note: string | null): Promise<string> {
+  const slug = name.trim().replace(/\s+/g, '-').slice(0, 60);
+  const row = await one<{ id: string }>(
+    `insert into commerce.subjects (name_ar, slug, description, is_published)
+     values ($1, $2, $3, true) returning id`,
+    [name.trim(), slug, note?.trim() || null],
+  );
+  if (!row) throw new Error('insert failed');
+  return row.id;
+}
+
+export type StudentRow = { id: string; name: string; handle: string; is_active: boolean; created_at: string };
+
+export async function listStudents(): Promise<StudentRow[]> {
+  return q<StudentRow>(
+    `select id, full_name as name, coalesce(email, phone, '—') as handle, is_active, created_at::text as created_at
+       from commerce.users
+      where role = 'student'
+      order by created_at desc
+      limit 200`,
+  ).catch(() => []);
+}
+
+export async function setStudentActive(id: string, active: boolean): Promise<number> {
+  return run(`update commerce.users set is_active = $2, updated_at = now() where id = $1 and role = 'student'`, [id, active]);
+}
+
+export async function deleteStudent(id: string): Promise<number> {
+  // the account and everything hanging off it, in one transaction
+  const client = await pool.connect();
+  try {
+    await client.query('begin');
+    const attempts = await client.query(`delete from commerce.attempts where user_id = $1`, [id]);
+    await client.query(`delete from commerce.sessions where user_id = $1`, [id]);
+    await client.query(`delete from commerce.ai_messages where user_id = $1`, [id]).catch(() => null);
+    const users = await client.query(`delete from commerce.users where id = $1 and role = 'student'`, [id]);
+    await client.query('commit');
+    return (users.rowCount ?? 0) + (attempts.rowCount ?? 0);
+  } catch (e) {
+    await client.query('rollback').catch(() => null);
+    throw e;
+  } finally {
+    client.release();
+  }
+}
+
+export async function publishAnnouncement(title: string, body: string): Promise<string> {
+  const row = await one<{ id: string }>(
+    `insert into commerce.announcements (title, body, publish_at, is_published)
+     values ($1, $2, now(), true) returning id`,
+    [title.trim(), body.trim()],
+  );
+  if (!row) throw new Error('insert failed');
+  return row.id;
+}

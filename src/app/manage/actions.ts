@@ -1,0 +1,80 @@
+'use server';
+
+import { revalidatePath } from 'next/cache';
+import { createSubject, setStudentActive, deleteStudent } from '@/lib/manage/data';
+import { requirePerm, permsOf, setPerms, who, type Perms } from '@/lib/manage/perms';
+
+export type Act = { ok: boolean; message: string };
+
+/** Every action goes through the same gate: the permission is read from the
+ *  database on each call, so a lower admin cannot get further by posting directly. */
+async function gate(perm: keyof Perms): Promise<Act | null> {
+  try {
+    await requirePerm(perm);
+    return null;
+  } catch (e) {
+    const code = (e as Error).message;
+    return { ok: false, message: code === 'forbidden' ? 'مش مسموح لك بالإجراء ده.' : 'لازم تدخل بحساب أدمن.' };
+  }
+}
+
+export async function addSubject(_prev: Act | null, form: FormData): Promise<Act> {
+  const denied = await gate('materials');
+  if (denied) return denied;
+  const name = String(form.get('name') ?? '').trim();
+  const note = String(form.get('note') ?? '').trim();
+  if (name.length < 3) return { ok: false, message: 'اسم المادة ٣ حروف على الأقل.' };
+  try {
+    await createSubject(name, note || null);
+    revalidatePath('/manage');
+    return { ok: true, message: `اتضافت مادة «${name}».` };
+  } catch {
+    return { ok: false, message: 'مقدرناش نضيف المادة. جرّب تاني.' };
+  }
+}
+
+export async function toggleStudent(_prev: Act | null, form: FormData): Promise<Act> {
+  const denied = await gate('students');
+  if (denied) return denied;
+  const id = String(form.get('id') ?? '');
+  const active = String(form.get('active') ?? '') === '1';
+  const changed = await setStudentActive(id, active).catch(() => 0);
+  revalidatePath('/manage/students');
+  return changed
+    ? { ok: true, message: active ? 'الحساب رجع يشتغل.' : 'الحساب اتوقف، ومش هيقدر يدخل.' }
+    : { ok: false, message: 'مفيش حساب بالرقم ده.' };
+}
+
+export async function removeStudent(_prev: Act | null, form: FormData): Promise<Act> {
+  const denied = await gate('students');
+  if (denied) return denied;
+  const id = String(form.get('id') ?? '');
+  const name = String(form.get('name') ?? '');
+  try {
+    await deleteStudent(id);
+    revalidatePath('/manage/students');
+    return { ok: true, message: `اتحذف حساب ${name} وكل محاولاته.` };
+  } catch {
+    return { ok: false, message: 'مقدرناش نحذف الحساب. جرّب تاني.' };
+  }
+}
+
+/** Only the top admin turns switches. A lower admin cannot grant himself one. */
+export async function savePerms(_prev: Act | null, form: FormData): Promise<Act> {
+  const me = await who();
+  if (!me || !me.owner) return { ok: false, message: 'الأدمن الأعلى بس هو اللي يظبط الصلاحيات.' };
+  const id = String(form.get('id') ?? '');
+  if (!id) return { ok: false, message: 'مفيش أدمن محدد.' };
+  const next = {
+    materials: form.get('materials') === 'on',
+    students: form.get('students') === 'on',
+    exams: form.get('exams') === 'on',
+  };
+  await setPerms(id, next);
+  revalidatePath('/manage/admins');
+  return { ok: true, message: 'الصلاحيات اتحفظت.' };
+}
+
+export async function loadPerms(id: string): Promise<Perms> {
+  return permsOf(id, false);
+}
