@@ -159,7 +159,7 @@ export default async function ResultPage({
             const awarded = r.points_awarded === null ? null : Number(r.points_awarded);
             const ok = r.is_correct === true;
             return (
-              <li key={r.id} className="glass rounded-[24px] px-5 py-5">
+              <li key={r.id} className="rounded-[var(--r-tile)] px-4 py-4" style={{ background: 'var(--card-fill)' }}>
                 <div className="flex items-start justify-between gap-4">
                   <span className="flex items-center gap-2">
                     <p className="num rounded-full border border-tint/15 bg-tint/[0.06] px-2.5 py-1 text-[10.5px] text-graphite">سؤال {offset + i + 1} · {points} درجة</p>
@@ -169,12 +169,12 @@ export default async function ResultPage({
                   {r.kind === 'essay' ? (
                     <Badge tone="gold">تصحيح يدوي</Badge>
                   ) : ok ? (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald/30 bg-emerald/10 px-2.5 py-1 text-[11px] font-semibold text-emerald"><Check className="h-3.5 w-3.5" /> صحيح</span>
+                    <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold" style={{ background: 'rgba(63,209,107,.14)', color: '#7BE39B' }}><Check className="h-3.5 w-3.5" /> صحيح</span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-coral/30 bg-coral/10 px-2.5 py-1 text-[11px] font-semibold text-coral"><X className="h-3.5 w-3.5" /> خطأ</span>
+                    <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold" style={{ background: 'rgba(240,72,79,.14)', color: '#FF9A9D' }}><X className="h-3.5 w-3.5" /> خطأ</span>
                   )}
                 </div>
-                <p className="mt-2 text-[14px] leading-8 text-ivory dark:text-ivory">{r.prompt}</p>
+                <p className="mt-2 text-[15px] leading-[1.8]" style={{ color: '#FFFFFF' }}>{r.prompt}</p>
                 <div className="mt-3 space-y-1.5 text-[12.5px] leading-7">
                   {r.kind === 'mcq' ? (
                     <>
@@ -191,17 +191,17 @@ export default async function ResultPage({
                   {r.kind === 'essay' ? (
                     <>
                       <p className="text-graphite">إجابتك:</p>
-                      <p className="whitespace-pre-wrap rounded-2xl bg-tint/[0.04] p-3 text-ivory/85">{r.essay_text || 'لم تُجب'}</p>
+                      <p className="whitespace-pre-wrap rounded-[var(--r-tile)] p-3" style={{ background: 'rgba(255,255,255,.04)', color: 'rgba(255,255,255,.85)' }}>{r.essay_text || 'لم تُجب'}</p>
                       {r.model_answer ? (
                         <div className="mt-2">
                           <p className="text-graphite">الإجابة النموذجية:</p>
-                          <p className="whitespace-pre-wrap rounded-2xl border border-emerald/25 bg-emerald/[0.06] p-3 text-ivory/80 dark:text-ivory/85">{r.model_answer}</p>
+                          <p className="whitespace-pre-wrap rounded-[var(--r-tile)] p-3" style={{ background: 'rgba(63,209,107,.08)', border: '1px solid rgba(63,209,107,.22)', color: 'rgba(255,255,255,.85)' }}>{r.model_answer}</p>
                         </div>
                       ) : null}
                       {awarded !== null ? <p className="num text-[11.5px] text-muted">الدرجة: {awarded} من {points}</p> : null}
                     </>
                   ) : null}
-                  {r.explanation ? <p className="mt-2 rounded-2xl border border-tint/12 bg-tint/[0.04] p-3 text-[12px] leading-7 text-graphite">{r.explanation}</p> : null}
+                  {r.explanation ? <p className="mt-2 rounded-[var(--r-tile)] p-3 text-[12px] leading-[1.7]" style={{ background: 'rgba(255,255,255,.04)', color: 'rgba(255,255,255,.6)' }}>{r.explanation}</p> : null}
                 </div>
               </li>
             );
