@@ -16,6 +16,27 @@ const ENTRY = new Set(['/', '/sign-up', '/login', '/signin', '/forgot', '/reset'
 function isContent(path: string) {
   return /^\/(library|videos)\/[^/]+\/?$/.test(path) || /^\/exams\/[^/]+/.test(path);
 }
+/** Which install instructions to give. The wrong browser's steps are worse than none. */
+type Platform = 'ios' | 'android' | 'inapp' | 'other';
+function detectPlatform(ua: string, touchMac: boolean): Platform {
+  if (/FBAN|FBAV|FB_IAB|Instagram|Line\/|WhatsApp|Twitter|MicroMessenger/i.test(ua)) return 'inapp';
+  if (/iPad|iPhone|iPod/.test(ua) || (ua.includes('Macintosh') && touchMac)) return 'ios';
+  if (/Android/i.test(ua)) return 'android';
+  return 'other';
+}
+const STEPS: Record<Exclude<Platform, 'inapp' | 'other'>, string[]> = {
+  ios: [
+    'اضغط زر المشاركة في سفاري (المربع اللي فوقه سهم).',
+    'اختار «إضافة إلى الشاشة الرئيسية».',
+    'اضغط «إضافة» — وهتلاقي سند مع تطبيقاتك.',
+  ],
+  android: [
+    'افتح قائمة المتصفح ⋮ (فوق على اليمين).',
+    'اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».',
+    'اضغط «تثبيت» — وهتلاقي سند مع تطبيقاتك.',
+  ],
+};
+
 function readFlag(key: string) {
   try {
     return window.localStorage.getItem(key);
@@ -48,7 +69,7 @@ function isStandalone() {
 export function InstallModal() {
   const [evt, setEvt] = useState<BipEvent | null>(null);
   const [open, setOpen] = useState(false);
-  const [ios, setIos] = useState(false);
+  const [platform, setPlatform] = useState<Platform>('other');
   const [busy, setBusy] = useState(false);
   const cta = useRef<HTMLButtonElement | null>(null);
   const pathname = usePathname() || '/';
@@ -60,7 +81,7 @@ export function InstallModal() {
       setEvt(e as BipEvent);
     };
     const ua = window.navigator.userAgent;
-    setIos(/iPad|iPhone|iPod/.test(ua) || (ua.includes('Macintosh') && 'ontouchend' in document));
+    setPlatform(detectPlatform(ua, 'ontouchend' in document));
     window.addEventListener('beforeinstallprompt', onPrompt);
     return () => window.removeEventListener('beforeinstallprompt', onPrompt);
   }, []);
@@ -155,20 +176,26 @@ export function InstallModal() {
             : 'يفتح على طول من الشاشة الرئيسية، من غير شريط المتصفح.'}
         </p>
 
-        {!evt ? (
+        {!evt && (platform === 'ios' || platform === 'android') ? (
           <ol className="mx-auto mt-4 max-w-[36ch] space-y-2 text-right text-[12px] leading-6 text-[#d6d1ea]">
-            <li>
-              <span className="text-[#9a94b5]">1.</span>{' '}
-              {ios ? 'اضغط زر المشاركة في سفاري (المربع اللي فوقه سهم).' : 'افتح قائمة المتصفح (⋮ أو المشاركة).'}
-            </li>
-            <li>
-              <span className="text-[#9a94b5]">2.</span>{' '}
-              {ios ? 'اختار «إضافة إلى الشاشة الرئيسية».' : 'اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».'}
-            </li>
-            <li>
-              <span className="text-[#9a94b5]">3.</span> اضغط «إضافة» — وهتلاقي سند مع تطبيقاتك.
-            </li>
+            {STEPS[platform].map((step, i) => (
+              <li key={step}>
+                <span className="text-[#9a94b5]">{i + 1}.</span> {step}
+              </li>
+            ))}
           </ol>
+        ) : null}
+
+        {!evt && platform === 'inapp' ? (
+          <p className="mx-auto mt-4 max-w-[36ch] text-right text-[12px] leading-6 text-[#d6d1ea]">
+            انت فاتح الصفحة من جوه تطبيق تاني. افتح kewex.vercel.app في كروم أو سفاري الأول، وبعدين ثبّته من قائمة المتصفح.
+          </p>
+        ) : null}
+
+        {!evt && platform === 'other' ? (
+          <p className="mx-auto mt-4 max-w-[36ch] text-right text-[12px] leading-6 text-[#d6d1ea]">
+            من قائمة المتصفح اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».
+          </p>
         ) : null}
 
         {evt ? (
