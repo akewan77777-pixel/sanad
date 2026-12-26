@@ -63,6 +63,119 @@ const KIND_LABEL: Record<string, string> = {
   explain: 'اشرح',
 };
 
+
+/** One question by hand, the four types فاهم offers, in its order. */
+function ManualAdd({ examId, onSaved }: { examId: string; onSaved: () => void }) {
+  const [kind, setKind] = useState<'mcq' | 'true_false' | 'qa' | 'essay'>('mcq');
+  const [prompt, setPrompt] = useState('');
+  const [answer, setAnswer] = useState('');
+  const [options, setOptions] = useState(['', '', '', '']);
+  const [correct, setCorrect] = useState(0);
+  const [bool, setBool] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState<string | null>(null);
+
+  const TABS: { id: typeof kind; label: string }[] = [
+    { id: 'mcq', label: 'اختياري' },
+    { id: 'true_false', label: 'صح وغلط' },
+    { id: 'qa', label: 'سؤال وجواب' },
+    { id: 'essay', label: 'مقالي' },
+  ];
+
+  async function save() {
+    if (prompt.trim().length < 5) { setNote('نص السؤال قصير.'); return; }
+    const question: any = { kind, prompt: prompt.trim(), points: 1 };
+    if (kind === 'mcq') {
+      const labels = options.map((o) => o.trim()).filter(Boolean);
+      if (labels.length < 2) { setNote('محتاج اختيارين على الأقل.'); return; }
+      question.options = labels;
+      question.correctIndex = Math.min(correct, labels.length - 1);
+    } else if (kind === 'true_false') {
+      question.correctBool = bool;
+    } else {
+      if (!answer.trim()) { setNote(kind === 'qa' ? 'اكتب الإجابة اللي الطالب هيقارن بيها.' : 'اكتب الإجابة النموذجية.'); return; }
+      question.modelAnswer = answer.trim();
+    }
+    setBusy(true); setNote(null);
+    try {
+      const res = await fetch('/api/admin/import-questions', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ examId, questions: [question] }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data) { setNote(data?.message ?? 'السؤال ما اتضافش، جرّب تاني.'); return; }
+      setPrompt(''); setAnswer(''); setOptions(['', '', '', '']);
+      setNote('اتضاف.');
+      onSaved();
+    } catch { setNote('الاتصال قطع.'); } finally { setBusy(false); }
+  }
+
+  return (
+    <section className="mt-8">
+      <h2 className="type-heading" style={{ color: '#fff' }}>ضيف سؤال بايدك</h2>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {TABS.map((t) => (
+          <button key={t.id} type="button" onClick={() => setKind(t.id)}
+            className="rounded-2xl px-4 py-2"
+            style={{
+              background: kind === t.id ? 'hsl(var(--accent))' : 'var(--card-fill)',
+              color: kind === t.id ? '#fff' : 'hsl(var(--muted-foreground))',
+              fontSize: 12.5, fontWeight: 700,
+            }}>
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      <textarea
+        value={prompt} onChange={(e) => setPrompt(e.target.value)}
+        placeholder="نص السؤال" rows={4}
+        className="mt-3 w-full rounded-2xl p-3 outline-none"
+        style={{ background: 'var(--card-fill)', color: 'var(--fg)', fontSize: 13.5, border: '1px solid rgba(255,255,255,.08)' }}
+      />
+
+      {kind === 'mcq' ? (
+        <div className="mt-2 space-y-2">
+          {options.map((o, i) => (
+            <div key={i} className="flex items-center gap-2">
+              <button type="button" onClick={() => setCorrect(i)} aria-label={`اختيار ${i + 1} صح`}
+                style={{ width: 28, height: 28, borderRadius: 999, background: correct === i ? 'hsl(var(--accent))' : 'var(--raised-fill)', color: '#fff', fontSize: 12 }}>
+                {['أ', 'ب', 'ج', 'د'][i]}
+              </button>
+              <input value={o} onChange={(e) => setOptions((list) => list.map((v, j) => (j === i ? e.target.value : v)))}
+                placeholder={`الاختيار ${['الأول', 'التاني', 'التالت', 'الرابع'][i]}`}
+                className="h-11 flex-1 rounded-2xl px-3 outline-none"
+                style={{ background: 'var(--card-fill)', color: 'var(--fg)', fontSize: 13, border: '1px solid rgba(255,255,255,.08)' }} />
+            </div>
+          ))}
+          <p className="type-caption" style={{ color: 'hsl(var(--muted-foreground))' }}>دوس على الحرف اللي جنب الإجابة الصح.</p>
+        </div>
+      ) : kind === 'true_false' ? (
+        <div className="mt-2 flex gap-2">
+          {[true, false].map((v) => (
+            <button key={String(v)} type="button" onClick={() => setBool(v)} className="flex-1 rounded-2xl py-3"
+              style={{ background: bool === v ? 'hsl(var(--accent))' : 'var(--card-fill)', color: bool === v ? '#fff' : 'hsl(var(--muted-foreground))', fontSize: 13, fontWeight: 700 }}>
+              {v ? 'صح' : 'غلط'}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <input value={answer} onChange={(e) => setAnswer(e.target.value)}
+          placeholder={kind === 'qa' ? 'اكتب الإجابة اللي الطالب هيقارن بيها' : 'الإجابة النموذجية (اختياري)'}
+          className="mt-2 h-12 w-full rounded-2xl px-3 outline-none"
+          style={{ background: 'var(--card-fill)', color: 'var(--fg)', fontSize: 13, border: '1px solid rgba(255,255,255,.08)' }} />
+      )}
+
+      <button type="button" onClick={save} disabled={busy} className="mt-3 h-12 w-full rounded-2xl font-bold"
+        style={{ background: 'hsl(var(--accent))', color: '#fff', opacity: busy ? 0.6 : 1 }}>
+        {busy ? 'بيتحفظ…' : 'ضيف السؤال'}
+      </button>
+      {note ? <p className="mt-2 text-center" style={{ color: 'hsl(var(--muted-foreground))', fontSize: 12 }}>{note}</p> : null}
+    </section>
+  );
+}
+
 export function SanadImportQuestions({ examId }: { examId: string }) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -220,6 +333,8 @@ export function SanadImportQuestions({ examId }: { examId: string }) {
           </p>
         ) : null}
       </div>
+
+      <ManualAdd examId={examId} onSaved={() => router.refresh()} />
 
       {phase === 'review' && result ? (
         <div

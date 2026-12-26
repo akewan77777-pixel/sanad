@@ -15,7 +15,7 @@ type Option = { id: string; label: string };
 
 /** Arabic marks keep the options in order: أ، ب، ج، د... */
 const OPTION_MARKS = ['أ', 'ب', 'ج', 'د', 'هـ', 'و', 'ز', 'ح'];
-type Kind = 'mcq' | 'true_false' | 'essay';
+type Kind = 'mcq' | 'true_false' | 'essay' | 'qa';
 type Question = { id: string; kind: Kind; prompt: string; points: number; options: Option[] };
 type Answer = { questionId: string; optionId: string | null; boolAnswer: boolean | null; essayText: string };
 type IndexItem = { kind: Kind };
@@ -50,7 +50,7 @@ export function ExamRunner({
 }) {
   const router = useRouter();
   const index = useMemo<IndexItem[]>(
-    () => [...kinds].map((c) => ({ kind: (c === 't' ? 'true_false' : c === 'e' ? 'essay' : 'mcq') as Kind })),
+    () => [...kinds].map((c) => ({ kind: (c === 't' ? 'true_false' : c === 'e' ? 'essay' : c === 'q' ? 'qa' : 'mcq') as Kind })),
     [kinds],
   );
   const total = index.length;
@@ -260,8 +260,8 @@ export function ExamRunner({
     }
   }
 
-  const KIND_LABEL: Record<Kind, string> = { mcq: 'اختياري', true_false: 'صح وغلط', essay: 'مقالي' };
-  const KIND_ORDER: Kind[] = ['mcq', 'true_false', 'essay'];
+  const KIND_LABEL: Record<Kind, string> = { mcq: 'اختياري', true_false: 'صح وغلط', essay: 'مقالي', qa: 'سؤال وجواب' };
+  const KIND_ORDER: Kind[] = ['mcq', 'true_false', 'qa', 'essay'];
 
   const answeredByKind = useMemo(() => {
     const out: Record<string, { done: number; total: number }> = {};
@@ -464,7 +464,7 @@ export function ExamRunner({
                 </div>
               ) : null}
 
-              {q.kind === 'essay' ? (
+              {(q.kind === 'essay' || q.kind === 'qa') ? (
                 <textarea
                   value={a?.essayText ?? ''}
                   onChange={(e) => void persist(current, q.id, { essayText: e.target.value }, q.kind)}

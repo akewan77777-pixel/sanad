@@ -1,4 +1,4 @@
-export type ParsedKind = 'mcq' | 'true_false' | 'essay' | 'explain';
+export type ParsedKind = 'mcq' | 'true_false' | 'essay' | 'explain' | 'qa';
 
 export type ParsedQuestion = {
   kind: ParsedKind;
@@ -63,6 +63,7 @@ function declaredKindOf(line: string): ParsedKind | null {
   // «شرح» is the explanation section: an idea title plus its full explanation
   if (/شرح|explain/.test(v)) return 'explain';
   if (/صح|خطأ|خطا|true|false/.test(v)) return 'true_false';
+  if (/سؤال\s*(و|\s*و)?\s*جواب|جواب|q\s*&\s*a/.test(v)) return 'qa';
   if (/مقال|essay|شرح|نموذج/.test(v)) return 'essay';
   if (/اختيار|mcq|multi/.test(v)) return 'mcq';
   return null;
@@ -244,9 +245,9 @@ function parseBlock(block: Block): ParsedQuestion | { reason: string; prompt: st
   // declared type, a model answer or an explanation. Otherwise it is text the
   // parser could not read, and it is rejected instead of quietly becoming an
   // essay — a whole file used to land as essays that way.
-  if (declaredKind === 'essay' || answer !== null || explanation !== null) {
+  if (declaredKind === 'essay' || declaredKind === 'qa' || answer !== null || explanation !== null) {
     return {
-      kind: 'essay',
+      kind: declaredKind === 'qa' ? 'qa' : 'essay',
       prompt,
       modelAnswer: answer ?? undefined,
       explanation: explanation ?? undefined,
@@ -313,6 +314,7 @@ export function countKinds(questions: ParsedQuestion[]) {
     mcq: questions.filter((q) => q.kind === 'mcq').length,
     true_false: questions.filter((q) => q.kind === 'true_false').length,
     essay: questions.filter((q) => q.kind === 'essay').length,
+    qa: questions.filter((q) => q.kind === 'qa').length,
     explain: questions.filter((q) => q.kind === 'explain').length,
   };
 }

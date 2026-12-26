@@ -12,7 +12,7 @@ export type Group = { id: string; name: string; slug: string; accent: string | n
 
 const AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 const ar = (n: number | string) => String(n).replace(/\d/g, (d) => AR[Number(d)]);
-const KIND: Record<string, string> = { mcq: 'اختيار من متعدد', tf: 'صح وغلط', essay: 'مقالي' };
+const KIND: Record<string, string> = { mcq: 'اختيار من متعدد', tf: 'صح وغلط', essay: 'مقالي', qa: 'سؤال وجواب' };
 
 /* الاختبارات — the list, its search, its subject filter, the empty subjects behind
    one control, and the admin's way into a subject. Same behaviour as the old

@@ -166,7 +166,7 @@ export default async function ResultPage({
                     {EIGHT ? <ShareSheet compact label="شارك السؤال" title={r.prompt} subtitle={`${attempt.subject_name} · سند`} url={`https://kewex.vercel.app/exams/${examId}`} /> : null}
                     <ReportQuestion questionId={r.id} />
                   </span>
-                  {r.kind === 'essay' ? (
+                  {(r.kind === 'essay' || r.kind === 'qa') ? (
                     <Badge tone="gold">تصحيح يدوي</Badge>
                   ) : ok ? (
                     <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold" style={{ background: 'rgba(63,209,107,.14)', color: '#7BE39B' }}><Check className="h-3.5 w-3.5" /> صحيح</span>
@@ -188,7 +188,7 @@ export default async function ResultPage({
                       {r.correct_label ? <p className="text-graphite">الصحيحة: <span className="text-emerald">{r.correct_label === 'true' ? 'صح' : r.correct_label === 'false' ? 'خطأ' : r.correct_label}</span></p> : null}
                     </>
                   ) : null}
-                  {r.kind === 'essay' ? (
+                  {(r.kind === 'essay' || r.kind === 'qa') ? (
                     <>
                       <p className="text-graphite">إجابتك:</p>
                       <p className="whitespace-pre-wrap rounded-[var(--r-tile)] p-3" style={{ background: 'rgba(255,255,255,.04)', color: 'rgba(255,255,255,.85)' }}>{r.essay_text || 'لم تُجب'}</p>

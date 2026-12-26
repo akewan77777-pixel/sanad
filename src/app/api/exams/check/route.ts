@@ -70,5 +70,15 @@ export async function POST(req: Request) {
     return NextResponse.json({ correct: (correct.label === 'true') === answer.bool_answer });
   }
 
+  if (question.kind === 'qa') {
+    const key = await one<{ model_answer: string | null }>(
+      `select model_answer from commerce.questions where id = $1`,
+      [questionId],
+    );
+    if (!key?.model_answer || !answer.essay_text) return NextResponse.json({ correct: null });
+    const norm = (v: string) => v.normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[^\p{L}\p{N} ]/gu, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+    return NextResponse.json({ correct: norm(answer.essay_text) === norm(key.model_answer) });
+  }
+
   return NextResponse.json({ correct: null });
 }

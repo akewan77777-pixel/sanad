@@ -46,7 +46,7 @@ export async function POST(req: Request) {
        bool_answer = excluded.bool_answer,
        essay_text = excluded.essay_text,
        updated_at = now()`,
-    [attemptId, questionId, question.kind === 'mcq' ? optionId : null, question.kind === 'true_false' ? boolAnswer : null, question.kind === 'essay' ? essayText : null],
+    [attemptId, questionId, question.kind === 'mcq' ? optionId : null, question.kind === 'true_false' ? boolAnswer : null, (question.kind === 'essay' || question.kind === 'qa') ? essayText : null],
   );
 
   return NextResponse.json({ ok: true });

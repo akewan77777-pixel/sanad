@@ -9,7 +9,7 @@ import { Back, Screen } from '../../../../components/sanad/ui';
 
 export const dynamic = 'force-dynamic';
 
-const kindLabel: Record<string, string> = { mcq: 'اختيار من متعدد', true_false: 'صح / خطأ', essay: 'مقالي', mixed: 'مختلط' };
+const kindLabel: Record<string, string> = { mcq: 'اختيار من متعدد', true_false: 'صح / خطأ', essay: 'مقالي', qa: 'سؤال وجواب', mixed: 'مختلط' };
 
 /* الاختبار — presentation only. Same three queries (the exam with the admin
    preview rule, its counts, the last five finished attempts, the open attempt),

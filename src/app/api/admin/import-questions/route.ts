@@ -14,7 +14,7 @@ const MAX_QUESTIONS = 1000;
 const CHUNK = 50;
 
 type Prepared = {
-  kind: 'mcq' | 'true_false' | 'essay';
+  kind: 'mcq' | 'true_false' | 'essay' | 'qa';
   prompt: string;
   points: number;
   modelAnswer: string | null;
@@ -24,7 +24,7 @@ type Prepared = {
 
 function prepare(item: ParsedQuestion): Prepared | null {
   const prompt = String(item?.prompt ?? '').trim().slice(0, 4000);
-  const kind = item?.kind === 'mcq' || item?.kind === 'true_false' || item?.kind === 'essay' ? item.kind : null;
+  const kind = item?.kind === 'mcq' || item?.kind === 'true_false' || item?.kind === 'essay' || item?.kind === 'qa' ? item.kind : null;
   if (!prompt || prompt.length < 5 || !kind) return null;
   const points = Number(item.points) || 1;
   const explanation = String(item.explanation ?? '').trim().slice(0, 2000) || null;
