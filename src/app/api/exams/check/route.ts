@@ -6,6 +6,39 @@ import { getSessionUser } from '../../../../lib/session';
  * Tells the student's mascot whether the answer they just saved was right.
  * Returns a boolean only — never the correct option.
  */
+
+const STOP = new Set(['من','في','على','عن','ان','أن','ال','هو','هي','ما','لا','مع','او','أو','ثم','قد','كل','بعد','قبل','حتى','الى','إلى','هذا','هذه','ذلك','تلك','كان','كانت','يكون']);
+
+function fold(v: string): string {
+  return v
+    .normalize('NFKC')
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/[^\p{L}\p{N} ]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+function words(v: string): string[] {
+  return fold(v).split(' ').filter((w) => w.length >= 3 && !STOP.has(w));
+}
+
+/** The answer counts when the student's words carry the model's meaning, not when the string matches. */
+function matchesModel(student: string, model: string): boolean {
+  const a = fold(student);
+  const b = fold(model);
+  if (!a || !b) return false;
+  if (a.includes(b) || b.includes(a)) return true;
+  const need = words(model);
+  if (!need.length) return false;
+  const has = new Set(words(student));
+  const hit = need.filter((w) => has.has(w) || [...has].some((h) => h.startsWith(w) || w.startsWith(h))).length;
+  return hit / need.length >= 0.6;
+}
+
 export async function POST(req: Request) {
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
@@ -45,8 +78,8 @@ export async function POST(req: Request) {
     );
   }
 
-  const answer = await one<{ option_id: string | null; bool_answer: boolean | null }>(
-    `select option_id, bool_answer from commerce.answers where attempt_id = $1 and question_id = $2`,
+  const answer = await one<{ option_id: string | null; bool_answer: boolean | null; essay_text: string | null }>(
+    `select option_id, bool_answer, essay_text from commerce.answers where attempt_id = $1 and question_id = $2`,
     [attemptId, questionId],
   );
   if (!answer) return NextResponse.json({ correct: null });
@@ -75,9 +108,10 @@ export async function POST(req: Request) {
       `select model_answer from commerce.questions where id = $1`,
       [questionId],
     );
-    if (!key?.model_answer || !answer.essay_text) return NextResponse.json({ correct: null });
-    const norm = (v: string) => v.normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[^\p{L}\p{N} ]/gu, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
-    return NextResponse.json({ correct: norm(answer.essay_text) === norm(key.model_answer) });
+    const model = key?.model_answer?.trim() ?? '';
+    const typed = String(body.essayText ?? answer.essay_text ?? '').trim();
+    if (!model || !typed) return NextResponse.json({ correct: null, model });
+    return NextResponse.json({ correct: matchesModel(typed, model), model });
   }
 
   return NextResponse.json({ correct: null });
